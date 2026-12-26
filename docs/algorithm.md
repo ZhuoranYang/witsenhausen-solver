@@ -564,6 +564,8 @@ for candidate_team in [baseline, team]:
 
 The estimate uses the held-out samples for each chosen width. Three copies of one fitted 5D block share the same numerical estimate, so repetition does not create three independent measurements. The [paired simulation](results.md#choosing-blocks-by-validation-cost) evaluates the assembled rules directly on fresh 16D Gaussian vectors.
 
+The [blind refit experiment](blind.md) learns the controller without calling the benchmark solver. The following formulas are used for comparison after fitting.
+
 ## Linear optimality
 
 If $`S=aX`$, Gaussian conditioning gives $`h(Y)=bY`$ with $`b=v/(1+v)`$ and $`v=a^2\sigma^2`$. The per-coordinate cost and the stationary equation are
@@ -618,7 +620,7 @@ To see the threshold directly, put $`r=\sqrt b`$. Stationarity gives $`K=a(1-b)^
 2. **Decoder calibration.** The vector regression changes only Bob. It cannot turn a nonlinear Alice into a linear Alice.
 3. **Explicit linear branch.** The selector can choose the analytic pair. As a separate check, start with $`b=P_S/(1+P_S)`$ using the measured signal power per coordinate. Alternate $`a=K/[K+(1-b)^2]`$ and $`b=a^2\sigma^2/(1+a^2\sigma^2)`$. This diagnostic restricts both rules to be linear and can have multiple fixed points. It does not consult the critical curve.
 
-The [recovery experiment](results.md#linear-recovery) measures all three and records failures below the curve.
+The [original recovery experiment](results.md#linear-recovery) measures all three. The [new experiment](blind.md) removes the explicit linear fallback and tests the local affine fit separately.
 
 ### Check the linear reference in code
 

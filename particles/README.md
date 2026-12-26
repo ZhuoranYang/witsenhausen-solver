@@ -4,6 +4,8 @@
 
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
+| Learn without a linear benchmark | [`experiments/blind.py`](experiments/blind.py) | [Independent local fits](scalar/polish.py) and [shared merge](merge.py) |
+| Refine the five scalar fits | [`experiments/precision.py`](experiments/precision.py) | [Branch and switch updates](scalar/branches.py) |
 | Trace one scalar update | [`scalar/adapt.py`](scalar/adapt.py) · `solve` | [Gaussian law](scalar/model.py) → [posterior and gradients](scalar/energy.py) → [joint site and cut motion](scalar/move.py) |
 | Build and check a scalar controller | [`scalar/export.py`](scalar/export.py) · `run` | [Merge and refit](scalar/compress.py) → [independent integration](scalar/quadrature.py) |
 | Move individual sites in 2D or 3D | [`vector/free.py`](vector/free.py) · `pilot` | Compare fixed walls, moving walls and a split |

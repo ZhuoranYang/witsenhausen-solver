@@ -1,6 +1,7 @@
 """Objective charts for the run browser. Each panel has just one data source."""
 
 import csv
+import json
 from collections import defaultdict
 
 import matplotlib as mpl
@@ -83,6 +84,56 @@ def descent(left, right, groups):
         right.legend(fontsize=8, loc="upper right", ncol=3, edgecolor="none")
 
 
+def comparison(left, right, groups):
+    if "branches" in groups:
+        panel(left, "Stationarity residual", "Solver evaluation")
+        residual = [
+            json.loads(row["details"])["residual"] for row in groups["branches"]
+        ]
+        left.semilogy(residual, color=SAGE, lw=1.6)
+        panel(right, "Estimated cost above best export", "Solver evaluation")
+        best = min(values(groups["export"]))
+        right.plot(values(groups["branches"]) - best, color=CLAY)
+        right.axhline(0, color=INK, lw=0.7)
+        return
+    if "center" in groups:
+        panel(left, "Atomic objective", "Accepted update")
+        lines(left, groups, ["center", "jump"])
+    elif "search" in groups:
+        panel(left, "Lattice training objective", "Trial index")
+        costs = values(groups["search"])
+        left.scatter(range(len(costs)), costs, s=18, color=SAGE)
+        left.step(
+            range(len(costs)), np.minimum.accumulate(costs), where="post", color=CLAY
+        )
+    else:
+        panel(left, "Initial policy on repeated blocks", "Test batch index")
+        lines(left, groups, ["test/seed"])
+    if "merge" in groups:
+        panel(right, "Merge proposals", "Evaluation index")
+        rows = groups["merge"]
+        y = values(rows)
+        right.plot(y, lw=0.7, color="#c2b7aa")
+        for key, color, marker in [
+            ("start", SLATE, "s"),
+            ("half", CLAY, "^"),
+            ("full", SAGE, "o"),
+            ("finish", INK, "D"),
+        ]:
+            at = [j for j, row in enumerate(rows) if row["action"] == key]
+            right.scatter(at, y[at], label=key, c=color, marker=marker, s=32, zorder=3)
+        right.legend(ncol=2, fontsize=8, edgecolor="none")
+    else:
+        panel(right, "Final policy on repeated blocks", "Test batch index")
+        if len(groups["test/final"]) == 1:
+            right.axhline(
+                values(groups["test/final"])[0], label="population cost", color=SAGE
+            )
+            right.legend(edgecolor="none")
+        else:
+            lines(right, groups, ["test/final"])
+
+
 def plot(
     folder,
     title,
@@ -113,7 +164,9 @@ def plot(
         fig.text(0.038, 0.897, title, fontsize=15, weight="bold")
         fig.text(0.038, 0.82, caption, fontsize=10, color="#54676a")
         left, right = fig.subplots(1, 2)
-        if kind == "descent":
+        if kind == "blind":
+            comparison(left, right, groups)
+        elif kind == "descent":
             descent(left, right, groups)
         elif kind == "blocks":
             for ax, heading, names in [

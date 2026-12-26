@@ -8,7 +8,9 @@ from .studies import compositions, pilots
 
 
 def snapshot(job, destination):
-    if job == "precision":
+    if job in {"blind","refined"}:
+        shutil.copytree(Path("runs")/job,destination/job)
+    elif job == "precision":
         precision()
         shutil.copytree("runs/precision", destination / "precision")
     elif job == "sweep":

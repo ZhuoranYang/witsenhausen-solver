@@ -4,7 +4,7 @@
 
 Suppose Alice rounds nearby values to the same number. Bob can usually tell which number she sent, even with noise. But rounding too aggressively costs Alice more. The solver searches for groups of values that Bob can distinguish, then lets Alice keep a little variation inside each group.
 
-[Mathematical guide](algorithm.md) · [Code map](../particles/README.md) · [Run archive](../runs/README.md) · [All experiments](results.md) · [Compare methods](comparison.md) · [Run the demo](#reproduce)
+[Mathematical guide](algorithm.md) · [Code map](../particles/README.md) · [Run archive](../runs/README.md) · [Blind fits](blind.md) · [All experiments](results.md) · [Compare methods](comparison.md) · [Run the demo](#reproduce)
 
 ![One trial from input through Alice, the noisy channel and Bob, followed by a cost-driven update for each dimension](figures/flow.svg)
 
@@ -15,9 +15,9 @@ In the classical problem the input has standard deviation 5, the noise has stand
 | Controller | Movement cost | Bob’s error | Total | Integration SE |
 |---|---:|---:|---:|---:|
 | Linear, small-gain solution | 0.918258 | 0.041742 | **0.960000** | analytic |
-| [1D · local lines](../runs/precision/k0.20-from35999-n72/refined-affine.json) | 0.134835 | 0.032087 | **0.166922** | quadrature |
-| [2D · triangular lattice](../runs/regimes/d2/01/result.json) | 0.124253 | 0.027659 | **0.151912** | 0.000236 |
-| [3D · checkerboard lattice](../runs/regimes/d3/01/result.json) | 0.119931 | 0.024424 | **0.144355** | 0.000319 |
+| [1D · refined lines](../runs/refined/k0.20_s5/zhuoran-yang-transport-particles.json) | 0.134835410350 | 0.032086899745 | **0.166922310095541** | quadrature |
+| [2D · triangular lattice](../runs/regimes/d2/01/result.json) | 0.1242525490 | 0.0276592526 | **0.151911801591** | 0.00023582 |
+| [3D · checkerboard lattice](../runs/regimes/d3/01/result.json) | 0.1199312677 | 0.0244240953 | **0.144355362980** | 0.00031903 |
 
 Applying the scalar controller twice would still cost 0.166922 per coordinate. The joint 2D policy lowers that cost by about **9%**. Both movement and estimation improve. The 2D and 3D numbers are costs of specific controllers. The minimum possible cost in each dimension remains unknown.
 
@@ -73,19 +73,29 @@ Both classical fits chose trial 4. The later gain and slope trials did not lower
 
 ## Does the pattern hold at other prices?
 
-| k at σ = 5 | 1D | 2D | 3D |
-|---:|---:|---:|---:|
-| 0.1 | 0.052320 | 0.047030 | 0.044101 |
-| 0.2 | 0.166922 | 0.151912 | 0.144355 |
-| 0.3 | 0.314845 | 0.289826 | 0.277340 |
-| 0.4 | 0.477671 | 0.444534 | 0.428670 |
-| 0.5 | 0.640991 | 0.602445 | 0.583868 |
+| k at σ = 5 | Linear optimal? | Best linear | 1D refined | 2D ± SE | 3D ± SE |
+|---:|:---:|---:|---:|---:|---:|
+| 0.1 | No | 0.247518702310645 | 0.052319619095064 | 0.047030229453 ± 0.00009597 | 0.044101392039 ± 0.00009322 |
+| 0.2 | No | 0.960000000000000 | 0.166922310095541 | 0.151911801591 ± 0.00023582 | 0.144355362980 ± 0.00031903 |
+| 0.3 | No | 0.960900080431513 | 0.314845326690990 | 0.289826168882 ± 0.00038506 | 0.277339798917 ± 0.00029893 |
+| 0.4 | No | 0.961187185540393 | 0.477670954731568 | 0.444534413637 ± 0.00067244 | 0.428670224839 ± 0.00044444 |
+| 0.5 | No | 0.961315854358875 | 0.640991185340857 | 0.602444633086 ± 0.00093146 | 0.583868042516 ± 0.00127453 |
 
-These are the original [fixed-budget sweep](../runs/regimes/results.csv) estimates. [Independent numerical checks](results.md#checking-the-vector-costs) show how much the last digits vary.
+All five prices lie below the [linear optimality threshold](algorithm.md#linear-optimality). The **1D** column uses our [refined exports](../runs/refined/README.md) scored locally with evaluator 1.1.0. All five would tie for first under the saved record rule. The [smaller fixed-budget scalar run](../runs/blind/README.md#1d) is a separate experiment.
+
+The **2D and 3D** means use eight held-out scrambles. Extra digits identify the saved results. The integration SE and [independent checks](results.md#checking-the-vector-costs) show the numerical uncertainty. The figure below uses the original fixed-budget sweep across dimensions.
 
 ![Fixed-budget results at five movement prices through dimension 64](figures/benchmark.png)
 
-Across 23 settings and nine dimensions, the solver picked the explicit linear pair in **90 of 90** tests where linear control is optimal. Outside that region it beat linear in **78 of 117** tests. The 39 misses matter. A finite search can prefer a linear fallback even when a better nonlinear rule exists. The 32D and 64D runs repeat a 16D policy.
+## Can particles recover linear control on their own?
+
+We withheld the optimal linear controller and the theorem label during training. In 1D, fitting each cell’s slope and intercept independently recovered the optimal sender to within **10⁻⁹ RMS** in all ten linear-optimal settings. This check precedes any global merge.
+
+The full algorithm also tries a learned one-cell merge. It matched the linear cost in **90 of 90** evaluations where linear is optimal. In the other 117 evaluations the direct fit beat linear 78 times, matched it 36 times and lost three times. Allowing smaller learned blocks raised the count to 89 improvements with 28 matches. The 32D and 64D direct evaluations reuse 16D fits.
+
+![Linear and particle cost comparisons for 23 settings in nine dimensions](../runs/blind/comparison.png)
+
+[All 207 comparisons with theorem labels](../runs/blind/README.md) · [What the algorithm learned and where it failed](blind.md) · [Full precision CSV](../runs/blind/results.csv)
 
 ## Reproduce
 
@@ -100,7 +110,9 @@ The demo fits the small scalar search and both classical lattice policies from s
 
 | Question | Run from the repository root |
 |---|---|
-| Can I recreate the five selected scalar controllers and verify their coefficients? | `python scripts/experiments.py controllers` |
+| Can I fit all regimes without the optimal linear gain? | `python scripts/experiments.py blind` |
+| Can I regenerate the five higher-precision scalar controllers? | `python scripts/experiments.py refined` |
+| Can I recreate the five original scalar controllers and verify their coefficients? | `python scripts/experiments.py controllers` |
 | Can I redraw these figures from the saved data? | `python scripts/experiments.py figures` |
 | Do the 2D and 3D particles follow the same paths? | `python scripts/experiments.py paths` |
 | Do fresh samples support all ten vector estimates? | `python scripts/experiments.py check` |

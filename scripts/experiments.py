@@ -9,6 +9,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = {
+    "blind": (
+        "Refit all 23 settings without access to a reference controller",
+        ("particles.experiments.blind", "scripts.blind_report"),
+    ),
+    "refined": (
+        "Refine five scalar exports using their learned switch locations",
+        ("particles.experiments.precision", "scripts.refined_report"),
+    ),
     "controllers": (
         "Rebuild and verify the five selected scalar pairs",
         ("scripts.controllers",),
@@ -179,7 +187,14 @@ def main():
             if module == "scripts.controllers":
                 cmd.append(str(args.session))
             subprocess.run(cmd, check=True)
-        if args.experiment in {"precision", "sweep", "check", "paths"}:
+        if args.experiment in {
+            "precision",
+            "sweep",
+            "check",
+            "paths",
+            "blind",
+            "refined",
+        }:
             from scripts.archive.session import snapshot
 
             snapshot(args.experiment, args.session)

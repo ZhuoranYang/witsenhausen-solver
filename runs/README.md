@@ -6,6 +6,8 @@ Start with the [classical scalar run](precision/k0.20-n360), the [free 2D partic
 
 | Experiment | Records | What changed? |
 |---|---:|---|
+| [Without the linear solution](blind/README.md) | 207 | Direct and composed costs, compared with linear after training |
+| [Refined scalar controllers](refined/README.md) | 5 | Continuous branch refinement, local affine export and score checks |
 | [Scalar precision](precision/README.md) | 37 | 13 two-start searches, 12 compression runs, 11 ablations and one scaling run |
 | [Direct sweep](regimes/README.md) | 207 | 23 settings in 1D, 2D, 3D, 4D, 5D, 8D, 16D, 32D and 64D |
 | [Free particles and checks](vector/README.md) | 12 | Two moving constellations and ten independent checks of structured controllers |

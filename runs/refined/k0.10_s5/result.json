@@ -1,0 +1,1 @@
+{"input":"runs/precision/k0.10-from4095-n80/refined-affine.json","stationary_estimate":0.05231961909506452,"branches":6,"budget":200,"score":{"cost":0.052319619095064274,"stage1":0.044988701479416214,"mmse":0.007330917615648057,"second_moment":29.18246125624603,"grid_difference":2.0816681711721685e-17}}
