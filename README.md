@@ -9,6 +9,14 @@ Scalar experiments, 26 December 2026. [Illustrated report](output/pdf/particle-s
 3. [Inspect the ablation](docs/ablation.md) for matched starts, eight support controls, flat and affine exports, and failures.
 4. [Explore the vector pilot](docs/vector.md) for 2D and 3D policies, held-out estimates and a dimension-dependent alphabet bound.
 5. [Compare lattice and particle controllers](docs/lattices.md) from 1D to 5D, with 8D, 16D and 32D extensions. Includes matched 9-site and 25-site controls, local table compression and an independent evaluation.
+6. [Learn the signal law and Bob’s decoder](docs/learning.md) with paired polynomial tests and a data-driven 16D codebook.
+7. [Use the two-level 16D algorithm](docs/hierarchy.md) to reuse partial searches for both Alice and Bob. Includes a comparison of exact inference and greedy pruning.
+
+## Choosing a method
+
+For a scalar controller, use the adaptive search and affine export below. For the classical 16D experiment, start with the [structured binary codebook](docs/learning.md) and use [hierarchical inference](docs/hierarchy.md). A local affine map is sufficient for the tested cases. Cubic and quintic transports remain available as controls.
+
+![Codebook learning and expansion](docs/figures/learning.png)
 
 ## Scalar solver
 
@@ -92,3 +100,15 @@ The fixed-mass site derivative is divided by particle mass in the transport metr
 The posterior is computed from the known Gaussian channel. [Energy evaluation](particles/energy.py) uses direct sums for small systems. From 48 nonnegative sites onward it accelerates the sums by locally interpolating *Gaussian kernels* on a uniform grid and convolving in real space. This introduces a quadrature approximation. No polynomial is fitted to the sender during the optimization. A separate direct summation checks the final atomic cost, including the largest experiment. The kernel grid, stopping thresholds, group cutoff of one noise standard deviation, odd symmetry and initial close pairs are numerical choices.
 
 The trajectories use the exact one-dimensional quantile formula for $W_2(Q_t,Q_{t-1})$ on the union of the two sets of cuts. Accepted steps are not equally spaced in wall time. The plotted gap uses [Valafar's reported classical enclosure](https://github.com/Aram-Valafar/witsenhausen-counterexample) as a reference. We did not rebuild its Lean verification. Other primary references are [Wu and Verdú](https://www.stat.yale.edu/~yw562/reprints/wasswitz.cdc11.pdf), [Zhu](https://arxiv.org/abs/2609.18992), and [Astra and Zhang](https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample). We make no novelty claim for the particle equations or the use of local affine approximation.
+
+### Reproduce the learning and hierarchy experiments
+
+Run these commands from the repository root after installing the dependencies above. The saved lattice policies are the starting point. The scripts regenerate the reports and plot locally.
+
+```sh
+python -m particles.refit
+python -m particles.codebooks
+python -m particles.orbits
+python scripts/learning.py
+python -m particles.hierarchy
+```
