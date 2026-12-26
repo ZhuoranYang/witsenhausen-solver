@@ -18,7 +18,7 @@ Start with a dense discrete law, fit local lines and merge adjacent pieces. The 
 | 0.4 | 9,216 | [720](../runs/refined-affine/k0.40-from9216-n360.json) | 0.477670954732 | 1.79e−14 |
 | 0.5 | 9,216 | [720](../runs/refined-affine/k0.50-from9216-n360.json) | 0.640991185341 | 7.77e−16 |
 
-These are selected budgets. The [precision run](../scripts/rerun.py) regenerated 92 files byte for byte and evaluated eight exported controllers. See the [raw numerical checks](../runs/reproduction.json) and [ablation](ablation.md).
+These are selected budgets. The [complete search log](../runs/logs/controllers.log) records both initializations and the final coefficient checks. The [precision run](../scripts/rerun.py) regenerated 92 files byte for byte and evaluated eight exported controllers. See the [raw numerical checks](../runs/reproduction.json) and [ablation](ablation.md).
 
 ### How the scalar check works
 

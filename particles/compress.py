@@ -59,7 +59,7 @@ class Block:
         )
 
 
-def adjust(blocks, boundaries, sites, sweeps):
+def adjust(blocks, boundaries, sites, sweeps, progress=None):
     """With a fixed budget, minimize the affine proxy over each adjacent pair's shared cut."""
     starts = list(boundaries) + [len(blocks)]
     for iteration in range(sweeps):
@@ -84,6 +84,11 @@ def adjust(blocks, boundaries, sites, sweeps):
             if costs[best] < costs[b - a - 1]:
                 starts[k] = a + 1 + best
                 moved += 1
+        if progress:
+            direction = "left to right" if iteration % 2 == 0 else "right to left"
+            progress.line(
+                f"  REFINE cuts   pass {iteration + 1}/{sweeps}   {direction}   moved={moved}"
+            )
         if not moved:
             break
     groups = {}
@@ -95,7 +100,7 @@ def adjust(blocks, boundaries, sites, sweeps):
     return groups
 
 
-def agglomerate(model, state, budget, affine=False, sweeps=0):
+def agglomerate(model, state, budget, affine=False, sweeps=0, progress=None):
     """Merge adjacent microcells by least increase in a frozen quadratic proxy."""
     n = len(state.s)
     if not 1 <= budget <= n:
@@ -161,8 +166,12 @@ def agglomerate(model, state, budget, affine=False, sweeps=0):
             left[right[i]] = i
         offer(left[i])
         offer(i)
+    if progress:
+        progress.line(
+            f"  COMPRESS   {n:,} -> {budget:,} stored sites   adjacent joins={n - budget:,}   affine={affine}"
+        )
     if sweeps and affine:
-        nodes = adjust(blocks, nodes, state.s, sweeps)
+        nodes = adjust(blocks, nodes, state.s, sweeps, progress=progress)
     cuts = state.cuts[np.asarray(list(nodes.keys())[1:], dtype=int) - 1]
     if affine:
         slopes, offsets = zip(*(b.line() for b in nodes.values()))

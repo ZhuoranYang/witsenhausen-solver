@@ -40,10 +40,10 @@ def controller(model, state, e, linear=False):
     )
 
 
-def run(model, half, trace=False, folder=Path("runs")):
+def run(model, half, trace=False, folder=Path("runs"), *, progress=None):
     candidates = []
     for center in [True, False]:
-        s, e, h = solve(model, half, center, trace=trace)
+        s, e, h = solve(model, half, center, trace=trace, progress=progress)
         candidates.append((s, e, h))
     st, en, hist = min(candidates, key=lambda row: row[1].cost)
     key = f"k{model.k:.2f}-n{half}"
@@ -66,5 +66,16 @@ def run(model, half, trace=False, folder=Path("runs")):
     if trace:
         save(folder / "trace" / (key + ".json"), dict(**result, history=hist))
     save(folder / "summary" / (key + ".json"), result)
-    print(key, st.count, st.center, direct["cost"], flush=True)
+    if progress:
+        progress.section(
+            f"SELECT   {key}   {st.count} sites   central site={st.center}"
+        )
+        progress.line(
+            f"  Direct quadrature J={direct['cost']:.15f}   movement={direct['movement']:.11f}   estimation={direct['mse']:.11f}"
+        )
+        progress.line(
+            f"  Saved {folder}/atomic/{key}.json and {folder}/tangent/{key}.json"
+        )
+    else:
+        print(key, st.count, st.center, direct["cost"], flush=True)
     return result

@@ -19,13 +19,23 @@ In the classical problem the input has standard deviation 5, the noise has stand
 | [2D · triangular lattice](../runs/regimes/d2/01.json) | 0.124253 | 0.027659 | **0.151912** | 0.000236 |
 | [3D · checkerboard lattice](../runs/regimes/d3/01.json) | 0.119931 | 0.024424 | **0.144355** | 0.000319 |
 
-Applying the scalar controller twice would still cost 0.166922 per coordinate. The joint 2D policy lowers that cost by about **9%**. Both movement and estimation improve. SE measures numerical integration uncertainty for a fixed policy. We do not know the optimal 2D or 3D cost.
+Applying the scalar controller twice would still cost 0.166922 per coordinate. The joint 2D policy lowers that cost by about **9%**. Both movement and estimation improve. The 2D and 3D numbers are costs of specific controllers. The minimum possible cost in each dimension remains unknown.
+
+**What does SE mean?** Freeze Alice and Bob. Estimate their average cost eight times using independent scrambles of the integration points. The standard error (SE) is the sample standard deviation of those eight estimates divided by the square root of eight. In the [2D run](../runs/regimes/d2/01.json), the estimates range from 0.151020 to 0.153006. Their average is 0.151912 with SE 0.000236. This measures how accurately we evaluated this pair. A better design could still cost much less. [See the eight test estimates](../runs/logs/demo.log) or [compare independent simulations](results.md#checking-the-vector-costs).
 
 ### Read the controllers
 
 ![Alice’s scalar staircase and Bob’s smooth estimate alongside first-coordinate output maps for triangular and checkerboard codes](figures/controllers.png)
 
 **Read down each column.** Alice’s scalar rule jumps between nearly flat stretches. Bob averages the plausible signals near each switch, so his curve is smooth. In 2D, each hexagon groups nearby inputs around one center. Color shows the first output coordinate. Neighboring cells can share a color when they differ mainly in the second coordinate. The 3D column cuts through a full three-dimensional controller.
+
+### Explore the 2D controller
+
+![Two mesh surfaces for Alice and two for Bob, each showing one output coordinate over the input plane](figures/mesh.png)
+
+The two inputs lie on the floor of each plot. The height shows one output. Read the two rows at the same point to recover the full vector. On the left, each hexagonal patch is one of Alice’s cells. Moving one unit inside a cell moves her signal by about 0.034 units. Crossing a wall can change the signal abruptly. On the right, Bob has to average competing explanations of a noisy observation. His surface bends smoothly near those walls.
+
+[Download the interactive mesh](mesh.html) and open it locally. Drag any surface to rotate all four, or select **From above** to inspect the cells. The plot clips Alice’s exact affine patches at the edges of the viewing window. Bob’s surface uses an 81 × 81 grid of model estimates.
 
 ## How the algorithm learns
 
@@ -82,6 +92,7 @@ The demo fits the small scalar search and both classical lattice policies from s
 
 | Question | Run from the repository root |
 |---|---|
+| Can I recreate the five selected scalar controllers and verify their coefficients? | `python scripts/experiments.py controllers` |
 | Can I redraw these figures from the saved data? | `python scripts/experiments.py figures` |
 | Do the 2D and 3D particles follow the same paths? | `python scripts/experiments.py paths` |
 | Do fresh samples support all ten vector estimates? | `python scripts/experiments.py check` |
@@ -90,6 +101,22 @@ The demo fits the small scalar search and both classical lattice policies from s
 | Do the mathematical and numerical checks pass? | `python -m pytest -q` |
 
 The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/reproduction.json). The figures can be rebuilt without rerunning the searches.
+
+### Follow a run
+
+```sh
+python scripts/experiments.py demo --every 1 --log tmp/my-demo.log
+```
+
+The terminal and log show the same progress. The default interval prints every tenth accepted move, plus all structural operations. Use `--every 1` to see every move. Step numbers restart for each initialization. A positive gain means the cost went down. A zero at the displayed precision can occur near convergence. The solver counts reflected sites on both sides of zero. Merge indices and split sizes refer to the stored half.
+
+| Recorded run | What to look for |
+|---|---|
+| [Classical demo](../runs/logs/demo.log) | Watch the two scalar starts compete, then compare all lattice trials and held-out estimates. |
+| [Five scalar controllers](../runs/logs/controllers.log) | Follow each merge, tail insertion and split through compression, cut refinement and a new posterior evaluation. Each MATCH line checks the actual exported coefficients. |
+| [Free particles in 2D and 3D](../runs/logs/paths.log) | Compare fixed and moving cell walls, then inspect the five candidate displacements before the split. |
+
+Rebuild the interactive mesh with `python -m scripts.mesh`. The optional [browser check](../scripts/check_mesh.py) uses Playwright and Chrome or Chromium to refresh its static preview.
 
 ## Further reading
 

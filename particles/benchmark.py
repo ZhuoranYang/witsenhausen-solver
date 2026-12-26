@@ -67,7 +67,7 @@ def refit(values):
     return np.linalg.lstsq(design.reshape(-1, 2), target.ravel(), rcond=1e-9)[0]
 
 
-def search(d, k, sigma, data):
+def search(d, k, sigma, data, progress=None):
     family, base = GEOMETRY[d]
     cls = HierarchicalPolicy if d == 16 else Policy
     # Match the scale of the prior for small sigma and search in noise units otherwise.
@@ -78,8 +78,18 @@ def search(d, k, sigma, data):
 
     def offer(p, q):
         v = score(k, signals(p, data, q))[-1]
+        if progress:
+            status = (
+                "new best"
+                if not trials or v < min(t[0] for t in trials)
+                else "retain incumbent"
+            )
+            progress.line(
+                f"  Trial {len(trials) + 1:02d}   {phase:10} spacing={p.spacing:.5f}   gain={p.gain:.6f}   slope={p.slope:.6f}   train J={v:.10f}   {status}"
+            )
         trials.append((v, p))
 
+    phase = "SPACING"
     for spacing in center * np.array([0.8, 0.9, 0.96, 1, 1.04, 1.1, 1.2]):
         p = cls(d, family, float(spacing), 0.996, start_slope, 1.0, sigma=sigma)
         q = p.centers(x)
@@ -87,6 +97,7 @@ def search(d, k, sigma, data):
         offer(p, q)
     best = min(trials, key=lambda t: t[0])[1]
     for width in [0.04, 0.012]:
+        phase = f"TUNE {width:g}"
         q = best.centers(x)
         for c, b in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
             p = replace(
@@ -109,16 +120,28 @@ def stats(rows):
     )
 
 
-def fit_vector(d, k, sigma, seed=75813):
+def fit_vector(d, k, sigma, seed=75813, *, progress=None):
     """Fit a joint block from disjoint training, calibration and validation scrambles."""
     if d not in GEOMETRY or not (k > 0 and sigma > 0):
         raise ValueError("Use a supported dimension and positive k, sigma")
     info = regime(k, sigma)
+    if progress:
+        progress.section(
+            f"{d}D SEARCH   k={k:g}   sigma={sigma:g}   lattice={GEOMETRY[d][0]}   seed={seed}"
+        )
+        progress.line(
+            "  TRAIN   4,096 source and noise pairs   seven spacings followed by two local rounds"
+        )
     train = sample(d, sigma, k, 12, seed)
-    p, trials = search(d, k, sigma, train)
+    p, trials = search(d, k, sigma, train, progress)
     calibration = signals(p, sample(d, sigma, k, 13, seed + 1))
     bob = refit(calibration)
     alt = alternating(k, sigma, float(np.mean(calibration[1] ** 2)))
+    if progress:
+        progress.line(
+            f"  REFIT Bob   8,192 fresh pairs   original decoder weight={bob[0]:.8f}   observation weight={bob[1]:.8f}"
+        )
+        progress.line("  VALIDATE   four fresh scrambles of 4,096 pairs per decoder")
     options = {"raw": (1.0, 0.0), "refit": bob}
     validation = {key: [] for key in options}
     for j in range(4):
@@ -131,6 +154,12 @@ def fit_vector(d, k, sigma, seed=75813):
     # Use the exact linear comparator as a fallback. Do not use the theorem as a label.
     if v["mean"][2] + 2 * v["se"] >= info["linear"]["cost"]:
         winner = "linear"
+    if progress:
+        for name, res in validation.items():
+            progress.line(f"    {name:6} J={res['mean'][2]:.10f}   SE={res['se']:.3e}")
+        progress.line(
+            f"  SELECT {winner}   best mean + 2 SE={v['mean'][2] + 2 * v['se']:.10f}   linear J={info['linear']['cost']:.10f}"
+        )
     return dict(
         **info,
         d=d,
@@ -144,8 +173,12 @@ def fit_vector(d, k, sigma, seed=75813):
     )
 
 
-def evaluate(fit, d):
+def evaluate(fit, d, *, progress=None):
     p = make_policy(fit["policy"])
+    if progress:
+        progress.line(
+            f"  TEST   d={d}   blocks={d // p.d}   selected={fit['choice']}   eight independent scrambles"
+        )
     k, sigma = fit["k"], fit["sigma"]
     if d % p.d:
         raise ValueError("Whole blocks required")
@@ -163,11 +196,15 @@ def evaluate(fit, d):
         values = signals(p, (x, z, w))
         rows["raw"].append(score(k, values))
         rows["refit"].append(score(k, values, fit["bob"]))
+        if progress:
+            progress.line(
+                f"    Scramble {j + 1}/8   n={len(a):,}   raw J={rows['raw'][-1][2]:.9f}   refit J={rows['refit'][-1][2]:.9f}"
+            )
         rms_errors.append(rms(values[1], fit["linear"]["a"] * x) ** 2)
     out = {name: stats(row) for name, row in rows.items()}
     diff = np.subtract(rows["raw"], rows["refit"])[:, 2]
     selected = fit["choice"]
-    return dict(
+    result = dict(
         d=d,
         blocks=d // p.d,
         **out,
@@ -180,16 +217,30 @@ def evaluate(fit, d):
         se=0.0 if selected == "linear" else out[selected]["se"],
     )
 
+    if progress:
+        progress.line(
+            f"  RESULT   {selected}   J={result['cost']:.10f}   integration SE={result['se']:.3e}   paired refit gain={result['refit_gain']:+.3e}"
+        )
+    return result
+
 
 def run(d):
+    from .progress import Progress
+
+    progress = Progress()
     for index, (k, sigma) in enumerate(cases()):
+        progress.section(
+            f"VECTOR SWEEP   d={d}   {index + 1}/{len(cases())}   k={k:g}   sigma={sigma:g}"
+        )
         if d in (32, 64):
+            progress.line("  REUSE   fitted 16D policy on independent blocks")
             result = json.loads((OUT / f"d16/{index:02d}.json").read_text())
             del result["test"]
         else:
-            result = fit_vector(d, k, sigma, 1000000 + index * 10000 + d * 100)
-        result["test"] = evaluate(result, d)
-        print(d, index, k, sigma, result["choice"], result["test"]["cost"], flush=True)
+            result = fit_vector(
+                d, k, sigma, 1000000 + index * 10000 + d * 100, progress=progress
+            )
+        result["test"] = evaluate(result, d, progress=progress)
         save(OUT / f"d{d}/{index:02d}.json", result)
 
 

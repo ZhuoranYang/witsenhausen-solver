@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two dimensions · Controller mesh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#243e40;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:25px 30px 12px}h1,h2,p{margin:0}h1{font:600 32px/1.3 Georgia,serif}
+p{color:#526664;margin-top:6px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+article{border:1px solid #dbe0d8;border-radius:12px;background:#fffefa;overflow:hidden}
+h2{font-size:17px;font-weight:620;padding:13px 18px 0}span{float:right;color:#63746e;font-size:14px;font-weight:500}
+canvas{width:100%;display:block;touch-action:none;cursor:grab;aspect-ratio:1.64}canvas:active{cursor:grabbing}
+button{color:#243e40;background:white;border:1px solid #adbbb3;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#516561;margin:16px 0}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;gap:10px;color:#536869}
+i{display:inline-block;width:160px;height:12px;vertical-align:middle;margin:0 8px;background:linear-gradient(90deg,#245f63,#8abab0,#f5f1e7,#dfa583,#9b4d38)}
+@media(max-width:740px){main{padding:12px}section{grid-template-columns:1fr}span{font-size:12px}h2{font-size:15px}h1{font-size:25px}}
+</style>
+<main><header><h1>Two dimensions, two output coordinates</h1><b>k = 0.2 &nbsp; · &nbsp; σ = 5</b></header>
+<p>Each surface shows one output as a function of both inputs. Height and color encode the same value.</p>
+<section>
+<article><h2>Alice sends S₁<span>First coordinate</span></h2><canvas aria-label="First coordinate of Alice's rule"></canvas></article>
+<article><h2>Bob estimates S₁<span>First coordinate</span></h2><canvas aria-label="First coordinate of Bob's estimate"></canvas></article>
+<article><h2>Alice sends S₂<span>Second coordinate</span></h2><canvas aria-label="Second coordinate of Alice's rule"></canvas></article>
+<article><h2>Bob estimates S₂<span>Second coordinate</span></h2><canvas aria-label="Second coordinate of Bob's estimate"></canvas></article>
+</section>
+<footer><div>Alice jumps at cell walls. Bob averages nearby possibilities, smoothing the transitions.</div><div>−14<i></i>+14</div></footer>
+</main>
+<nav style="max-width:1080px;margin:12px auto 28px;padding:0 12px"><button id="reset">Reset view</button><button id="top">From above</button> Drag a surface to rotate all four. Use the arrow keys for small adjustments.</nav>
+<script>
+const data=__DATA__;
+const palette=[[36,95,99],[138,186,176],[245,241,231],[223,165,131],[155,77,56]];
+function color(v){
+ const t=Math.max(0,Math.min(3.9999,2+v/7)),j=Math.floor(t);
+ return 'rgb('+palette[j].map((s,k)=>Math.round(s+(t-j)*(palette[j+1][k]-s))).join(',')+')'
+}
+const n=data.bob.length;
+const obs=(i,j)=>[-10+20*i/(n-1),-10+20*j/(n-1),...data.bob[j][i]];
+const smooth=[];
+for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++)smooth.push([obs(i,j),obs(i+1,j),obs(i+1,j+1),obs(i,j+1)]);
+let angle=.74,elevation=.61;
+const panels=[...document.querySelectorAll("canvas")];
+function draw(canvas,index){
+ const ctx=canvas.getContext('2d'),bob=index%2,coord=2+(index>>1);
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+ ctx.scale(w*dpr/520,h*dpr/317);
+ const c=Math.cos(angle),s=Math.sin(angle),u=Math.cos(elevation),v=Math.sin(elevation);
+ const scale=Math.min(14,124/(14.15*v+6.7*u));
+ function proj(p){
+   const [x,y]=p,z=p[coord]*.47;
+   return [260+scale*(x*c-y*s),145-scale*((x*s+y*c)*v+z*u),(x*s+y*c)*u-z*v]
+ }
+ function pt(x,y,z){return proj([x,y,z,z])}
+ function stroke(p,q,style,lw=1){
+   ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=style;ctx.lineWidth=lw;ctx.stroke();
+ }
+ function label(p,t,offset=0,align="center"){
+   ctx.font="14px system-ui";ctx.fillStyle="#3b5555";ctx.textAlign=align;ctx.fillText(t,p[0],p[1]+offset)
+ }
+ for(let i=-10;i<=10;i+=5){
+   stroke(pt(-10,i,-14),pt(10,i,-14),'#d3ddd9');
+   stroke(pt(i,-10,-14),pt(i,10,-14),'#d3ddd9')
+ }
+ const x=s<0?10:-10,y=c<0?10:-10;
+ const corner=[[-10,-10],[-10,10],[10,10],[10,-10]].sort((a,b)=>pt(...a,0)[0]-pt(...b,0)[0])[0];
+ if(u>.22){
+   stroke(pt(...corner,-14),pt(...corner,14),"#859894");
+   for(const z of [-14,0,14]){const p=pt(...corner,z);p[0]-=8;label(p,z,5,"right")}
+ }
+ const faces=(bob?smooth:data.alice).map(a=>{
+   const points=a.map(proj);
+   return {points,depth:points.reduce((t,p)=>t+p[2],0)/a.length,fill:color(a.reduce((t,p)=>t+p[coord],0)/a.length)}
+ });
+ faces.sort((a,b)=>b.depth-a.depth);
+ ctx.lineJoin="round";
+ for(const face of faces){
+   ctx.beginPath();face.points.forEach(([a,b],j)=>j?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();
+   ctx.fillStyle=face.fill;ctx.fill();
+   ctx.lineWidth=bob?.52:1.3;ctx.strokeStyle=bob?"#44605b74":"#355954";ctx.stroke()
+ }
+ const t=bob?"y":"x";
+ for(const r of [-7,0,7]){
+   label(pt(r,y*1.12,-14),r===0?t+"₁":r,13);
+   label(pt(x*1.12,r,-14),r===0?t+"₂":r,13)
+ }
+}
+function redraw(){panels.forEach(draw)}
+let grab;
+for(const canvas of panels){
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,angle,elevation]};
+ canvas.onpointermove=e=>{if(!grab)return;angle=grab[2]+.009*(e.clientX-grab[0]);elevation=Math.max(.12,Math.min(Math.PI/2,grab[3]+.007*(e.clientY-grab[1])));redraw()};
+ canvas.onlostpointercapture=()=>grab=null;
+}
+document.querySelector("#reset").onclick=()=>{angle=.74;elevation=.61;redraw()};
+document.querySelector("#top").onclick=()=>{angle=0;elevation=Math.PI/2;redraw()};
+window.onkeydown=e=>{if(!e.key.startsWith("Arrow"))return;e.preventDefault();
+ angle+=e.key=="ArrowLeft"?-.1:e.key=="ArrowRight"?.1:0;
+ elevation=Math.max(.12,Math.min(Math.PI/2,elevation+(e.key=="ArrowUp"?.08:e.key=="ArrowDown"?-.08:0)));redraw()};
+window.onresize=redraw;redraw()
+</script></html>

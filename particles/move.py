@@ -55,14 +55,18 @@ def direction(v, diag, off, memory):
     return -z
 
 
-def relax(model, state, steps=60, callback=None):
+def relax(model, state, steps=60, callback=None, progress=None):
     e = evaluate(model, state)
     memory = []
     v, diag, off = metric(model, state, e)
+    initial_cost = e.cost
+    accepted = halvings = 0
+    reason = "iteration limit"
     for _ in range(steps):
         step = direction(v, diag, off, memory)
         slope = v @ step
         if -slope < 3e-17:
+            reason = "predicted gain below 3e-17"
             break
         eta = 1.0
         while eta > 1e-9:
@@ -78,11 +82,14 @@ def relax(model, state, steps=60, callback=None):
                 if new.cost <= e.cost + 2e-4 * eta * slope:
                     break
             eta *= 0.5
+            halvings += 1
         else:
             if memory:
                 memory.clear()
                 continue
+            reason = "line search exhausted"
             break
+        accepted += 1
         state, e = trial, new
         if callback:
             callback(state, e)
@@ -94,4 +101,6 @@ def relax(model, state, steps=60, callback=None):
         if dot > 1e-20:
             memory.append((step, delta, 1 / dot))
             memory = memory[-6:]
+    if progress:
+        progress.stop_moves(initial_cost, state, e, accepted, reason, halvings)
     return state, e

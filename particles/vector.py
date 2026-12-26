@@ -80,7 +80,7 @@ def evaluate(model, x, rule, s, t):
     return State(s, t, mass, means, risk, grad, float(cost))
 
 
-def relax(model, x, rule, a, steps=14, *, offsets=True, path=None):
+def relax(model, x, rule, a, steps=14, *, offsets=True, path=None, progress=None):
     history = []
     for _ in range(steps):
         ds = a.means - a.s - a.grad / (2 * model.K)
@@ -89,6 +89,10 @@ def relax(model, x, rule, a, steps=14, *, offsets=True, path=None):
             eta = 0.32 / 2**j
             trial = evaluate(model, x, rule, a.s + eta * ds, a.t + eta * dt)
             if trial and trial.cost < a.cost:
+                if progress:
+                    progress.line(
+                        f"  MOVE {len(history) + 1:02d}   eta={eta:.6g}   halvings={j}   train J={trial.cost:.10f}   gain={a.cost - trial.cost:+.3e}"
+                    )
                 a = trial
                 history.append(a.cost)
                 if path is not None:
@@ -108,7 +112,7 @@ def children(a, i, u, delta):
     return s, t
 
 
-def split(model, x, rule, a):
+def split(model, x, rule, a, progress=None):
     ids = assign(x, a.s, a.t)
     candidates = []
     for i in range(len(a.s)):
@@ -119,6 +123,15 @@ def split(model, x, rule, a):
     best = a
     for delta in [0.25, 0.125, 0.0625, 0.03125, 0.015625]:
         trial = evaluate(model, x, rule, *children(a, i, u, delta))
+        if progress:
+            value = (
+                "empty cell"
+                if trial is None
+                else f"train J={trial.cost:.10f}   gain vs parent={a.cost - trial.cost:+.3e}"
+            )
+            progress.line(
+                f"  SPLIT trial   site index={i}   offset={delta:g}   {value}"
+            )
         if trial and trial.cost < best.cost:
             best = trial
     return best
@@ -133,7 +146,7 @@ def validate(model, x, rule, a):
     return [float(move), float(error), float(move + error)]
 
 
-def pilot(d, *, path=None):
+def pilot(d, *, path=None, progress=None):
     model = Model()
     x = model.sigma * normal(d, 15, 11)
     rule = noise(d, 9, 12)
@@ -141,17 +154,46 @@ def pilot(d, *, path=None):
     seed = evaluate(model, x, rule, s, np.zeros(len(s)))
     if seed is None:
         raise ValueError("An initial cell is empty")
+    if progress:
+        progress.section(
+            f"{d}D FREE PARTICLES   k={model.k:g}   sigma={model.sigma:g}   training inputs={len(x):,}"
+        )
+        progress.line(f"  SEED   spacing=6   sites={len(s)}   train J={seed.cost:.10f}")
     trials = [(6.0, seed)]
     for distance in np.arange(6.25, 8.01, 0.25):
         trial = evaluate(model, x, rule, distance * lattice(d), seed.t)
         if trial:
             trials.append((distance, trial))
+            if progress:
+                progress.line(
+                    f"  SPACING trial   distance={distance:.2f}   train J={trial.cost:.10f}"
+                )
     spacing, tuned = min(trials, key=lambda a: a[1].cost)
-    voronoi, plain_moves = relax(model, x, rule, seed, offsets=False)
+    if progress:
+        progress.line(f"  SELECT spacing={spacing:g}   train J={tuned.cost:.10f}")
+        progress.section(
+            f"{d}D CONTROL   restart from seed, move sites with offsets fixed"
+        )
+    voronoi, plain_moves = relax(model, x, rule, seed, offsets=False, progress=progress)
+    if progress:
+        progress.section(
+            f"{d}D FREE   restart from seed, move sites and offsets together"
+        )
     if path is not None:
         path.append(seed)
-    free, moves = relax(model, x, rule, seed, path=path)
-    extra = split(model, x, rule, free)
+    free, moves = relax(model, x, rule, seed, path=path, progress=progress)
+    if progress:
+        progress.section(
+            f"{d}D SPLIT   try five displacements in the highest-scatter cell"
+        )
+    extra = split(model, x, rule, free, progress=progress)
+    if progress:
+        progress.line(
+            f"  SPLIT {'accepted' if extra is not free else 'rejected'}   sites={len(free.s)} -> {len(extra.s)}   train J={extra.cost:.10f}"
+        )
+        progress.section(
+            f"{d}D HELD-OUT COSTS   eight new scrambles per frozen candidate"
+        )
     if path is not None and extra is not free:
         path.append(extra)
     stages = {}
@@ -183,7 +225,21 @@ def pilot(d, *, path=None):
             mean=scores.mean(axis=0).tolist(),
             se=scores[:, 2].std(ddof=1) / np.sqrt(len(scores)),
         )
-        print(d, name, len(a.s), a.cost, scores.mean(0), stages[name]["se"], flush=True)
+        if progress:
+            move, error, total = scores.mean(0)
+            progress.line(
+                f"  {name:9} sites={len(a.s)}   motion={move:.9f}   estimation={error:.9f}   J={total:.9f}   SE={stages[name]['se']:.3e}"
+            )
+        else:
+            print(
+                d,
+                name,
+                len(a.s),
+                a.cost,
+                scores.mean(0),
+                stages[name]["se"],
+                flush=True,
+            )
     return dict(
         d=d,
         k=model.k,
