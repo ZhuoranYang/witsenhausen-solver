@@ -6,7 +6,7 @@ Each row compares per-coordinate costs. **Yes** means linear is globally optimal
 
 [1D](#1d) · [2D](#2d) · [3D](#3d) · [4D](#4d) · [5D](#5d) · [8D](#8d) · [16D](#16d) · [32D](#32d) · [64D](#64d)
 
-![Cost comparisons for every setting](comparison.png)
+![Both fits match linear in 90 of 90 linear-optimal cases. Where linear is suboptimal, direct fits beat it in 78 of 117 cases and block selection in 89 of 117.](comparison.png)
 
 The direct columns use the indicated dimension, with repeated 16D controllers at 32D and 64D. The block column permits smaller fitted policies. SE describes integration uncertainty for the direct estimate. A dash denotes quadrature or an analytic evaluation. The CSV adds block widths and SE, scalar grid checks, the pre-merge cost and local-fit errors. Displayed digits identify the numerical output. Differences below the integration uncertainty are unresolved.
 
