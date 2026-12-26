@@ -1,16 +1,17 @@
 """Illustrate analytically derived indifference sets for two competing actions."""
 
 from pathlib import Path
+from particles.records.palette import INK as ink, PAPER, BLUE, ORANGE as accent
 import matplotlib.pyplot as plt
 import numpy as np
 
 out = Path(__file__).resolve().parents[1] / "docs" / "figures"
-ink, left, right, accent = "#304644", "#c3d2c9", "#eed9c6", "#95593d"
+left, right = "#bfdced", "#f9d3b3"
 plt.rcParams.update({"text.color": ink, "axes.labelcolor": ink, "font.size": 11})
 fig, axes = plt.subplots(1, 3, figsize=(12, 4.0), layout="constrained")
 a = axes[0]
-a.plot([-2, 0], [0, 0], c="#759486", lw=12)
-a.plot([0, 2], [0, 0], c="#d2a17c", lw=12)
+a.plot([-2, 0], [0, 0], c=BLUE, lw=12)
+a.plot([0, 2], [0, 0], c=accent, lw=12)
 a.scatter([0], [0], color=ink, s=66, zorder=3)
 a.text(0, 0.27, r"$b=0$", ha="center")
 a.text(-1.1, -0.55, "send A", ha="center")
@@ -36,9 +37,9 @@ for ax in axes:
     for spine in ax.spines.values():
         spine.set_visible(False)
 fig.suptitle(
-    "Where would Alice switch?    /    The dashed curve raises the cost of B.",
+    "Where does Alice switch?    ·    The dashed line shows the switch when B costs more.",
     fontsize=14,
     weight="bold",
     color=ink,
 )
-fig.savefig(out / "switches.png", dpi=165, facecolor="#fcfaf6", bbox_inches="tight")
+fig.savefig(out / "switches.png", dpi=165, facecolor=PAPER, bbox_inches="tight")

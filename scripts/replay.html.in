@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How signal clusters form · Witsenhausen</title>
 <style>
-:root{--ink:#304943;--muted:#657570;--bg:#f5f3ed;--card:#fffef9;--sage:#638c80;--clay:#b3694a;--line:#d9ddd3}
+:root{--ink:#1e3348;--muted:#50647a;--bg:#f2f4f7;--card:#fffef9;--sage:#27618c;--clay:#ae4623;--line:#d9ddd3}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1080px;margin:0 auto;padding:30px 26px}header,section,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
 h1,h2,p{margin:0}h1{font:40px/1.25 Georgia,serif;letter-spacing:-1px}h2{font:24px/1.4 Georgia,serif}
@@ -28,14 +28,14 @@ footer{margin-top:12px;color:var(--muted);font-size:13px}#action{color:var(--cla
 <article><h2>From source to signal</h2>
 <p>Each vertical strip of inputs sends one value.</p>
 <svg id="map" viewBox="0 0 460 291" aria-label="Source to signal staircase"></svg>
-<p>Teal shows Alice’s map. The diagonal shows zero movement. Both axes show the central region.</p></article>
+<p><b style="color:var(--sage)">━ Alice’s signal</b> &nbsp; ╱ Zero movement &nbsp; · &nbsp; Central region</p></article>
 <article><div class="row"><h2>Signal law Q</h2><select id="view"><option value="all">Central region</option><option value="zoom">First cluster</option></select></div>
 <p>Height gives the probability of each signal.</p><svg id="law" viewBox="0 0 460 291" aria-label="Atomic law with stem height proportional to probability"></svg>
 <p>The vertical scale adjusts to each frame. Zoom in to see the individual particles inside a cluster.</p></article>
 </div>
 <article class="timeline">
 <div class="row"><h2>Optimization path</h2><small id="index"></small></div>
-<p id="readout"></p>
+<p id="readout"></p><p><b style="color:var(--sage)">━ Completed</b> &nbsp; <b style="color:var(--clay)">● Merge</b> &nbsp; ● Other changes &nbsp; <b style="color:var(--clay)">│ Current step</b></p>
 <svg id="cost" viewBox="0 0 940 82" preserveAspectRatio="none" aria-label="Log cost difference from the final atomic cost"></svg>
 <div class="row"><button id="play">Play</button><button id="prev">Back</button><input aria-label="Keyframe" id="bar" type="range" min="0"><button id="next">Next</button><button id="end">Final</button></div>
 </article>
@@ -43,7 +43,7 @@ footer{margin-top:12px;color:var(--muted);font-size:13px}#action{color:var(--cla
 </main>
 <script type="application/json" id="trace">__TRACE__</script>
 <script>
-const $=id=>document.getElementById(id),data=JSON.parse($('trace').textContent),sage='#4f8175',ink='#324d47',clay='#b56748',grid='#e4e7df';
+const $=id=>document.getElementById(id),data=JSON.parse($('trace').textContent),sage='#27618c',ink='#1e3348',clay='#ae4623',grid='#e4e7df';
 let h,i,timer;
 const line=(a,b,c,d,color=grid,w=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'"/>';
 const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';

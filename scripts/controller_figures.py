@@ -2,6 +2,14 @@
 
 import json
 from pathlib import Path
+from particles.records.palette import (
+    INK,
+    MUTED as FADE,
+    PAPER,
+    BLUE,
+    ORANGE,
+    FIELD as SIGNAL_COLORS,
+)
 
 import matplotlib
 
@@ -15,11 +23,7 @@ from particles.vector.benchmark import make_policy
 from particles.vector.free import assign
 
 OUT = Path("docs/figures")
-INK, FADE, PAPER, SAGE, RUST = "#233e40", "#536869", "#faf9f4", "#287265", "#a75239"
-FIELD = LinearSegmentedColormap.from_list(
-    "signal",
-    ["#205d61", "#70a59b", "#c2d8cd", "#f5f1e7", "#eac6ac", "#cb8869", "#964534"],
-)
+FIELD = LinearSegmentedColormap.from_list("signal", SIGNAL_COLORS)
 plt.rcParams.update(
     {
         "axes.spines.top": False,
@@ -86,7 +90,7 @@ def staircase(ax, edges, intercepts, slopes, limit=12):
     )
     ax.add_collection(
         LineCollection(
-            lines[xy[:, 1] > xy[:, 0]], colors=SAGE, linewidths=2.4, capstyle="round"
+            lines[xy[:, 1] > xy[:, 0]], colors=BLUE, linewidths=2.4, capstyle="round"
         )
     )
 
@@ -127,7 +131,7 @@ def controllers():
         )
         ax.set_ylabel(label, labelpad=8, weight="bold")
         ax.grid(color="#e8e7de")
-        ax.plot([-12, 12], [-12, 12], ls="--", color="#acb6b0", lw=1.3)
+        ax.plot([-12, 12], [-12, 12], ls="--", color="#74889a", lw=1.3)
         if i == 0:
             staircase(
                 ax,
@@ -137,7 +141,7 @@ def controllers():
             )
         else:
             y = np.linspace(-12, 12, 1801)
-            ax.plot(y, f.decode(y), color=RUST, lw=2.5)
+            ax.plot(y, f.decode(y), color=ORANGE, lw=2.5)
         ax.set_xlabel("State x" if not i else "Observation y", labelpad=2)
         for d in [2, 3]:
             fit = read(f"regimes/d{d}/01/result.json")
@@ -165,10 +169,22 @@ def controllers():
     save(fig, "controllers")
 
 
+def map_key(fig, image, bottom):
+    bar = fig.colorbar(
+        image,
+        cax=fig.add_axes([0.12, bottom, 0.25, 0.013]),
+        orientation="horizontal",
+        ticks=[-15, 0, 15],
+    )
+    bar.ax.tick_params(labelsize=9, pad=2)
+    bar.outline.set_visible(False)
+    fig.text(0.045, bottom + 0.002, "Output S₁", size=10, weight="bold")
+
+
 def progression():
     fig, axes = plt.subplots(3, 4, figsize=(12.6, 10))
     fig.subplots_adjust(
-        left=0.092, right=0.965, top=0.813, bottom=0.095, wspace=0.24, hspace=0.51
+        left=0.092, right=0.965, top=0.813, bottom=0.126, wspace=0.24, hspace=0.51
     )
     heading(
         fig,
@@ -206,7 +222,7 @@ def progression():
                 x = plane(d, 251, z=0)
                 sites = np.array(row["sites"])
                 ids = assign(x, sites, row["offsets"])
-                field(a, sites[ids, 0])
+                image = field(a, sites[ids, 0])
                 # Mark cell boundaries by differences of labels, even for nearly equal outputs.
                 ids = ids.reshape(251, 251)
                 boundary = np.zeros_like(ids)
@@ -219,7 +235,7 @@ def progression():
                 if j == 2:
                     a.add_patch(
                         plt.Circle(
-                            (0, 0), 0.9, edgecolor=RUST, facecolor="none", lw=1.9
+                            (0, 0), 0.9, edgecolor=ORANGE, facecolor="none", lw=1.9
                         )
                     )
             if j == 0:
@@ -231,8 +247,8 @@ def progression():
         a = axes[d - 1, 3]
         costs = np.array([r["cost"] for r in hist])
         x = np.arange(len(costs))
-        a.plot(x, costs, color=SAGE, lw=2.2)
-        a.scatter(indices, costs[indices], color=RUST, s=36, zorder=4)
+        a.plot(x, costs, color=BLUE, lw=2.2)
+        a.scatter(indices, costs[indices], color=ORANGE, s=36, zorder=4)
         if d == 1:
             a.set_xscale("symlog", linthresh=5)
             a.set_xticks([0, 5, 40, 362], labels=["0", "5", "40", "362"])
@@ -245,7 +261,7 @@ def progression():
             0.82,
             f"{costs[-1]:.6f}",
             ha="right",
-            color=RUST,
+            color=ORANGE,
             transform=a.transAxes,
             weight="bold",
             size=12,
@@ -260,10 +276,11 @@ def progression():
             size=10,
         )
         a.set_xlabel("Accepted step", size=10)
+    map_key(fig, image, 0.032)
     fig.text(
-        0.045,
-        0.023,
-        "Color shows S₁ against x₁ and x₂, with x₃ = 0 in 3D. Rings mark the split cell. The 1D step axis compresses steps after 5.",
+        0.405,
+        0.031,
+        "Dots mark the displayed steps. Rings mark split cells. In 3D, x₃ = 0.\nThe dashed line shows identity. The 1D time axis compresses after step 5.",
         color=FADE,
         fontsize=10.5,
     )
@@ -273,7 +290,7 @@ def progression():
 def structured():
     fig, axes = plt.subplots(2, 4, figsize=(12.6, 7.2))
     fig.subplots_adjust(
-        left=0.085, right=0.97, top=0.775, bottom=0.145, wspace=0.26, hspace=0.38
+        left=0.085, right=0.97, top=0.775, bottom=0.171, wspace=0.26, hspace=0.38
     )
     heading(
         fig,
@@ -294,24 +311,25 @@ def structured():
             p = make_policy(
                 dict(fit["policy"], spacing=spacing, gain=gain, slope=slope)
             )
-            field(a, p.send(plane(d, 251))[:, 0])
+            image = field(a, p.send(plane(d, 251))[:, 0])
             if j == 0:
                 a.set_ylabel(f"{d}D   /   x₂", weight="bold")
             a.set_xlabel(f"Spacing {spacing:.3f}")
         costs = rows[:, -1]
         a = axes[i, 3]
         x = np.arange(1, len(costs) + 1)
-        a.axvspan(7.5, 15.5, color="#e8eeeb")
-        a.plot(x, costs, "o", color="#87a49c", markersize=5)
-        a.step(x, np.minimum.accumulate(costs), where="post", lw=2, color=SAGE)
-        a.scatter([4], [costs[3]], color=RUST, s=45, zorder=4)
+        a.axvspan(7.5, 15.5, color="#e5eef5")
+        a.plot(x, costs, "o", color="#607a93", markersize=5)
+        a.step(x, np.minimum.accumulate(costs), where="post", lw=2, color=BLUE)
+        a.scatter([4], [costs[3]], color=ORANGE, marker="D", s=45, zorder=4)
         a.set(xticks=[1, 4, 7, 11, 15], xlabel="Trial")
         a.set_ylim(costs.min() - 0.01, 0.25)
         a.grid(axis="y", color="#dfe3de")
+    map_key(fig, image, 0.048)
     fig.text(
-        0.047,
-        0.034,
-        "Maps show S₁ with x₁ horizontal and x₃ = 2 in 3D. Dots are trials. The line tracks the lowest cost so far. Shading marks local tuning.",
+        0.404,
+        0.046,
+        "Dots mark trials and the diamond marks the winner. The step line tracks\nthe best cost. Shading marks local tuning. In 3D, x₃ = 2.",
         fontsize=10.5,
         color=FADE,
     )

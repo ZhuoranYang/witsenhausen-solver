@@ -18,16 +18,19 @@ from particles.scalar.model import Model  # noqa: E402
 
 dest = root / "docs/figures"
 dest.mkdir(parents=True, exist_ok=True)
-ink = "#29483f"
-sage = "#4d8174"
-blue = "#637d95"
-clay = "#b46948"
-gold = "#b09151"
-plum = "#917080"
-muted = "#62746e"
-grid = "#dbe2dd"
-paper = "#fffefa"
-palette = [blue, sage, clay, plum, gold]
+from particles.records.palette import (  # noqa: E402
+    INK as ink,
+    BLUE as primary,
+    GREEN as green,
+    ORANGE as orange,
+    GOLD as gold,
+    PURPLE as plum,
+    MUTED as muted,
+    GRID as grid,
+    PAPER as paper,
+)
+
+palette = [green, primary, orange, plum, gold]
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
@@ -114,9 +117,9 @@ def title(ax, t):
 
 
 def sequence(h):
-    fig, axes = plt.subplots(3, 2, figsize=(10, 6.85))
+    fig, axes = plt.subplots(3, 2, figsize=(10, 7.32))
     fig.subplots_adjust(
-        left=0.065, right=0.98, bottom=0.092, top=0.948, hspace=0.68, wspace=0.22
+        left=0.065, right=0.98, bottom=0.092, top=0.895, hspace=0.68, wspace=0.22
     )
     for idx, (i, label) in enumerate(
         [
@@ -135,8 +138,20 @@ def sequence(h):
         edges = np.arange(-17.25, 17.5, 0.5)
         pm = np.histogram(s, edges, weights=w)[0]
         smooth = np.diff(ndtr(edges[:, None] - s), axis=0) @ w
-        ax.bar((edges[:-1] + edges[1:]) / 2, pm, 0.38, color=sage)
-        ax.plot((edges[:-1] + edges[1:]) / 2, smooth, color=clay, lw=2)
+        ax.bar(
+            (edges[:-1] + edges[1:]) / 2,
+            pm,
+            0.38,
+            color=primary,
+            label="Alice’s signal S",
+        )
+        ax.plot(
+            (edges[:-1] + edges[1:]) / 2,
+            smooth,
+            color=orange,
+            lw=2,
+            label="Bob’s observation Y",
+        )
         ax.set_yticks([0, 0.2, 0.4, 0.6])
         ax.yaxis.set_major_formatter(PercentFormatter(1, 0))
         ax.set_ylim(0, 0.72)
@@ -150,10 +165,17 @@ def sequence(h):
             transform=ax.transAxes,
             ha="right",
             va="top",
-            color=blue,
+            color=green,
         )
         if idx >= 4:
             ax.set_xlabel("Signal or observation")
+    fig.legend(
+        *axes.flat[0].get_legend_handles_labels(),
+        loc="upper center",
+        ncol=2,
+        frameon=False,
+        title="Probability in each bin of width 0.5",
+    )
     save(fig, "signal-law")
     fig, ax = plt.subplots(1, 2, figsize=(10, 2.52))
     fig.subplots_adjust(left=0.07, right=0.985, bottom=0.23, top=0.825, wspace=0.245)
@@ -163,14 +185,16 @@ def sequence(h):
         r = h[i]
         x = np.linspace(0, 3.27, 800)
         y = np.array(r["sites"])[np.searchsorted(r["cuts"], x)]
-        ax[0].step(x, y, where="post", label=label, color=[clay, blue, sage][k], lw=1.7)
+        ax[0].step(
+            x, y, where="post", label=label, color=[orange, green, primary][k], lw=1.7
+        )
         s, p = full(r)
         mask = abs(s) < 0.16
         ax[1].vlines(
             s[mask],
             0,
             p[mask],
-            color=[clay, blue, sage][k],
+            color=[orange, green, primary][k],
             lw=[3, 2, 1][k],
             alpha=0.87,
         )
@@ -206,26 +230,35 @@ def trajectories(series):
     ):
         title(target, name)
     x = vals("step")
-    ax.semilogy(x, vals("cost") - 0.16692231009554065, color=sage, lw=2.1)
+    ax.semilogy(x, vals("cost") - 0.16692231009554065, color=primary, lw=2.1)
     ax.set_yticks([1, 1e-2, 1e-4, 1e-6])
     for key, col, lab in [
-        ("movement", blue, "Movement"),
-        ("mmse", clay, "Estimation"),
+        ("movement", green, "Movement"),
+        ("mmse", orange, "Estimation"),
         ("cost", ink, "Total"),
     ]:
         b.plot(x[:31], vals(key)[:31], color=col, lw=2, label=lab)
     b.legend(frameon=False, fontsize=9)
-    c.step(x, vals("count"), color=sage, lw=2, where="post")
+    c.step(x, vals("count"), color=primary, lw=2, where="post")
     c.set_xlabel("Accepted step")
-    d.semilogy(x[1:], np.maximum(vals("w2_step")[1:], 1e-13), color=blue, lw=1.1)
-    for op, col in [
-        ("merge", clay),
-        ("tail", plum),
-        ("split", sage),
-        ("rebalance", gold),
+    d.semilogy(x[1:], np.maximum(vals("w2_step")[1:], 1e-13), color=green, lw=1.1)
+    for op, col, shape in [
+        ("merge", orange, "s"),
+        ("tail", plum, "^"),
+        ("split", primary, "o"),
+        ("rebalance", gold, "D"),
     ]:
         mask = vals("operation") == op
-        d.scatter(x[mask], vals("w2_step")[mask], s=17, c=col, zorder=4)
+        d.scatter(
+            x[mask],
+            vals("w2_step")[mask],
+            s=22,
+            c=col,
+            marker=shape,
+            label=op,
+            zorder=4,
+        )
+    d.legend(fontsize=8, ncol=2, framealpha=0.94, edgecolor="none")
     d.set_xlabel("Accepted step")
     d.set_yticks([1.0, 1e-4, 1e-8, 1e-12])
     save(fig, "trajectory")
@@ -238,7 +271,7 @@ def trajectories(series):
             [r["cost"] for r in rows],
             lw=1.8,
             color=palette[j],
-            label=f"{(j + 1) / 10:.1f}",
+            label=f"k={(j + 1) / 10:.1f}",
         )
         ax[1].semilogy(x, [r["count"] for r in rows], color=palette[j], lw=1.7)
     title(ax[0], "Atomic cost across all settings")
@@ -248,7 +281,7 @@ def trajectories(series):
         loc="upper right",
         frameon=False,
         fontsize=8,
-        columnspacing=0.9,
+        columnspacing=0.65,
         handlelength=1,
     )
     ax[0].set_ylim(0.0, 1.23)
@@ -263,14 +296,14 @@ def comparison():
     s = json.loads((root / "runs/precision/scale.json").read_text())
     n = np.array([r["count"] for r in s])
     g = np.array([r["cost"] - 0.16692231009554065 for r in s])
-    ax[0].loglog(n, g, "o", ms=7, color=sage, label="Computed")
+    ax[0].loglog(n, g, "o", ms=7, color=primary, label="Computed")
     ax[0].loglog(n, 0.0947 / n**2, lw=1.6, color=ink, ls="--", label="0.0947 / N²")
     ax[0].set_xlabel("Total levels N")
     ax[0].legend(frameon=False, fontsize=9)
     title(ax[0], "Excess cost of flat signals")
     for mode, color, label in [
-        ("compact-flat", blue, "Flat"),
-        ("refined-affine", clay, "One slope"),
+        ("compact-flat", green, "Flat"),
+        ("refined-affine", orange, "One slope"),
     ]:
 
         def row(n):

@@ -2,17 +2,17 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two dimensions · Controller mesh</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#243e40;font:16px/1.4 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f9f9f6;color:#1e3348;font:16px/1.4 system-ui,sans-serif}
 main{max-width:1140px;margin:auto;padding:25px 30px 12px}h1,h2,p{margin:0}h1{font:600 32px/1.3 Georgia,serif}
-p{color:#526664;margin-top:6px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+p{color:#50647a;margin-top:6px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
 article{border:1px solid #dbe0d8;border-radius:12px;background:#fffefa;overflow:hidden}
 h2{font-size:17px;font-weight:620;padding:13px 18px 0}span{float:right;color:#63746e;font-size:14px;font-weight:500}
 canvas{width:100%;display:block;touch-action:none;cursor:grab;aspect-ratio:1.64}canvas:active{cursor:grabbing}
-button{color:#243e40;background:white;border:1px solid #adbbb3;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button{color:#1e3348;background:white;border:1px solid #adbbb3;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
 nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#516561;margin:16px 0}
 footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;gap:10px;color:#536869}
-i{display:inline-block;width:160px;height:12px;vertical-align:middle;margin:0 8px;background:linear-gradient(90deg,#245f63,#8abab0,#f5f1e7,#dfa583,#9b4d38)}
+i{display:inline-block;width:160px;height:12px;vertical-align:middle;margin:0 8px;background:linear-gradient(90deg,#174b77,#89b9d9,#fbf7ee,#efa475,#943618)}
 @media(max-width:740px){main{padding:12px}section{grid-template-columns:1fr}span{font-size:12px}h2{font-size:15px}h1{font-size:25px}}
 </style>
 <main><header><h1>Two dimensions, two output coordinates</h1><b>k = 0.2 &nbsp; · &nbsp; σ = 5</b></header>
@@ -23,12 +23,12 @@ i{display:inline-block;width:160px;height:12px;vertical-align:middle;margin:0 8p
 <article><h2>Alice sends S₂<span>Second coordinate</span></h2><canvas aria-label="Second coordinate of Alice's rule"></canvas></article>
 <article><h2>Bob estimates S₂<span>Second coordinate</span></h2><canvas aria-label="Second coordinate of Bob's estimate"></canvas></article>
 </section>
-<footer><div>Alice jumps at cell walls. Bob averages nearby possibilities, smoothing the transitions.</div><div>−14<i></i>+14</div></footer>
+<footer><div>Alice jumps at cell walls. Bob averages nearby possibilities, smoothing the transitions.</div><div>Output &nbsp; −14<i style="text-align:center;line-height:12px;font:600 12px/12px system-ui">0</i>+14</div></footer>
 </main>
 <nav style="max-width:1080px;margin:12px auto 28px;padding:0 12px"><button id="reset">Reset view</button><button id="top">From above</button> Drag a surface to rotate all four. Use the arrow keys for small adjustments.</nav>
 <script>
 const data=__DATA__;
-const palette=[[36,95,99],[138,186,176],[245,241,231],[223,165,131],[155,77,56]];
+const palette=[[23,75,119],[137,185,217],[251,247,238],[239,164,117],[148,54,24]];
 function color(v){
  const t=Math.max(0,Math.min(3.9999,2+v/7)),j=Math.floor(t);
  return 'rgb('+palette[j].map((s,k)=>Math.round(s+(t-j)*(palette[j+1][k]-s))).join(',')+')'
@@ -76,7 +76,7 @@ function draw(canvas,index){
  for(const face of faces){
    ctx.beginPath();face.points.forEach(([a,b],j)=>j?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();
    ctx.fillStyle=face.fill;ctx.fill();
-   ctx.lineWidth=bob?.52:1.3;ctx.strokeStyle=bob?"#44605b74":"#355954";ctx.stroke()
+   ctx.lineWidth=bob?.52:1.3;ctx.strokeStyle=bob?"#263b5274":"#243d54";ctx.stroke()
  }
  const t=bob?"y":"x";
  for(const r of [-7,0,7]){

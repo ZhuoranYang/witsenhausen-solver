@@ -45,7 +45,7 @@ A **particle** is a possible signal. Its weight is the probability that Alice se
 
 ![Animation of the six stages of a scalar particle run, with the measured signal map, decoder and cost](figures/particle-flow.gif)
 
-The animation uses 32 snapshots from the [recorded 719-site run](../runs/precision/k0.20-n360/trace.json). The green segments are Alice’s signal levels. The orange curve is Bob’s posterior mean. The step counter skips intermediate updates. The horizontal window shows the center of the map, while the tail panel shows what happens outside it.
+The animation uses 32 snapshots from the [recorded 719-site run](../runs/precision/k0.20-n360/trace.json). The blue segments are Alice’s signal levels. The orange curve is Bob’s posterior mean. The step counter skips intermediate updates. The horizontal window shows the center of the map, while the tail panel shows what happens outside it.
 
 ![Before and after cartoons of the first merge and one split in the same run](figures/merge-split.png)
 
@@ -122,7 +122,7 @@ The demo fits the small scalar search and both classical lattice policies from s
 | Can I reproduce the large scalar runs at all five prices? | `python scripts/experiments.py precision` |
 | Do the mathematical and numerical checks pass? | `python -m pytest -q` |
 
-The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/precision/reproduction.json). The figures can be rebuilt without rerunning the searches.
+The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/precision/reproduction.json). The figures can be rebuilt without rerunning the searches. For the run plots and the comparison with linear control, use `python -m scripts.archive`. Redraw the tail search with `python -m scripts.tails --plot`. The shared [palette](../particles/records/palette.py) pairs colors with symbols or direct labels. In the comparison grid, ↓ means lower cost, = means agreement within 10⁻¹² and ↑ means higher cost.
 
 ### Follow a run
 

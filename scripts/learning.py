@@ -1,6 +1,12 @@
 """Plot saved training choices and evaluations. No fitted constants in the plot."""
 
 from pathlib import Path
+from particles.records.palette import (
+    INK as ink,
+    BLUE as primary,
+    ORANGE as orange,
+    PAPER as paper,
+)
 import json
 
 import numpy as np
@@ -14,12 +20,7 @@ def read(name):
     return json.loads((root / f"runs/law/{name}.json").read_text())
 
 
-ink = "#374b48"
-sage = "#75958e"
-clay = "#b67560"
-sand = "#dbc7ab"
-paper = "#fcfaf7"
-blue = "#7c829b"
+sand = "#bacddd"
 plt.rcParams.update(
     {
         "axes.facecolor": paper,
@@ -71,7 +72,7 @@ def main():
             fmt="o",
             ms=7,
             capsize=4,
-            color=ink if key == "reference" else sage,
+            color=ink if key == "reference" else primary,
         )
         a.text(x + 0.001, i, f"{x:.5f}", va="center", fontsize=9)
     a.set(
@@ -79,7 +80,7 @@ def main():
         yticklabels=labels,
         xlim=(0.089, 0.113),
         ylim=(4.5, -0.5),
-        xlabel="16D cost per coordinate   /   lower is better",
+        xlabel="16D cost per coordinate  ·  bars show ±1 SE",
     )
     a.grid(axis="x", alpha=0.2)
     b.set_title("02    The 32 shifts", loc="left", pad=15)
@@ -87,7 +88,7 @@ def main():
     b.imshow(
         bits,
         aspect="auto",
-        cmap=ListedColormap(["#e5ded2", sage]),
+        cmap=ListedColormap(["#e3e8ed", primary]),
         interpolation="nearest",
     )
     b.set(
@@ -98,17 +99,26 @@ def main():
         yticklabels=[1, 8, 16, 24, 32],
         ylabel="Order added",
     )
+    from matplotlib.patches import Patch
+
+    b.legend(
+        handles=[Patch(color="#e3e8ed", label="0"), Patch(color=primary, label="½")],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.11),
+        ncol=2,
+        frameon=False,
+    )
     c.set_title("03    Expanding the alphabet", loc="left", pad=15)
     for j, key in enumerate(["n8", "n16", "n32", "n64"]):
         row = runs[key]
         m, e, total = row["mean"]
-        c.bar(j, m, width=0.63, color=sage, label="Movement" if j == 0 else None)
+        c.bar(j, m, width=0.63, color=primary, label="Movement" if j == 0 else None)
         c.bar(
             j,
             e,
             width=0.63,
             bottom=m,
-            color=clay,
+            color=orange,
             yerr=row["se"],
             capsize=3,
             label="Estimation" if j == 0 else None,

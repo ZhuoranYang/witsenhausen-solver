@@ -2,6 +2,14 @@
 
 import json
 from pathlib import Path
+from particles.records.palette import (
+    INK as ink,
+    BLUE as primary,
+    ORANGE as orange,
+    PURPLE as purple,
+    PAPER as paper,
+    CELLS,
+)
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 import numpy as np
@@ -15,12 +23,7 @@ def read(key):
     return json.loads((root / f"runs/structured/{key}.json").read_text())
 
 
-ink = "#354947"
-green = "#5e847d"
-red = "#a66250"
-sand = "#d3aa87"
-blue = "#8589a4"
-paper = "#faf9f6"
+sand = "#d49454"
 plt.rcParams.update(
     {
         "font.size": 10,
@@ -43,9 +46,7 @@ def planar():
     data = read("planar")
     fig, axes = plt.subplots(1, 4, figsize=(13, 3.9), layout="constrained")
     y, x = np.mgrid[-18:18:450j, -18:18:450j]
-    colors = ListedColormap(
-        ["#c4d1c8", "#dbbfae", "#a9bdb8", "#e1d7bd", "#c5c4d4", "#d8c8cb"]
-    )
+    colors = ListedColormap(CELLS)
     for ax, key, title in zip(
         axes,
         ["grid9", "staggered9", "grid25", "staggered25"],
@@ -70,7 +71,7 @@ def planar():
         )
         ax.set_title(title, loc="left")
     fig.suptitle(
-        "Equal budgets, different starting geometries     /     optimized input cells and transmitted signals",
+        "Equal budgets, different starts     ·     Shaded regions are input cells. Dots mark the signals sent.",
         x=0.01,
         ha="left",
         weight="bold",
@@ -97,7 +98,7 @@ def summary():
         ax.set_axisbelow(True)
     for key, color, label, marker in [
         ("hard", sand, "Flat lattice", "s"),
-        ("affine", green, "Local slope", "o"),
+        ("affine", primary, "Local slope", "o"),
     ]:
         a.plot(
             dim,
@@ -118,8 +119,8 @@ def summary():
     a.set_title("01    Lattice policies", loc="left")
     for n, color, label in [
         ("three", sand, "3 levels"),
-        ("nine", blue, "9 levels"),
-        ("dense", green, "27 levels"),
+        ("nine", purple, "9 levels"),
+        ("dense", primary, "27 levels"),
     ]:
         gap = [
             np.subtract(r[n]["heldout"], r["affine"]["heldout"])[:, 2] * 1e6
@@ -156,8 +157,8 @@ def summary():
     for i, (k, label, col) in enumerate(
         [
             ("pairs", "2D blocks", sand),
-            ("full", "Full checkerboard", blue),
-            ("octets", "8D blocks", green),
+            ("full", "Full checkerboard", purple),
+            ("octets", "8D blocks", primary),
             ("cosets", "16D blocks", ink),
         ]
     ):
@@ -170,7 +171,7 @@ def summary():
                 yerr=row["se"],
                 color=col,
                 label=label if j == 0 else None,
-                error_kw=dict(ecolor=red, capsize=2),
+                error_kw=dict(ecolor=orange, capsize=2),
             )
     c.set(
         xticks=[0, 1],

@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+from particles.records.palette import INK, BLUE, ORANGE, PAPER
 
 import matplotlib
 
@@ -14,7 +15,6 @@ from matplotlib.colors import LinearSegmentedColormap
 BASE = Path("runs/regimes")
 FIG = Path("docs/figures")
 DIMS = [1, 2, 3, 4, 5, 8, 16, 32, 64]
-INK, SAGE, RUST, PAPER = "#28393e", "#39736c", "#a25541", "#fbfaf6"
 
 
 def records():
@@ -83,9 +83,9 @@ def benchmark(rows):
     fig, ax = plt.subplots(figsize=(12, 5.3))
     fig.subplots_adjust(left=0.12, right=0.97, bottom=0.19, top=0.74)
     data = np.array([[r["cost"] for r in rows if r["index"] == i] for i in range(5)])
-    cmap = LinearSegmentedColormap.from_list("gain", ["#f2eae0", "#b3cdc2", "#42756f"])
+    cmap = LinearSegmentedColormap.from_list("gain", ["#f1f4f7", "#a8cde4", "#19496e"])
     gains = 100 * (1 - data / data[:, 0, None])
-    ax.imshow(gains, cmap=cmap, vmin=0, vmax=45, aspect="auto")
+    image = ax.imshow(gains, cmap=cmap, vmin=0, vmax=45, aspect="auto")
     for (i, j), z in np.ndenumerate(data):
         ax.text(
             j,
@@ -94,7 +94,7 @@ def benchmark(rows):
             ha="center",
             va="center",
             fontsize=11,
-            color="white" if gains[i, j] > 38 else INK,
+            color="white" if gains[i, j] > 33 else INK,
         )
     ax.set_xticks(range(9), ["1", "2", "3", "4", "5", "8", "16", "32*", "64*"])
     ax.set_yticks(range(5), [f"k = {k / 10:.1f}" for k in range(1, 6)])
@@ -121,6 +121,16 @@ def benchmark(rows):
         "The scalar column uses the fixed search budget. Larger scalar exports are evaluated separately.",
         fontsize=10,
     )
+    bar = fig.colorbar(
+        image,
+        cax=fig.add_axes([0.747, 0.094, 0.21, 0.023]),
+        orientation="horizontal",
+        ticks=[0, 15, 30, 45],
+    )
+    bar.ax.set_xticklabels(["0%", "15%", "30%", "45%"])
+    bar.ax.tick_params(length=0, labelsize=9)
+    bar.outline.set_visible(False)
+    bar.ax.set_title("Saving relative to 1D", size=10, pad=4)
     fig.savefig(FIG / "benchmark.png", dpi=175)
     plt.close(fig)
 
@@ -139,13 +149,19 @@ def recovery(rows):
         a, b = r["raw_rmse"], r["refit_rmse"]
         ax.plot([a, b], [j, j], lw=2, color="#bcc7c3")
         ax.scatter(
-            [a], [j], s=58, color=RUST, zorder=3, label="Atomic" if j == 0 else None
+            [a],
+            [j],
+            s=58,
+            color=ORANGE,
+            marker="D",
+            zorder=3,
+            label="Atomic" if j == 0 else None,
         )
         ax.scatter(
             [b],
             [j],
             s=58,
-            color=SAGE,
+            color=BLUE,
             zorder=3,
             label="Compressed affine" if j == 0 else None,
         )
