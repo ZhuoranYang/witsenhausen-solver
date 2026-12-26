@@ -1,6 +1,6 @@
 # Learning the signal law and the decoder
 
-[Home](../README.md) · [Previous lattice experiments](lattices.md) · [Relation to Zhu and Zhang](comparison.md) · [Run files](../runs/law)
+[Home](README.md) · [Previous lattice experiments](lattices.md) · [Relation to Zhu and Zhang](comparison.md) · [Run files](../runs/law)
 
 **Practical choice.** Keep a shared affine map within each cell. Learn which points to use for signaling and fit Bob by regression. Higher polynomial degree has no consistent benefit in these experiments.
 
@@ -117,7 +117,7 @@ The channel penalty reduces held-out cost by $0.004514\pm0.000456$ relative to m
 
 ## Reproduction
 
-Run from the project root after [setup](../README.md#reproduce). The scripts read the saved baseline policies, including the 16D construction. The saved training traces include optimizer trial evaluations, which can increase even during a successful line search.
+Run from the project root after [setup](README.md#reproduce). The scripts read the saved baseline policies, including the 16D construction. The saved training traces include optimizer trial evaluations, which can increase even during a successful line search.
 
 ```sh
 python -m particles.refit

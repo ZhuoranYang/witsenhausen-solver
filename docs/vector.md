@@ -1,6 +1,6 @@
 # Vector particles and their limits
 
-[Home](../README.md) · [Three methods and switching surfaces](comparison.md) · [Scalar search](algorithm.md) · [Implementation](../particles/vector.py)
+[Home](README.md) · [Three methods and switching surfaces](comparison.md) · [Scalar search](scalar.md) · [Implementation](../particles/vector.py)
 
 For the later experiments through 5D and the structured tests up to 32D, see [the lattice study](lattices.md). This page preserves the earlier pilot.
 

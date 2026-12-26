@@ -1,6 +1,6 @@
 # Scalar ablations
 
-[Home](../README.md) · [Algorithm](algorithm.md) · [Vector controls](vector.md) · [Raw traces](../runs/trace)
+[Home](README.md) · [Algorithm](scalar.md) · [Vector controls](vector.md) · [Raw traces](../runs/trace)
 
 Which operations actually account for the performance? The largest observed effect in the difficult initialization comes from removing groups. Once the solver finds separated groups, fitting local slopes matters more than the precise rule used to prioritize local splits.
 
@@ -69,13 +69,13 @@ Each [score file](../runs/scores) contains the controller hash, error estimate, 
 
 Adding local slopes to the same 719 cuts accounts for almost all the observed gap to the reference. At 143 pieces, refinement lowers the reported value by about $5.61\times10^{-14}$. That small change happens to cross the simulated tie threshold. The refined score is still $1.073\times10^{-13}$ **above** the reference 0.1669223100955411. Its comparison margin is $1.230\times10^{-13}$, including the feed tolerance and both numerical error estimates.
 
-For $k=0.4$ the same 720-piece budget produced [rank 3 from 4,096 letters](../runs/scores/refined-affine-k0.40-from4096-n360.json) and [a first-place tie from 9,216](../runs/scores/refined-affine-k0.40-from9216-n360.json). The [five selected exports](../README.md) were chosen after testing. No strict record or global lower bound follows.
+For $k=0.4$ the same 720-piece budget produced [rank 3 from 4,096 letters](../runs/scores/refined-affine-k0.40-from4096-n360.json) and [a first-place tie from 9,216](../runs/scores/refined-affine-k0.40-from9216-n360.json). The [five selected exports](README.md) were chosen after testing. No strict record or global lower bound follows.
 
 ![Cost versus flat alphabet size](figures/scale.png)
 
 ## Reproduction
 
-From the project root, follow the [setup instructions](../README.md#reproduce). The commands below regenerate the controls and classical exports. The scorer takes a separate checkout and a feed snapshot.
+From the project root, follow the [setup instructions](README.md#reproduce). The commands below regenerate the controls and classical exports. The scorer takes a separate checkout and a feed snapshot.
 
 ```sh
 python -m particles.ablation
