@@ -8,6 +8,7 @@
 
 | Question | Jump to |
 |---|---|
+| Should we search longer, change the menu or get more data? | [A finite problem with a checkable optimum](menu.md) |
 | Which distribution do the particles represent? | [Optimal transport](#from-a-pair-of-rules-to-a-distribution) |
 | What does a stored particle mean? | [Three-letter example](#build-a-three-letter-controller) |
 | How do we update a level or a cut? | [Gradient check](#check-the-gradient-and-take-one-step) |

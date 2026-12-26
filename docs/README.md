@@ -37,6 +37,14 @@ The two inputs lie on the floor of each plot. The height shows one output. Read 
 
 [Download the interactive mesh](mesh.html) and open it locally. Drag any surface to rotate all four, or select **From above** to inspect the cells. The plot clips Alice’s exact affine patches at the edges of the viewing window. Bob’s surface uses an 81 × 81 grid of model estimates.
 
+## Search longer, add signals or collect data?
+
+[Work through a small example](menu.md) where we can compute the best cost on two different signal menus. Both optimal controllers use three signals. Adding two allowed positions changes which three Alice chooses, lowering the best cost from **0.193040 to 0.168335**. The source and sensor in this experiment are discrete.
+
+![The search gap closes, the signal positions change and the rule for switching menus learns from samples](../runs/menu/objective.png)
+
+[Compare 192 paired fits](../runs/menu/README.md) · [Run the search](../particles/scalar/menu.py) · [Check a proposed switch](../particles/scalar/menu_bounds.py)
+
 ## How the algorithm learns
 
 A **particle** is a possible signal. Its weight is the probability that Alice sends it. For a given collection of particles and weights, optimal transport tells Alice how to assign inputs with the least movement. Bob averages the possible signals, weighting each by how well it explains his noisy observation. We can now score a proposed change to the particles.
