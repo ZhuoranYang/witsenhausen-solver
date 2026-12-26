@@ -80,7 +80,7 @@ def evaluate(model, x, rule, s, t):
     return State(s, t, mass, means, risk, grad, float(cost))
 
 
-def relax(model, x, rule, a, steps=14, *, offsets=True):
+def relax(model, x, rule, a, steps=14, *, offsets=True, path=None):
     history = []
     for _ in range(steps):
         ds = a.means - a.s - a.grad / (2 * model.K)
@@ -91,6 +91,8 @@ def relax(model, x, rule, a, steps=14, *, offsets=True):
             if trial and trial.cost < a.cost:
                 a = trial
                 history.append(a.cost)
+                if path is not None:
+                    path.append(a)
                 break
         else:
             break
@@ -131,7 +133,7 @@ def validate(model, x, rule, a):
     return [float(move), float(error), float(move + error)]
 
 
-def pilot(d):
+def pilot(d, *, path=None):
     model = Model()
     x = model.sigma * normal(d, 15, 11)
     rule = noise(d, 9, 12)
@@ -146,8 +148,12 @@ def pilot(d):
             trials.append((distance, trial))
     spacing, tuned = min(trials, key=lambda a: a[1].cost)
     voronoi, plain_moves = relax(model, x, rule, seed, offsets=False)
-    free, moves = relax(model, x, rule, seed)
+    if path is not None:
+        path.append(seed)
+    free, moves = relax(model, x, rule, seed, path=path)
     extra = split(model, x, rule, free)
+    if path is not None and extra is not free:
+        path.append(extra)
     stages = {}
     for name, a in [
         ("seed", seed),

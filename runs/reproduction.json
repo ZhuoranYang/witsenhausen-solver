@@ -3,7 +3,6 @@
   "platform": "arm64",
   "numpy": "2.3.2",
   "scipy": "1.17.1",
-  "feed_hash": "6b7ad608b059d2150d920a4934d7c16d4723b24cc784e9bf3e6904238a11b083",
   "replicas": {
     "runs/atomic/k0.10-n2048.json": "c3ee7017e2418c3ca3d638071c43f35ab1462ea8bd70d270f20ca9e3f4a5269b",
     "runs/atomic/k0.10-n360.json": "7f56570b66c61cbb484a40df2df40945fc0e1d085bb03e8c7b83516e9daa5084",
@@ -101,51 +100,75 @@
   "scores": [
     {
       "file": "runs/refined-affine/k0.10-from4095-n80.json",
-      "cost": 0.0523196190950649,
-      "rank": 1,
-      "tied": true
+      "cost": 0.052319619095064926,
+      "stage1": 0.044988699046825245,
+      "mmse": 0.007330920048239682,
+      "second_moment": 29.182460919732847,
+      "mesh_difference": 1.714353659032497e-11,
+      "error_estimate": 1.714353659032497e-11
     },
     {
       "file": "runs/refined-affine/k0.20-from35999-n72.json",
-      "cost": 0.1669223100956484,
-      "rank": 1,
-      "tied": true
+      "cost": 0.16692231009564845,
+      "stage1": 0.13483541029395538,
+      "mmse": 0.03208689980169307,
+      "second_moment": 28.12561553116045,
+      "mesh_difference": 4.241218487521792e-12,
+      "error_estimate": 4.241218487521792e-12
     },
     {
       "file": "runs/refined-affine/k0.30-from4095-n360.json",
-      "cost": 0.3148453266910299,
-      "rank": 1,
-      "tied": true
+      "cost": 0.31484532669103,
+      "stage1": 0.23701630727544087,
+      "mmse": 0.0778290194155891,
+      "second_moment": 27.432685952007304,
+      "mesh_difference": 5.900280264370394e-13,
+      "error_estimate": 5.900280264370394e-13
     },
     {
       "file": "runs/refined-affine/k0.40-from9216-n360.json",
-      "cost": 0.47767095473161225,
-      "rank": 1,
-      "tied": true
+      "cost": 0.4776709547316125,
+      "stage1": 0.3305508806381557,
+      "mmse": 0.14712007409345676,
+      "second_moment": 26.89691706906236,
+      "mesh_difference": 1.7930101847696278e-14,
+      "error_estimate": 1.7930101847696278e-14
     },
     {
       "file": "runs/refined-affine/k0.50-from9216-n360.json",
-      "cost": 0.6409911853411046,
-      "rank": 1,
-      "tied": true
+      "cost": 0.6409911853411048,
+      "stage1": 0.3981487338043643,
+      "mmse": 0.2428424515367405,
+      "second_moment": 26.44704652068589,
+      "mesh_difference": 7.771561172376096e-16,
+      "error_estimate": 1.821806521721512e-14
     },
     {
       "file": "runs/atomic/k0.20-n360.json",
-      "cost": 0.166922493907673,
-      "rank": 6,
-      "tied": false
+      "cost": 0.16692249390767303,
+      "stage1": 0.13483576216475301,
+      "mmse": 0.032086731742920004,
+      "second_moment": 28.125614723289917,
+      "mesh_difference": 4.241190731946176e-12,
+      "error_estimate": 4.241190731946176e-12
     },
     {
       "file": "runs/compact-flat/k0.20-from35999-n360.json",
-      "cost": 0.1669224939076731,
-      "rank": 6,
-      "tied": false
+      "cost": 0.16692249390767314,
+      "stage1": 0.1348357643267166,
+      "mmse": 0.03208672958095654,
+      "second_moment": 28.125614787240934,
+      "mesh_difference": 4.241218487521792e-12,
+      "error_estimate": 4.241218487521792e-12
     },
     {
       "file": "runs/compact-affine/k0.20-from35999-n72.json",
-      "cost": 0.16692231009570452,
-      "rank": 3,
-      "tied": true
+      "cost": 0.16692231009570457,
+      "stage1": 0.13483541029418142,
+      "mmse": 0.03208689980152315,
+      "second_moment": 28.12561553116128,
+      "mesh_difference": 4.241135220794945e-12,
+      "error_estimate": 4.241135220794945e-12
     }
   ]
 }
