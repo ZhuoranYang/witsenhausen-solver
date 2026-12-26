@@ -73,6 +73,14 @@ def split_one(source, K, current, frozen):
 
 
 @dataclass(frozen=True)
+class Proposal:
+    name: str
+    sites: int
+    frozen: float
+    refitted: float | None  # None means the guard rejected it before refitting.
+
+
+@dataclass(frozen=True)
 class Round:
     action: str
     before: float
@@ -84,6 +92,11 @@ class Round:
     frozen_gain: float
     refit_gain: float
     cells: Cells
+    fine_groups: int
+    merges: int
+    raw_cost: float
+    polished_cost: float
+    proposals: list[Proposal]
 
 
 def improve(source, K, current, budget, step, polish_steps):
@@ -96,9 +109,12 @@ def improve(source, K, current, budget, step, polish_steps):
     # if interpolation or a Newton step gave us a worse assignment.
     raw = power(source, K, mesh_sites, bob.risk(mesh_sites))[0]
     polished = refine(source, K, bob, frozen, sites, polish_steps)
-    fallback = min((raw, polished), key=bob.score)
+    raw_cost, polished_cost = bob.score(raw), bob.score(polished)
+    fallback = raw if raw_cost <= polished_cost else polished
     local = refine(source, K, bob, frozen, current.sites, polish_steps)
-    allowance = max(0.0, bob.score(fallback) - frozen.lower)
+    allowance = max(0.0, min(raw_cost, polished_cost) - frozen.lower)
+    scores = [Proposal("keep", len(current.sites), before, before)]
+    fine_groups = int(np.count_nonzero(frozen.cells.mass > 0))
     action, winner, after, price = "keep", current, before, before
     proposals = [("compress", fallback), ("move", local)]
     if len(current.sites) < budget:
@@ -109,10 +125,10 @@ def improve(source, K, current, budget, step, polish_steps):
             )
     for name, trial in proposals:
         frozen_cost = bob.score(trial)
-        if frozen_cost > before + allowance + 1e-13:
-            continue
-        refitted_cost = Bob(trial).score(trial)
-        if refitted_cost < after:
+        passes = frozen_cost <= before + allowance + 1e-13
+        refitted_cost = Bob(trial).score(trial) if passes else None
+        scores.append(Proposal(name, len(trial.sites), frozen_cost, refitted_cost))
+        if refitted_cost is not None and refitted_cost < after:
             action, winner, after, price = name, trial, refitted_cost, frozen_cost
     return Round(
         action,
@@ -125,6 +141,11 @@ def improve(source, K, current, budget, step, polish_steps):
         before - price,
         price - after,
         winner,
+        fine_groups,
+        max(0, fine_groups - budget),
+        raw_cost,
+        polished_cost,
+        scores,
     )
 
 

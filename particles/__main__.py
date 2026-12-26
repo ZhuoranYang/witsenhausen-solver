@@ -18,6 +18,11 @@ def main():
         "--budget", type=int, help="Total free sites, including both signs"
     )
     p.add_argument(
+        "--response-tol",
+        type=float,
+        help="Grow from seven sites up to --budget until the estimated Alice gap is small enough",
+    )
+    p.add_argument(
         "--samples", type=Path, help="One scalar per line, requires --budget"
     )
     p.add_argument(
@@ -33,6 +38,10 @@ def main():
     )
     p.add_argument("--every", type=int, default=1, help="Print one in N accepted moves")
     args = p.parse_args()
+    if args.response_tol is not None and (
+        args.budget is None or args.response_tol <= 0
+    ):
+        p.error("--response-tol must be positive and requires --budget")
     if args.samples is not None and args.budget is None:
         p.error("--samples requires --budget")
     if args.budget is not None and args.budget < 1:
@@ -50,7 +59,18 @@ def main():
             else Source(samples=np.loadtxt(args.samples, ndmin=1))
         )
         for k in args.k:
-            run_free(folder / f"free-k{k}-n{args.budget}", k, args.budget, source)
+            if args.response_tol is None:
+                run_free(folder / f"free-k{k}-n{args.budget}", k, args.budget, source)
+            else:
+                from particles.experiments.growth import run as run_growth
+
+                run_growth(
+                    folder / f"growth-k{k}-n{args.budget}",
+                    source,
+                    k,
+                    args.response_tol,
+                    args.budget,
+                )
         return
     try:
         from particles.records.charts import plot

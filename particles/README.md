@@ -4,6 +4,7 @@
 
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
+| Grow the particle cap | [Automatic stopping](scalar/growth.py) and [stage logs](experiments/growth.py) | [Independent cost checker](scalar/verify.py) and [results](../runs/growth/README.md) |
 | Fit and compress free particles | [Two-stage fit](scalar/free.py) and [response](scalar/response.py) | [Cells](scalar/transport.py), [guarantees](scalar/bounds.py) and [runs](../runs/free/README.md) |
 | Separate search, representation and learning | [Ordered search](scalar/menu.py) and [switch rule](scalar/menu_bounds.py) | [Runnable example](../docs/menu.md) and [experiment](experiments/menu.py) |
 | Verify the 28 tail improvements | [Search and interval bound](vector/tails.py) | [Experiment](../scripts/tails.py) and [derivation](../docs/tails.md) |

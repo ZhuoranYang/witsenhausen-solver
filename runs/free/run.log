@@ -1,312 +1,1170 @@
 ======== 0   k=0.10   N=7   seed=-1   mesh=0.005
  0 compress   J=0.052501201548  Alice=+1.9042e-04  Bob=+1.8860e-06  response=[0.0523147438, 0.0523221867]
+COMPRESS  737 occupied mesh cells | 730 merges | raw J=0.052505630572 | polished J=0.052503087503 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.052693503070 | refit J=0.052693503070
+COMPETE   compress    7 sites | frozen J=0.052503087503 | refit J=0.052501201548 <- selected
+COMPETE   move        7 sites | frozen J=0.052693503070 | refit J=0.052693503070
  1 compress   J=0.052501182613  Alice=+1.0016e-08  Bob=+8.9189e-09  response=[0.0523380093, 0.0523453181]
+COMPRESS  741 occupied mesh cells | 734 merges | raw J=0.052503694450 | polished J=0.052501191532 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.052501201548 | refit J=0.052501201548
+COMPETE   compress    7 sites | frozen J=0.052501191532 | refit J=0.052501182613 <- selected
+COMPETE   move        7 sites | frozen J=0.052501191532 | refit J=0.052501182617
  2 compress   J=0.052501165504  Alice=+8.6629e-09  Bob=+8.4464e-09  response=[0.0523379876, 0.0523452964]
+COMPRESS  741 occupied mesh cells | 734 merges | raw J=0.052503691960 | polished J=0.052501173950 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.052501182613 | refit J=0.052501182613
+COMPETE   compress    7 sites | frozen J=0.052501173950 | refit J=0.052501165504 <- selected
+COMPETE   move        7 sites | frozen J=0.052501173950 | refit J=0.052501165507
  3 compress   J=0.052501149248  Alice=+8.2293e-09  Bob=+8.0264e-09  response=[0.0523379666, 0.0523452753]
+COMPRESS  741 occupied mesh cells | 734 merges | raw J=0.052503706052 | polished J=0.052501157275 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.052501165504 | refit J=0.052501165504
+COMPETE   compress    7 sites | frozen J=0.052501157275 | refit J=0.052501149248 <- selected
+COMPETE   move        7 sites | frozen J=0.052501157275 | refit J=0.052501149252
 deploy   train=0.052501148762   population=0.052501148762   transfer ceiling=0.052501148762
 ======== 1   k=0.10   N=14   seed=-1   mesh=0.005
  0 compress   J=0.052359358528  Alice=+6.6592e-05  Bob=+5.4825e-08  response=[0.0523189023, 0.0523268105]
+COMPRESS  732 occupied mesh cells | 718 merges | raw J=0.052361981612 | polished J=0.052359413353 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.052426005789 | refit J=0.052426005789
+COMPETE   compress   14 sites | frozen J=0.052359413353 | refit J=0.052359358528 <- selected
+COMPETE   move       14 sites | frozen J=0.052426005789 | refit J=0.052426005789
  1 move       J=0.052359357771  Alice=+5.0696e-10  Bob=+2.4921e-10  response=[0.0523197478, 0.0523273180]
+COMPRESS  738 occupied mesh cells | 724 merges | raw J=0.052361923337 | polished J=0.052359358259 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.052359358528 | refit J=0.052359358528
+COMPETE   compress   14 sites | frozen J=0.052359358259 | refit J=0.052359358075
+COMPETE   move       14 sites | frozen J=0.052359358021 | refit J=0.052359357771 <- selected
  2 move       J=0.052359357271  Alice=+2.5478e-10  Bob=+2.4574e-10  response=[0.0523197476, 0.0523273177]
+COMPRESS  738 occupied mesh cells | 724 merges | raw J=0.052361926698 | polished J=0.052359357764 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.052359357771 | refit J=0.052359357771
+COMPETE   compress   14 sites | frozen J=0.052359357764 | refit J=0.052359357590
+COMPETE   move       14 sites | frozen J=0.052359357517 | refit J=0.052359357271 <- selected
  3 move       J=0.052359356790  Alice=+2.4373e-10  Bob=+2.3706e-10  response=[0.0523197474, 0.0523273175]
+COMPRESS  738 occupied mesh cells | 724 merges | raw J=0.052361930468 | polished J=0.052359357282 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.052359357271 | refit J=0.052359357271
+COMPETE   compress   14 sites | frozen J=0.052359357282 | refit J=0.052359357115
+COMPETE   move       14 sites | frozen J=0.052359357027 | refit J=0.052359356790 <- selected
 deploy   train=0.052359356669   population=0.052359356669   transfer ceiling=0.052359356669
 ======== 2   k=0.10   N=28   seed=-1   mesh=0.005
  0 compress   J=0.052328429147  Alice=+4.5003e-06  Bob=+2.2286e-09  response=[0.0523140424, 0.0523218087]
+COMPRESS  733 occupied mesh cells | 705 merges | raw J=0.052330697545 | polished J=0.052328431376 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.052332931714 | refit J=0.052332931714
+COMPETE   compress   28 sites | frozen J=0.052328431376 | refit J=0.052328429147 <- selected
+COMPETE   move       27 sites | frozen J=0.052332931714 | refit J=0.052332931714
+COMPETE   split      28 sites | frozen J=0.052331895870 | refit J=0.052331892669
  1 move       J=0.052328387229  Alice=+4.1679e-08  Bob=+2.3955e-10  response=[0.0523143765, 0.0523218138]
+COMPRESS  737 occupied mesh cells | 709 merges | raw J=0.052330691270 | polished J=0.052328429574 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.052328429147 | refit J=0.052328429147
+COMPETE   compress   28 sites | frozen J=0.052328429574 | refit J=0.052328428065
+COMPETE   move       28 sites | frozen J=0.052328387468 | refit J=0.052328387229 <- selected
  2 move       J=0.052328380680  Alice=+6.4902e-09  Bob=+5.8647e-11  response=[0.0523143765, 0.0523218138]
+COMPRESS  737 occupied mesh cells | 709 merges | raw J=0.052330689871 | polished J=0.052328429102 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.052328387229 | refit J=0.052328387229
+COMPETE   compress   28 sites | frozen J=0.052328429102 | refit J=0.052328427634
+COMPETE   move       28 sites | frozen J=0.052328380738 | refit J=0.052328380680 <- selected
  3 move       J=0.052328378731  Alice=+1.9271e-09  Bob=+2.1842e-11  response=[0.0523143765, 0.0523218138]
+COMPRESS  737 occupied mesh cells | 709 merges | raw J=0.052330689696 | polished J=0.052328428896 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.052328380680 | refit J=0.052328380680
+COMPETE   compress   28 sites | frozen J=0.052328428896 | refit J=0.052328427440
+COMPETE   move       28 sites | frozen J=0.052328378753 | refit J=0.052328378731 <- selected
 deploy   train=0.052328378711   population=0.052328378711   transfer ceiling=0.052328378711
 ======== 3   k=0.10   N=56   seed=-1   mesh=0.005
  0 compress   J=0.052321912245  Alice=+1.8204e-07  Bob=+1.5143e-09  response=[0.0523140425, 0.0523218088]
+COMPRESS  735 occupied mesh cells | 679 merges | raw J=0.052322141862 | polished J=0.052321913759 (Bob frozen)
+COMPETE   keep       55 sites | frozen J=0.052322095799 | refit J=0.052322095799
+COMPETE   compress   56 sites | frozen J=0.052321913759 | refit J=0.052321912245 <- selected
+COMPETE   move       55 sites | frozen J=0.052322095799 | refit J=0.052322095799
+COMPETE   split      56 sites | frozen J=0.052322020228 | refit J=0.052322020156
  1 move       J=0.052321877872  Alice=+3.3876e-08  Bob=+4.9682e-10  response=[0.0523143768, 0.0523218140]
+COMPRESS  741 occupied mesh cells | 685 merges | raw J=0.052322135210 | polished J=0.052321911876 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.052321912245 | refit J=0.052321912245
+COMPETE   compress   56 sites | frozen J=0.052321911876 | refit J=0.052321910994
+COMPETE   move       56 sites | frozen J=0.052321878369 | refit J=0.052321877872 <- selected
  2 move       J=0.052321858385  Alice=+1.9194e-08  Bob=+2.9293e-10  response=[0.0523143767, 0.0523218139]
+COMPRESS  741 occupied mesh cells | 685 merges | raw J=0.052322131284 | polished J=0.052321910932 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.052321877872 | refit J=0.052321877872
+COMPETE   compress   56 sites | frozen J=0.052321910932 | refit J=0.052321910089
+COMPETE   move       56 sites | frozen J=0.052321858678 | refit J=0.052321858385 <- selected
  3 move       J=0.052321846253  Alice=+1.1959e-08  Bob=+1.7347e-10  response=[0.0523143767, 0.0523218138]
+COMPRESS  741 occupied mesh cells | 685 merges | raw J=0.052322128423 | polished J=0.052321910225 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.052321858385 | refit J=0.052321858385
+COMPETE   compress   56 sites | frozen J=0.052321910225 | refit J=0.052321909411
+COMPETE   move       56 sites | frozen J=0.052321846426 | refit J=0.052321846253 <- selected
 deploy   train=0.052321846096   population=0.052321846096   transfer ceiling=0.052321846096
 ======== 4   k=0.10   N=110   seed=-1   mesh=0.005
  0 split      J=0.052320189982  Alice=+4.9277e-09  Bob=+4.5074e-13  response=[0.0523140426, 0.0523218089]
+COMPRESS  733 occupied mesh cells | 623 merges | raw J=0.052321808863 | polished J=0.052321475426 (Bob frozen)
+COMPETE   keep      109 sites | frozen J=0.052320194910 | refit J=0.052320194910
+COMPETE   compress  110 sites | frozen J=0.052321475426 | refit J=0.052321475189
+COMPETE   move      109 sites | frozen J=0.052320194910 | refit J=0.052320194910
+COMPETE   split     110 sites | frozen J=0.052320189982 | refit J=0.052320189982 <- selected
  1 move       J=0.052320189981  Alice=+1.0623e-14  Bob=+4.5797e-15  response=[0.0523140426, 0.0523218089]
+COMPRESS  731 occupied mesh cells | 621 merges | raw J=0.052321808862 | polished J=0.052321475426 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.052320189982 | refit J=0.052320189982
+COMPETE   compress  110 sites | frozen J=0.052321475426 | refit J=0.052321475190
+COMPETE   move      110 sites | frozen J=0.052320189982 | refit J=0.052320189981 <- selected
  2 move       J=0.052320189981  Alice=+4.2535e-15  Bob=+3.8997e-15  response=[0.0523140426, 0.0523218089]
+COMPRESS  732 occupied mesh cells | 622 merges | raw J=0.052321808862 | polished J=0.052321475426 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.052320189981 | refit J=0.052320189981
+COMPETE   compress  110 sites | frozen J=0.052321475426 | refit J=0.052321475190
+COMPETE   move      110 sites | frozen J=0.052320189981 | refit J=0.052320189981 <- selected
  3 move       J=0.052320189981  Alice=+3.6776e-15  Bob=+3.5180e-15  response=[0.0523140426, 0.0523218089]
+COMPRESS  732 occupied mesh cells | 622 merges | raw J=0.052321808862 | polished J=0.052321475426 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.052320189981 | refit J=0.052320189981
+COMPETE   compress  110 sites | frozen J=0.052321475426 | refit J=0.052321475190
+COMPETE   move      110 sites | frozen J=0.052320189981 | refit J=0.052320189981 <- selected
 deploy   train=0.052320189981   population=0.052320189981   transfer ceiling=0.052320189981
 ======== 5   k=0.20   N=7   seed=-1   mesh=0.005
  0 compress   J=0.169487453260  Alice=+1.8323e-03  Bob=+4.8539e-05  response=[0.1669533470, 0.1669613793]
+COMPRESS  2841 occupied mesh cells | 2834 merges | raw J=0.169558076862 | polished J=0.169535991780 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.171368266328 | refit J=0.171368266328
+COMPETE   compress    7 sites | frozen J=0.169535991780 | refit J=0.169487453260 <- selected
+COMPETE   move        7 sites | frozen J=0.171368266328 | refit J=0.171368266328
  1 move       J=0.169484004564  Alice=+1.8434e-06  Bob=+1.6053e-06  response=[0.1674479795, 0.1674558701]
+COMPRESS  2861 occupied mesh cells | 2854 merges | raw J=0.169509144556 | polished J=0.169485609899 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.169487453260 | refit J=0.169487453260
+COMPETE   compress    7 sites | frozen J=0.169485609899 | refit J=0.169484004658
+COMPETE   move        7 sites | frozen J=0.169485609899 | refit J=0.169484004564 <- selected
  2 move       J=0.169481069391  Alice=+1.5097e-06  Bob=+1.4255e-06  response=[0.1674442073, 0.1674520968]
+COMPRESS  2861 occupied mesh cells | 2854 merges | raw J=0.169507239745 | polished J=0.169482494911 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.169484004564 | refit J=0.169484004564
+COMPETE   compress    7 sites | frozen J=0.169482494911 | refit J=0.169481069490
+COMPETE   move        7 sites | frozen J=0.169482494911 | refit J=0.169481069391 <- selected
  3 move       J=0.169478450508  Alice=+1.3459e-06  Bob=+1.2730e-06  response=[0.1674408171, 0.1674487059]
+COMPRESS  2861 occupied mesh cells | 2854 merges | raw J=0.169505663943 | polished J=0.169479723530 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.169481069391 | refit J=0.169481069391
+COMPETE   compress    7 sites | frozen J=0.169479723530 | refit J=0.169478450609
+COMPETE   move        7 sites | frozen J=0.169479723530 | refit J=0.169478450508 <- selected
 deploy   train=0.169478361352   population=0.169478361352   transfer ceiling=0.169478361352
 ======== 6   k=0.20   N=14   seed=-1   mesh=0.005
  0 compress   J=0.167410914419  Alice=+1.1809e-03  Bob=+4.1027e-06  response=[0.1669217406, 0.1669301334]
+COMPRESS  2784 occupied mesh cells | 2770 merges | raw J=0.167463804913 | polished J=0.167415017110 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.168595945212 | refit J=0.168595945212
+COMPETE   compress   14 sites | frozen J=0.167415017110 | refit J=0.167410914419 <- selected
+COMPETE   move       14 sites | frozen J=0.168595945212 | refit J=0.168595945212
  1 move       J=0.167410442970  Alice=+3.5119e-07  Bob=+1.2025e-07  response=[0.1669446372, 0.1669525933]
+COMPRESS  2854 occupied mesh cells | 2840 merges | raw J=0.167459579600 | polished J=0.167410789660 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.167410914419 | refit J=0.167410914419
+COMPETE   compress   14 sites | frozen J=0.167410789660 | refit J=0.167410651244
+COMPETE   move       14 sites | frozen J=0.167410563224 | refit J=0.167410442970 <- selected
  2 move       J=0.167410228543  Alice=+1.1204e-07  Bob=+1.0238e-07  response=[0.1669443281, 0.1669522839]
+COMPRESS  2854 occupied mesh cells | 2840 merges | raw J=0.167459850570 | polished J=0.167410558928 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.167410442970 | refit J=0.167410442970
+COMPETE   compress   14 sites | frozen J=0.167410558928 | refit J=0.167410439799
+COMPETE   move       14 sites | frozen J=0.167410330927 | refit J=0.167410228543 <- selected
  3 move       J=0.167410046352  Alice=+9.4634e-08  Bob=+8.7557e-08  response=[0.1669440722, 0.1669520279]
+COMPRESS  2852 occupied mesh cells | 2838 merges | raw J=0.167460121396 | polished J=0.167410362565 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.167410228543 | refit J=0.167410228543
+COMPETE   compress   14 sites | frozen J=0.167410362565 | refit J=0.167410258876
+COMPETE   move       14 sites | frozen J=0.167410133909 | refit J=0.167410046352 <- selected
 deploy   train=0.167410038256   population=0.167410038256   transfer ceiling=0.167410038256
 ======== 7   k=0.20   N=28   seed=-1   mesh=0.005
  0 compress   J=0.167052894693  Alice=+5.1251e-05  Bob=+1.2088e-07  response=[0.1669165183, 0.1669247607]
+COMPRESS  2795 occupied mesh cells | 2767 merges | raw J=0.167060728105 | polished J=0.167053015578 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   compress   28 sites | frozen J=0.167053015578 | refit J=0.167052894693 <- selected
+COMPETE   move       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   split      28 sites | frozen J=0.167093380331 | refit J=0.167093374638
  1 move       J=0.167052241977  Alice=+6.4665e-07  Bob=+6.0625e-09  response=[0.1669174753, 0.1669254423]
+COMPRESS  2843 occupied mesh cells | 2815 merges | raw J=0.167060403890 | polished J=0.167052902855 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167052894693 | refit J=0.167052894693
+COMPETE   compress   28 sites | frozen J=0.167052902855 | refit J=0.167052870680
+COMPETE   move       28 sites | frozen J=0.167052248040 | refit J=0.167052241977 <- selected
  2 move       J=0.167052094243  Alice=+1.4608e-07  Bob=+1.6579e-09  response=[0.1669174753, 0.1669254422]
+COMPRESS  2843 occupied mesh cells | 2815 merges | raw J=0.167060312525 | polished J=0.167052891468 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167052241977 | refit J=0.167052241977
+COMPETE   compress   28 sites | frozen J=0.167052891468 | refit J=0.167052860902
+COMPETE   move       28 sites | frozen J=0.167052095901 | refit J=0.167052094243 <- selected
  3 move       J=0.167052043093  Alice=+5.0454e-08  Bob=+6.9636e-10  response=[0.1669174742, 0.1669254412]
+COMPRESS  2843 occupied mesh cells | 2815 merges | raw J=0.167060276410 | polished J=0.167052886129 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167052094243 | refit J=0.167052094243
+COMPETE   compress   28 sites | frozen J=0.167052886129 | refit J=0.167052856057
+COMPETE   move       28 sites | frozen J=0.167052043789 | refit J=0.167052043093 <- selected
 deploy   train=0.167052042660   population=0.167052042660   transfer ceiling=0.167052042660
 ======== 8   k=0.20   N=56   seed=-1   mesh=0.005
  0 compress   J=0.166954087453  Alice=+3.1779e-06  Bob=+8.9265e-08  response=[0.1669164462, 0.1669246869]
+COMPRESS  2795 occupied mesh cells | 2739 merges | raw J=0.166956884693 | polished J=0.166954176718 (Bob frozen)
+COMPETE   keep       55 sites | frozen J=0.166957354662 | refit J=0.166957354662
+COMPETE   compress   56 sites | frozen J=0.166954176718 | refit J=0.166954087453 <- selected
+COMPETE   move       55 sites | frozen J=0.166957354662 | refit J=0.166957354662
+COMPETE   split      56 sites | frozen J=0.166956244025 | refit J=0.166956242189
  1 move       J=0.166953696233  Alice=+3.8660e-07  Bob=+4.6167e-09  response=[0.1669174009, 0.1669253668]
+COMPRESS  2843 occupied mesh cells | 2787 merges | raw J=0.166956787686 | polished J=0.166954084017 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.166954087453 | refit J=0.166954087453
+COMPETE   compress   56 sites | frozen J=0.166954084017 | refit J=0.166954075608
+COMPETE   move       56 sites | frozen J=0.166953700850 | refit J=0.166953696233 <- selected
  2 move       J=0.166953502174  Alice=+1.9175e-07  Bob=+2.3094e-09  response=[0.1669174008, 0.1669253666]
+COMPRESS  2845 occupied mesh cells | 2789 merges | raw J=0.166956901514 | polished J=0.166954075387 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.166953696233 | refit J=0.166953696233
+COMPETE   compress   56 sites | frozen J=0.166954075387 | refit J=0.166954067642
+COMPETE   move       56 sites | frozen J=0.166953504483 | refit J=0.166953502174 <- selected
  3 move       J=0.166953395223  Alice=+1.0583e-07  Bob=+1.1224e-09  response=[0.1669174008, 0.1669253665]
+COMPRESS  2843 occupied mesh cells | 2787 merges | raw J=0.166956893487 | polished J=0.166954069667 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.166953502174 | refit J=0.166953502174
+COMPETE   compress   56 sites | frozen J=0.166954069667 | refit J=0.166954062347
+COMPETE   move       56 sites | frozen J=0.166953396346 | refit J=0.166953395223 <- selected
 deploy   train=0.166953394365   population=0.166953394365   transfer ceiling=0.166953394365
 ======== 9   k=0.20   N=110   seed=-1   mesh=0.005
  0 split      J=0.166930612497  Alice=+1.1313e-07  Bob=+3.4967e-11  response=[0.1669164423, 0.1669246830]
+COMPRESS  2793 occupied mesh cells | 2683 merges | raw J=0.166932121465 | polished J=0.166931151626 (Bob frozen)
+COMPETE   keep      109 sites | frozen J=0.166930725662 | refit J=0.166930725662
+COMPETE   compress  110 sites | frozen J=0.166931151626 | refit J=0.166931151470
+COMPETE   move      109 sites | frozen J=0.166930725662 | refit J=0.166930725662
+COMPETE   split     110 sites | frozen J=0.166930612532 | refit J=0.166930612497 <- selected
  1 move       J=0.166930612491  Alice=+4.7032e-12  Bob=+1.1153e-12  response=[0.1669164422, 0.1669246829]
+COMPRESS  2794 occupied mesh cells | 2684 merges | raw J=0.166932121441 | polished J=0.166931151659 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.166930612497 | refit J=0.166930612497
+COMPETE   compress  110 sites | frozen J=0.166931151659 | refit J=0.166931151472
+COMPETE   move      110 sites | frozen J=0.166930612492 | refit J=0.166930612491 <- selected
  2 move       J=0.166930612489  Alice=+9.6781e-13  Bob=+8.3311e-13  response=[0.1669164422, 0.1669246829]
+COMPRESS  2793 occupied mesh cells | 2683 merges | raw J=0.166932121493 | polished J=0.166931151662 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.166930612491 | refit J=0.166930612491
+COMPETE   compress  110 sites | frozen J=0.166931151662 | refit J=0.166931151474
+COMPETE   move      110 sites | frozen J=0.166930612490 | refit J=0.166930612489 <- selected
  3 move       J=0.166930612488  Alice=+7.3036e-13  Bob=+6.2977e-13  response=[0.1669164422, 0.1669246829]
+COMPRESS  2793 occupied mesh cells | 2683 merges | raw J=0.166932121530 | polished J=0.166931151664 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.166930612489 | refit J=0.166930612489
+COMPETE   compress  110 sites | frozen J=0.166931151664 | refit J=0.166931151476
+COMPETE   move      110 sites | frozen J=0.166930612489 | refit J=0.166930612488 <- selected
 deploy   train=0.166930612488   population=0.166930612488   transfer ceiling=0.166930612488
 ======== 10   k=0.30   N=7   seed=-1   mesh=0.005
  0 compress   J=0.326803363007  Alice=+5.1497e-03  Bob=+3.5922e-04  response=[0.3152801238, 0.3152889397]
+COMPRESS  6087 occupied mesh cells | 6080 merges | raw J=0.327645777605 | polished J=0.327162580642 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.332312307819 | refit J=0.332312307819
+COMPETE   compress    7 sites | frozen J=0.327162580642 | refit J=0.326803363007 <- selected
+COMPETE   move        7 sites | frozen J=0.332312307819 | refit J=0.332312307819
  1 compress   J=0.326737873138  Alice=+3.5876e-05  Bob=+2.9614e-05  response=[0.3181621163, 0.3181707284]
+COMPRESS  6136 occupied mesh cells | 6129 merges | raw J=0.326808776358 | polished J=0.326767487370 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.326803363007 | refit J=0.326803363007
+COMPETE   compress    7 sites | frozen J=0.326767487370 | refit J=0.326737873138 <- selected
+COMPETE   move        7 sites | frozen J=0.326767487370 | refit J=0.326737873289
  2 move       J=0.326686131220  Alice=+2.6947e-05  Bob=+2.4795e-05  response=[0.3180943892, 0.3181029937]
+COMPRESS  6136 occupied mesh cells | 6129 merges | raw J=0.326952524307 | polished J=0.326710926505 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.326737873138 | refit J=0.326737873138
+COMPETE   compress    7 sites | frozen J=0.326710926505 | refit J=0.326686132681
+COMPETE   move        7 sites | frozen J=0.326710926505 | refit J=0.326686131220 <- selected
  3 move       J=0.326642287723  Alice=+2.2785e-05  Bob=+2.1058e-05  response=[0.3180375856, 0.3180461859]
+COMPRESS  6137 occupied mesh cells | 6130 merges | raw J=0.326871751954 | polished J=0.326663345933 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.326686131220 | refit J=0.326686131220
+COMPETE   compress    7 sites | frozen J=0.326663345933 | refit J=0.326642288883
+COMPETE   move        7 sites | frozen J=0.326663345933 | refit J=0.326642287723 <- selected
 deploy   train=0.326640839334   population=0.326640839334   transfer ceiling=0.326640839334
 ======== 11   k=0.30   N=14   seed=-1   mesh=0.005
  0 compress   J=0.317632595471  Alice=+1.4505e-02  Bob=+1.5815e-04  response=[0.3152695064, 0.3152787083]
+COMPRESS  5887 occupied mesh cells | 5873 merges | raw J=0.317809842712 | polished J=0.317790742888 (Bob frozen)
+COMPETE   keep       13 sites | frozen J=0.332295574029 | refit J=0.332295574029
+COMPETE   compress   14 sites | frozen J=0.317790742888 | refit J=0.317632595471 <- selected
+COMPETE   move       13 sites | frozen J=0.332295574029 | refit J=0.332295574029
+COMPETE   split      14 sites | frozen J=0.326210912350 | refit J=0.326137459057
  1 compress   J=0.317490994102  Alice=+1.2768e-04  Bob=+1.3918e-05  response=[0.3150710025, 0.3150796689]
+COMPRESS  6089 occupied mesh cells | 6075 merges | raw J=0.317810412172 | polished J=0.317504912090 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.317632595471 | refit J=0.317632595471
+COMPETE   compress   14 sites | frozen J=0.317504912090 | refit J=0.317490994102 <- selected
+COMPETE   move       14 sites | frozen J=0.317616332684 | refit J=0.317606410441
  2 move       J=0.317470081048  Alice=+1.1002e-05  Bob=+9.9109e-06  response=[0.3150502711, 0.3150589271]
+COMPRESS  6090 occupied mesh cells | 6076 merges | raw J=0.317672132519 | polished J=0.317480367320 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.317490994102 | refit J=0.317490994102
+COMPETE   compress   14 sites | frozen J=0.317480367320 | refit J=0.317470589484
+COMPETE   move       14 sites | frozen J=0.317479991974 | refit J=0.317470081048 <- selected
  3 move       J=0.317451957642  Alice=+9.3556e-06  Bob=+8.7678e-06  response=[0.3150307504, 0.3150394028]
+COMPRESS  6091 occupied mesh cells | 6077 merges | raw J=0.317530440516 | polished J=0.317461089180 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.317470081048 | refit J=0.317470081048
+COMPETE   compress   14 sites | frozen J=0.317461089180 | refit J=0.317452211579
+COMPETE   move       14 sites | frozen J=0.317460725441 | refit J=0.317451957642 <- selected
 deploy   train=0.317448254927   population=0.317448254927   transfer ceiling=0.317448254927
 ======== 12   k=0.30   N=28   seed=-1   mesh=0.005
  0 compress   J=0.315473345534  Alice=+3.6529e-04  Bob=+8.5017e-07  response=[0.3148413254, 0.3148503988]
+COMPRESS  5854 occupied mesh cells | 5826 merges | raw J=0.315502536125 | polished J=0.315474195707 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.315839484936 | refit J=0.315839484936
+COMPETE   compress   28 sites | frozen J=0.315474195707 | refit J=0.315473345534 <- selected
+COMPETE   move       28 sites | frozen J=0.315839484936 | refit J=0.315839484936
  1 move       J=0.315472987164  Alice=+3.1393e-07  Bob=+4.4436e-08  response=[0.3148405890, 0.3148492414]
+COMPRESS  6068 occupied mesh cells | 6040 merges | raw J=0.315501032268 | polished J=0.315473282583 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.315473345534 | refit J=0.315473345534
+COMPETE   compress   28 sites | frozen J=0.315473282583 | refit J=0.315473205586
+COMPETE   move       28 sites | frozen J=0.315473031600 | refit J=0.315472987164 <- selected
  2 move       J=0.315472915755  Alice=+4.2992e-08  Bob=+2.8416e-08  response=[0.3148404752, 0.3148491277]
+COMPRESS  6068 occupied mesh cells | 6040 merges | raw J=0.315500885026 | polished J=0.315473200519 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.315472987164 | refit J=0.315472987164
+COMPETE   compress   28 sites | frozen J=0.315473200519 | refit J=0.315473137939
+COMPETE   move       28 sites | frozen J=0.315472944172 | refit J=0.315472915755 <- selected
  3 move       J=0.315472871470  Alice=+2.3996e-08  Bob=+2.0290e-08  response=[0.3148404018, 0.3148490545]
+COMPRESS  6068 occupied mesh cells | 6040 merges | raw J=0.315500805273 | polished J=0.315473144286 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.315472915755 | refit J=0.315472915755
+COMPETE   compress   28 sites | frozen J=0.315473144286 | refit J=0.315473091330
+COMPETE   move       28 sites | frozen J=0.315472891759 | refit J=0.315472871470 <- selected
 deploy   train=0.315472865914   population=0.315472865914   transfer ceiling=0.315472865914
 ======== 13   k=0.30   N=56   seed=-1   mesh=0.005
  0 compress   J=0.315001112874  Alice=+2.0946e-05  Bob=+5.4165e-08  response=[0.3148391000, 0.3148480651]
+COMPRESS  5901 occupied mesh cells | 5845 merges | raw J=0.315010677418 | polished J=0.315001167039 (Bob frozen)
+COMPETE   keep       55 sites | frozen J=0.315022112870 | refit J=0.315022112870
+COMPETE   compress   56 sites | frozen J=0.315001167039 | refit J=0.315001112874 <- selected
+COMPETE   move       55 sites | frozen J=0.315022112870 | refit J=0.315022112870
+COMPETE   split      56 sites | frozen J=0.315016246666 | refit J=0.315016222280
  1 move       J=0.315000666889  Alice=+4.4359e-07  Bob=+2.3978e-09  response=[0.3148392772, 0.3148479668]
+COMPRESS  6039 occupied mesh cells | 5983 merges | raw J=0.315010611427 | polished J=0.315001111403 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.315001112874 | refit J=0.315001112874
+COMPETE   compress   56 sites | frozen J=0.315001111403 | refit J=0.315001109160
+COMPETE   move       56 sites | frozen J=0.315000669287 | refit J=0.315000666889 <- selected
  2 move       J=0.315000533917  Alice=+1.3176e-07  Bob=+1.2139e-09  response=[0.3148392732, 0.3148479630]
+COMPRESS  6037 occupied mesh cells | 5981 merges | raw J=0.315010602020 | polished J=0.315001107272 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.315000666889 | refit J=0.315000666889
+COMPETE   compress   56 sites | frozen J=0.315001107272 | refit J=0.315001105373
+COMPETE   move       56 sites | frozen J=0.315000535131 | refit J=0.315000533917 <- selected
  3 move       J=0.315000471002  Alice=+6.2272e-08  Bob=+6.4274e-10  response=[0.3148392704, 0.3148479604]
+COMPRESS  6039 occupied mesh cells | 5983 merges | raw J=0.315010597206 | polished J=0.315001104958 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.315000533917 | refit J=0.315000533917
+COMPETE   compress   56 sites | frozen J=0.315001104958 | refit J=0.315001103151
+COMPETE   move       56 sites | frozen J=0.315000471645 | refit J=0.315000471002 <- selected
 deploy   train=0.315000470931   population=0.315000470931   transfer ceiling=0.315000470931
 ======== 14   k=0.30   N=110   seed=-1   mesh=0.005
  0 compress   J=0.314883894727  Alice=+1.2183e-06  Bob=+5.1510e-08  response=[0.3148388755, 0.3148479403]
+COMPRESS  5858 occupied mesh cells | 5748 merges | raw J=0.314887248715 | polished J=0.314883946237 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.314885164497 | refit J=0.314885164497
+COMPETE   compress  110 sites | frozen J=0.314883946237 | refit J=0.314883894727 <- selected
+COMPETE   move      110 sites | frozen J=0.314885164497 | refit J=0.314885164497
  1 move       J=0.314883292237  Alice=+6.0044e-07  Bob=+2.0478e-09  response=[0.3148396119, 0.3148482582]
+COMPRESS  6070 occupied mesh cells | 5960 merges | raw J=0.314887195348 | polished J=0.314883892974 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.314883894727 | refit J=0.314883894727
+COMPETE   compress  110 sites | frozen J=0.314883892974 | refit J=0.314883890481
+COMPETE   move      110 sites | frozen J=0.314883294284 | refit J=0.314883292237 <- selected
  2 move       J=0.314882969717  Alice=+3.2089e-07  Bob=+1.6310e-09  response=[0.3148396117, 0.3148482580]
+COMPRESS  6070 occupied mesh cells | 5960 merges | raw J=0.314887196530 | polished J=0.314883889111 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.314883292237 | refit J=0.314883292237
+COMPETE   compress  110 sites | frozen J=0.314883889111 | refit J=0.314883887057
+COMPETE   move      110 sites | frozen J=0.314882971348 | refit J=0.314882969717 <- selected
  3 move       J=0.314882756792  Alice=+2.1162e-07  Bob=+1.3018e-09  response=[0.3148396119, 0.3148482583]
+COMPRESS  6072 occupied mesh cells | 5962 merges | raw J=0.314887200535 | polished J=0.314883886155 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.314882969717 | refit J=0.314882969717
+COMPETE   compress  110 sites | frozen J=0.314883886155 | refit J=0.314883884347
+COMPETE   move      110 sites | frozen J=0.314882758094 | refit J=0.314882756792 <- selected
 deploy   train=0.314882755797   population=0.314882755797   transfer ceiling=0.314882755797
 ======== 15   k=0.40   N=7   seed=-1   mesh=0.005
  0 compress   J=0.513775970325  Alice=+6.4507e-03  Bob=+1.5275e-03  response=[0.4798995532, 0.4799092031]
+COMPRESS  10161 occupied mesh cells | 10154 merges | raw J=0.515358747703 | polished J=0.515303433117 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.521754102838 | refit J=0.521754102838
+COMPETE   compress    7 sites | frozen J=0.515303433117 | refit J=0.513775970325 <- selected
+COMPETE   move        7 sites | frozen J=0.521754102838 | refit J=0.521754102838
  1 compress   J=0.513279035370  Alice=+2.7603e-04  Bob=+2.2090e-04  response=[0.4897935147, 0.4898028455]
+COMPRESS  10252 occupied mesh cells | 10245 merges | raw J=0.513578980408 | polished J=0.513499936591 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.513775970325 | refit J=0.513775970325
+COMPETE   compress    7 sites | frozen J=0.513499936591 | refit J=0.513279035370 <- selected
+COMPETE   move        7 sites | frozen J=0.513499936591 | refit J=0.513279039137
  2 compress   J=0.512908896826  Alice=+1.9467e-04  Bob=+1.7547e-04  response=[0.4893165411, 0.4893258482]
+COMPRESS  10255 occupied mesh cells | 10248 merges | raw J=0.513191074042 | polished J=0.513084364465 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.513279035370 | refit J=0.513279035370
+COMPETE   compress    7 sites | frozen J=0.513084364465 | refit J=0.512908896826 <- selected
+COMPETE   move        7 sites | frozen J=0.513084364465 | refit J=0.512908900924
  3 compress   J=0.512608069200  Alice=+1.5759e-04  Bob=+1.4323e-04  response=[0.4889403190, 0.4889496154]
+COMPRESS  10256 occupied mesh cells | 10249 merges | raw J=0.512889825805 | polished J=0.512751303416 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.512908896826 | refit J=0.512908896826
+COMPETE   compress    7 sites | frozen J=0.512751303416 | refit J=0.512608069200 <- selected
+COMPETE   move        7 sites | frozen J=0.512751303416 | refit J=0.512608073002
 deploy   train=0.512598864553   population=0.512598864553   transfer ceiling=0.512598864553
 ======== 16   k=0.40   N=14   seed=-1   mesh=0.005
  0 compress   J=0.486124977672  Alice=+3.4514e-02  Bob=+9.7010e-04  response=[0.4798377065, 0.4798477779]
+COMPRESS  9770 occupied mesh cells | 9756 merges | raw J=0.487212543402 | polished J=0.487095080787 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.521608718056 | refit J=0.521608718056
+COMPETE   compress   14 sites | frozen J=0.487095080787 | refit J=0.486124977672 <- selected
+COMPETE   move       14 sites | frozen J=0.521608718056 | refit J=0.521608718056
  1 compress   J=0.485877484520  Alice=+1.5432e-04  Bob=+9.3178e-05  response=[0.4800209334, 0.4800302029]
+COMPRESS  10220 occupied mesh cells | 10206 merges | raw J=0.486189869227 | polished J=0.485970662570 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.486124977672 | refit J=0.486124977672
+COMPETE   compress   14 sites | frozen J=0.485970662570 | refit J=0.485877484520 <- selected
+COMPETE   move       14 sites | frozen J=0.485970266208 | refit J=0.485879270923
  2 compress   J=0.485721531580  Alice=+7.9750e-05  Bob=+7.6203e-05  response=[0.4798312434, 0.4798404780]
+COMPRESS  10222 occupied mesh cells | 10208 merges | raw J=0.486052384773 | polished J=0.485797734237 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.485877484520 | refit J=0.485877484520
+COMPETE   compress   14 sites | frozen J=0.485797734237 | refit J=0.485721531580 <- selected
+COMPETE   move       14 sites | frozen J=0.485797126544 | refit J=0.485723161780
  3 compress   J=0.485586963890  Alice=+6.8535e-05  Bob=+6.6033e-05  response=[0.4796814234, 0.4796906481]
+COMPRESS  10224 occupied mesh cells | 10210 merges | raw J=0.485907389225 | polished J=0.485652996567 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.485721531580 | refit J=0.485721531580
+COMPETE   compress   14 sites | frozen J=0.485652996567 | refit J=0.485586963890 <- selected
+COMPETE   move       14 sites | frozen J=0.485652340902 | refit J=0.485588390675
 deploy   train=0.485563327506   population=0.485563327506   transfer ceiling=0.485563327506
 ======== 17   k=0.40   N=28   seed=-1   mesh=0.005
  0 compress   J=0.479396709997  Alice=+1.2124e-03  Bob=+8.0109e-06  response=[0.4776862339, 0.4776957993]
+COMPRESS  9794 occupied mesh cells | 9766 merges | raw J=0.479580645972 | polished J=0.479404720874 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.480617127339 | refit J=0.480617127339
+COMPETE   compress   28 sites | frozen J=0.479404720874 | refit J=0.479396709997 <- selected
+COMPETE   move       28 sites | frozen J=0.480617127339 | refit J=0.480617127339
  1 move       J=0.479392304932  Alice=+3.8340e-06  Bob=+5.7104e-07  response=[0.4776767207, 0.4776859092]
+COMPRESS  10148 occupied mesh cells | 10120 merges | raw J=0.479569306429 | polished J=0.479395868200 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.479396709997 | refit J=0.479396709997
+COMPETE   compress   28 sites | frozen J=0.479395868200 | refit J=0.479395125361
+COMPETE   move       28 sites | frozen J=0.479392875967 | refit J=0.479392304932 <- selected
  2 move       J=0.479391268415  Alice=+6.8885e-07  Bob=+3.4767e-07  response=[0.4776751040, 0.4776842922]
+COMPRESS  10150 occupied mesh cells | 10122 merges | raw J=0.479563176740 | polished J=0.479394844278 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.479392304932 | refit J=0.479392304932
+COMPETE   compress   28 sites | frozen J=0.479394844278 | refit J=0.479394310007
+COMPETE   move       28 sites | frozen J=0.479391616083 | refit J=0.479391268415 <- selected
  3 move       J=0.479390733365  Alice=+3.0463e-07  Bob=+2.3042e-07  response=[0.4776742011, 0.4776833895]
+COMPRESS  10150 occupied mesh cells | 10122 merges | raw J=0.479563738511 | polished J=0.479394190286 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.479391268415 | refit J=0.479391268415
+COMPETE   compress   28 sites | frozen J=0.479394190286 | refit J=0.479393770426
+COMPETE   move       28 sites | frozen J=0.479390963786 | refit J=0.479390733365 <- selected
 deploy   train=0.479390680825   population=0.479390680825   transfer ceiling=0.479390680825
 ======== 18   k=0.40   N=56   seed=-1   mesh=0.005
  0 compress   J=0.478086051026  Alice=+8.8539e-05  Bob=+7.8691e-07  response=[0.4776648278, 0.4776743719]
+COMPRESS  9804 occupied mesh cells | 9748 merges | raw J=0.478127930105 | polished J=0.478086837938 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.478175376488 | refit J=0.478175376488
+COMPETE   compress   56 sites | frozen J=0.478086837938 | refit J=0.478086051026 <- selected
+COMPETE   move       56 sites | frozen J=0.478175376488 | refit J=0.478175376488
  1 move       J=0.478079127422  Alice=+6.8801e-06  Bob=+4.3535e-08  response=[0.4776686370, 0.4776778132]
+COMPRESS  10156 occupied mesh cells | 10100 merges | raw J=0.478127147922 | polished J=0.478086025687 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.478086051026 | refit J=0.478086051026
+COMPETE   compress   56 sites | frozen J=0.478086025687 | refit J=0.478085953190
+COMPETE   move       56 sites | frozen J=0.478079170957 | refit J=0.478079127422 <- selected
  2 move       J=0.478076439195  Alice=+2.6697e-06  Bob=+1.8558e-08  response=[0.4776685770, 0.4776777528]
+COMPRESS  10156 occupied mesh cells | 10100 merges | raw J=0.478127123917 | polished J=0.478085949683 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.478079127422 | refit J=0.478079127422
+COMPETE   compress   56 sites | frozen J=0.478085949683 | refit J=0.478085895901
+COMPETE   move       56 sites | frozen J=0.478076457753 | refit J=0.478076439195 <- selected
  3 move       J=0.478075102611  Alice=+1.3248e-06  Bob=+1.1752e-08  response=[0.4776685325, 0.4776777080]
+COMPRESS  10154 occupied mesh cells | 10098 merges | raw J=0.478127118012 | polished J=0.478085914738 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.478076439195 | refit J=0.478076439195
+COMPETE   compress   56 sites | frozen J=0.478085914738 | refit J=0.478085863916
+COMPETE   move       56 sites | frozen J=0.478075114363 | refit J=0.478075102611 <- selected
 deploy   train=0.478075100313   population=0.478075100313   transfer ceiling=0.478075100313
 ======== 19   k=0.40   N=110   seed=-1   mesh=0.005
  0 compress   J=0.477785813518  Alice=+4.3902e-06  Bob=+6.4862e-08  response=[0.4776643405, 0.4776738808]
+COMPRESS  9804 occupied mesh cells | 9694 merges | raw J=0.477795374180 | polished J=0.477785878381 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.477790268602 | refit J=0.477790268602
+COMPETE   compress  110 sites | frozen J=0.477785878381 | refit J=0.477785813518 <- selected
+COMPETE   move      110 sites | frozen J=0.477790268602 | refit J=0.477790268602
  1 move       J=0.477784118828  Alice=+1.6882e-06  Bob=+6.5186e-09  response=[0.4776645096, 0.4776737893]
+COMPRESS  10054 occupied mesh cells | 9944 merges | raw J=0.477794474272 | polished J=0.477786007962 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.477785813518 | refit J=0.477785813518
+COMPETE   compress  110 sites | frozen J=0.477786007962 | refit J=0.477785437392
+COMPETE   move      110 sites | frozen J=0.477784125347 | refit J=0.477784118828 <- selected
  2 move       J=0.477783090083  Alice=+1.0259e-06  Bob=+2.8774e-09  response=[0.4776645058, 0.4776737858]
+COMPRESS  10054 occupied mesh cells | 9944 merges | raw J=0.477794451961 | polished J=0.477785983019 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.477784118828 | refit J=0.477784118828
+COMPETE   compress  110 sites | frozen J=0.477785983019 | refit J=0.477785434599
+COMPETE   move      110 sites | frozen J=0.477783092961 | refit J=0.477783090083 <- selected
  3 move       J=0.477782385235  Alice=+7.0360e-07  Bob=+1.2452e-09  response=[0.4776645042, 0.4776737844]
+COMPRESS  10054 occupied mesh cells | 9944 merges | raw J=0.477794440410 | polished J=0.477785969749 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.477783090083 | refit J=0.477783090083
+COMPETE   compress  110 sites | frozen J=0.477785969749 | refit J=0.477785433760
+COMPETE   move      110 sites | frozen J=0.477782386480 | refit J=0.477782385235 <- selected
 deploy   train=0.477782384689   population=0.477782384689   transfer ceiling=0.477782384689
 ======== 20   k=0.50   N=7   seed=-1   mesh=0.005
  0 compress   J=0.723058662911  Alice=+3.5126e-03  Bob=+2.6232e-03  response=[0.6481471218, 0.6481575069]
+COMPRESS  14767 occupied mesh cells | 14760 merges | raw J=0.726520751363 | polished J=0.725681816837 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.729194403287 | refit J=0.729194403287
+COMPETE   compress    7 sites | frozen J=0.725681816837 | refit J=0.723058662911 <- selected
+COMPETE   move        7 sites | frozen J=0.729194403287 | refit J=0.729194403287
  1 compress   J=0.721996243958  Alice=+6.1518e-04  Bob=+4.4724e-04  response=[0.6607175293, 0.6607276716]
+COMPRESS  14832 occupied mesh cells | 14825 merges | raw J=0.722694443300 | polished J=0.722443486997 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.723058662911 | refit J=0.723058662911
+COMPETE   compress    7 sites | frozen J=0.722443486997 | refit J=0.721996243958 <- selected
+COMPETE   move        7 sites | frozen J=0.722443486996 | refit J=0.721996244256
  2 compress   J=0.721280318535  Alice=+3.7945e-04  Bob=+3.3648e-04  response=[0.6597241790, 0.6597342888]
+COMPRESS  14832 occupied mesh cells | 14825 merges | raw J=0.721911275156 | polished J=0.721616798486 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.721996243958 | refit J=0.721996243958
+COMPETE   compress    7 sites | frozen J=0.721616798486 | refit J=0.721280318535 <- selected
+COMPETE   move        7 sites | frozen J=0.721616798486 | refit J=0.721280319110
  3 compress   J=0.720713804461  Alice=+2.9807e-04  Bob=+2.6845e-04  response=[0.6589619152, 0.6589720152]
+COMPRESS  14832 occupied mesh cells | 14825 merges | raw J=0.721257839295 | polished J=0.720982249684 (Bob frozen)
+COMPETE   keep        7 sites | frozen J=0.721280318535 | refit J=0.721280318535
+COMPETE   compress    7 sites | frozen J=0.720982249684 | refit J=0.720713804461 <- selected
+COMPETE   move        7 sites | frozen J=0.720982249683 | refit J=0.720713805364
 deploy   train=0.720713063850   population=0.720713063850   transfer ceiling=0.720713063850
 ======== 21   k=0.50   N=14   seed=-1   mesh=0.005
  0 compress   J=0.660562123754  Alice=+6.5431e-02  Bob=+2.3909e-03  response=[0.6479414474, 0.6479521378]
+COMPRESS  14331 occupied mesh cells | 14317 merges | raw J=0.663395871081 | polished J=0.662952991376 (Bob frozen)
+COMPETE   keep       13 sites | frozen J=0.728383596444 | refit J=0.728383596444
+COMPETE   compress   14 sites | frozen J=0.662952991376 | refit J=0.660562123754 <- selected
+COMPETE   move       13 sites | frozen J=0.728383596444 | refit J=0.728383596444
+COMPETE   split      14 sites | frozen J=0.703557794835 | refit J=0.702635848292
  1 compress   J=0.659854115949  Alice=+4.7964e-04  Bob=+2.2837e-04  response=[0.6451173851, 0.6451272130]
+COMPRESS  14805 occupied mesh cells | 14791 merges | raw J=0.660563891722 | polished J=0.660082487529 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.660562123754 | refit J=0.660562123754
+COMPETE   compress   14 sites | frozen J=0.660082487529 | refit J=0.659854115949 <- selected
+COMPETE   move       14 sites | frozen J=0.660082475463 | refit J=0.659855060618
  2 compress   J=0.659500887602  Alice=+1.8445e-04  Bob=+1.6878e-04  response=[0.6446055327, 0.6446152831]
+COMPRESS  14809 occupied mesh cells | 14795 merges | raw J=0.660120106458 | polished J=0.659669669268 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.659854115949 | refit J=0.659854115949
+COMPETE   compress   14 sites | frozen J=0.659669669268 | refit J=0.659500887602 <- selected
+COMPETE   move       14 sites | frozen J=0.659669654349 | refit J=0.659501784101
  3 move       J=0.659198387038  Alice=+1.5653e-04  Bob=+1.4597e-04  response=[0.6442498374, 0.6442595711]
+COMPRESS  14812 occupied mesh cells | 14798 merges | raw J=0.660660544835 | polished J=0.660415489180 (Bob frozen)
+COMPETE   keep       14 sites | frozen J=0.659500887602 | refit J=0.659500887602
+COMPETE   compress   14 sites | frozen J=0.660415489180 | refit J=0.660154458286
+COMPETE   move       14 sites | frozen J=0.659344357323 | refit J=0.659198387038 <- selected
 deploy   train=0.659143378190   population=0.659143378190   transfer ceiling=0.659143378190
 ======== 22   k=0.50   N=28   seed=-1   mesh=0.005
  0 compress   J=0.645052212447  Alice=+3.4427e-03  Bob=+1.2505e-05  response=[0.6410602653, 0.6410702374]
+COMPRESS  14195 occupied mesh cells | 14167 merges | raw J=0.645192277129 | polished J=0.645064717134 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.648507457264 | refit J=0.648507457264
+COMPETE   compress   28 sites | frozen J=0.645064717134 | refit J=0.645052212447 <- selected
+COMPETE   move       27 sites | frozen J=0.648507457264 | refit J=0.648507457264
+COMPETE   split      28 sites | frozen J=0.647909760001 | refit J=0.647905077485
  1 move       J=0.645043027035  Alice=+8.1597e-06  Bob=+1.0257e-06  response=[0.6410295423, 0.6410391384]
+COMPRESS  14709 occupied mesh cells | 14681 merges | raw J=0.645216122557 | polished J=0.645051670948 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.645052212447 | refit J=0.645052212447
+COMPETE   compress   28 sites | frozen J=0.645051670948 | refit J=0.645050381739
+COMPETE   move       28 sites | frozen J=0.645044052749 | refit J=0.645043027035 <- selected
  2 move       J=0.645041029209  Alice=+1.3736e-06  Bob=+6.2427e-07  response=[0.6410245190, 0.6410341105]
+COMPRESS  14709 occupied mesh cells | 14681 merges | raw J=0.645213742274 | polished J=0.645049907701 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.645043027035 | refit J=0.645043027035
+COMPETE   compress   28 sites | frozen J=0.645049907701 | refit J=0.645049020004
+COMPETE   move       28 sites | frozen J=0.645041653480 | refit J=0.645041029209 <- selected
  3 move       J=0.645039963739  Alice=+6.1282e-07  Bob=+4.5265e-07  response=[0.6410222650, 0.6410318556]
+COMPRESS  14711 occupied mesh cells | 14683 merges | raw J=0.645220626209 | polished J=0.645048800414 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.645041029209 | refit J=0.645041029209
+COMPETE   compress   28 sites | frozen J=0.645048800414 | refit J=0.645048028981
+COMPETE   move       28 sites | frozen J=0.645040416389 | refit J=0.645039963739 <- selected
 deploy   train=0.645039871143   population=0.645039871143   transfer ceiling=0.645039871143
 ======== 23   k=0.50   N=56   seed=-1   mesh=0.005
  0 compress   J=0.641993103996  Alice=+2.5589e-04  Bob=+1.1356e-06  response=[0.6409871457, 0.6409970550]
+COMPRESS  14217 occupied mesh cells | 14161 merges | raw J=0.642042139219 | polished J=0.641994239572 (Bob frozen)
+COMPETE   keep       55 sites | frozen J=0.642250126734 | refit J=0.642250126734
+COMPETE   compress   56 sites | frozen J=0.641994239572 | refit J=0.641993103996 <- selected
+COMPETE   move       55 sites | frozen J=0.642250126734 | refit J=0.642250126734
+COMPETE   split      56 sites | frozen J=0.642201193242 | refit J=0.642201056146
  1 compress   J=0.641981868805  Alice=+1.0769e-05  Bob=+4.6643e-07  response=[0.6409872679, 0.6409968259]
+COMPRESS  14729 occupied mesh cells | 14673 merges | raw J=0.642015032469 | polished J=0.641982335235 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.641993103996 | refit J=0.641993103996
+COMPETE   compress   56 sites | frozen J=0.641982335235 | refit J=0.641981868805 <- selected
+COMPETE   move       56 sites | frozen J=0.641983537054 | refit J=0.641983376410
  2 move       J=0.641976461606  Alice=+5.3509e-06  Bob=+5.6292e-08  response=[0.6409878531, 0.6409974104]
+COMPRESS  14731 occupied mesh cells | 14675 merges | raw J=0.642014199756 | polished J=0.641981808506 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.641981868805 | refit J=0.641981868805
+COMPETE   compress   56 sites | frozen J=0.641981808506 | refit J=0.641981692595
+COMPETE   move       56 sites | frozen J=0.641976517897 | refit J=0.641976461606 <- selected
  3 move       J=0.641973533093  Alice=+2.9085e-06  Bob=+2.0008e-08  response=[0.6409879330, 0.6409974903]
+COMPRESS  14731 occupied mesh cells | 14675 merges | raw J=0.642014015258 | polished J=0.641981706804 (Bob frozen)
+COMPETE   keep       56 sites | frozen J=0.641976461606 | refit J=0.641976461606
+COMPETE   compress   56 sites | frozen J=0.641981706804 | refit J=0.641981610584
+COMPETE   move       56 sites | frozen J=0.641973553101 | refit J=0.641973533093 <- selected
 deploy   train=0.641973518647   population=0.641973518647   transfer ceiling=0.641973518647
 ======== 24   k=0.50   N=110   seed=-1   mesh=0.005
  0 compress   J=0.641242617929  Alice=+2.7586e-05  Bob=+2.7996e-07  response=[0.6409844436, 0.6409943437]
+COMPRESS  14225 occupied mesh cells | 14115 merges | raw J=0.641254106829 | polished J=0.641242897886 (Bob frozen)
+COMPETE   keep      109 sites | frozen J=0.641270483906 | refit J=0.641270483906
+COMPETE   compress  110 sites | frozen J=0.641242897886 | refit J=0.641242617929 <- selected
+COMPETE   move      109 sites | frozen J=0.641270483906 | refit J=0.641270483906
+COMPETE   split     110 sites | frozen J=0.641264787880 | refit J=0.641264773604
  1 move       J=0.641241369754  Alice=+1.2333e-06  Bob=+1.4894e-08  response=[0.6409857042, 0.6409952554]
+COMPRESS  14741 occupied mesh cells | 14631 merges | raw J=0.641253967374 | polished J=0.641242616325 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.641242617929 | refit J=0.641242617929
+COMPETE   compress  110 sites | frozen J=0.641242616325 | refit J=0.641242592473
+COMPETE   move      110 sites | frozen J=0.641241384648 | refit J=0.641241369754 <- selected
  2 move       J=0.641240701701  Alice=+6.6129e-07  Bob=+6.7599e-09  response=[0.6409856936, 0.6409952449]
+COMPRESS  14741 occupied mesh cells | 14631 merges | raw J=0.641253914333 | polished J=0.641242590590 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.641241369754 | refit J=0.641241369754
+COMPETE   compress  110 sites | frozen J=0.641242590590 | refit J=0.641242574138
+COMPETE   move      110 sites | frozen J=0.641240708461 | refit J=0.641240701701 <- selected
  3 move       J=0.641240229056  Alice=+4.6922e-07  Bob=+3.4243e-09  response=[0.6409856895, 0.6409952409]
+COMPRESS  14741 occupied mesh cells | 14631 merges | raw J=0.641253895232 | polished J=0.641242577864 (Bob frozen)
+COMPETE   keep      110 sites | frozen J=0.641240701701 | refit J=0.641240701701
+COMPETE   compress  110 sites | frozen J=0.641242577864 | refit J=0.641242564220
+COMPETE   move      110 sites | frozen J=0.641240232481 | refit J=0.641240229056 <- selected
 deploy   train=0.641240228066   population=0.641240228066   transfer ceiling=0.641240228066
 ======== 25   k=0.20   N=28   seed=-1   mesh=0.02
  0 compress   J=0.167061762076  Alice=+4.2389e-05  Bob=+1.1552e-07  response=[0.1665579052, 0.1669602096]
+COMPRESS  705 occupied mesh cells | 677 merges | raw J=0.167089789911 | polished J=0.167061877596 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   compress   28 sites | frozen J=0.167061877596 | refit J=0.167061762076 <- selected
+COMPETE   move       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   split      28 sites | frozen J=0.167093380331 | refit J=0.167093374638
  1 move       J=0.167061179401  Alice=+5.8073e-07  Bob=+1.9477e-09  response=[0.1666289722, 0.1669609303]
+COMPRESS  713 occupied mesh cells | 685 merges | raw J=0.167089417255 | polished J=0.167061777156 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167061762076 | refit J=0.167061762076
+COMPETE   compress   28 sites | frozen J=0.167061777156 | refit J=0.167061749289
+COMPETE   move       28 sites | frozen J=0.167061181348 | refit J=0.167061179401 <- selected
  2 move       J=0.167061120808  Alice=+5.8238e-08  Bob=+3.5474e-10  response=[0.1666289769, 0.1669609366]
+COMPRESS  713 occupied mesh cells | 685 merges | raw J=0.167089339698 | polished J=0.167061773309 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167061179401 | refit J=0.167061179401
+COMPETE   compress   28 sites | frozen J=0.167061773309 | refit J=0.167061746335
+COMPETE   move       28 sites | frozen J=0.167061121163 | refit J=0.167061120808 <- selected
  3 move       J=0.167061113633  Alice=+6.6611e-09  Bob=+5.1399e-10  response=[0.1666289718, 0.1669609331]
+COMPRESS  713 occupied mesh cells | 685 merges | raw J=0.167089329245 | polished J=0.167061772857 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167061120808 | refit J=0.167061120808
+COMPETE   compress   28 sites | frozen J=0.167061772857 | refit J=0.167061745703
+COMPETE   move       28 sites | frozen J=0.167061114147 | refit J=0.167061113633 <- selected
 deploy   train=0.167061113325   population=0.167061113325   transfer ceiling=0.167061113325
 ======== 26   k=0.20   N=28   seed=-1   mesh=0.01
  0 compress   J=0.167052317496  Alice=+5.1847e-05  Bob=+1.0244e-07  response=[0.1668855073, 0.1669319983]
+COMPRESS  1405 occupied mesh cells | 1377 merges | raw J=0.167058658586 | polished J=0.167052419935 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   compress   28 sites | frozen J=0.167052419935 | refit J=0.167052317496 <- selected
+COMPETE   move       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   split      28 sites | frozen J=0.167093380331 | refit J=0.167093374638
  1 move       J=0.167052036676  Alice=+2.7870e-07  Bob=+2.1182e-09  response=[0.1668905921, 0.1669326848]
+COMPRESS  1429 occupied mesh cells | 1401 merges | raw J=0.167058462401 | polished J=0.167052323908 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167052317496 | refit J=0.167052317496
+COMPETE   compress   28 sites | frozen J=0.167052323908 | refit J=0.167052307546
+COMPETE   move       28 sites | frozen J=0.167052038795 | refit J=0.167052036676 <- selected
  2 move       J=0.167052008219  Alice=+2.8008e-08  Bob=+4.4950e-10  response=[0.1668905924, 0.1669326850]
+COMPRESS  1427 occupied mesh cells | 1399 merges | raw J=0.167058419227 | polished J=0.167052320088 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167052036676 | refit J=0.167052036676
+COMPETE   compress   28 sites | frozen J=0.167052320088 | refit J=0.167052304449
+COMPETE   move       28 sites | frozen J=0.167052008668 | refit J=0.167052008219 <- selected
  3 move       J=0.167052004690  Alice=+3.2640e-09  Bob=+2.6483e-10  response=[0.1668905909, 0.1669326835]
+COMPRESS  1427 occupied mesh cells | 1399 merges | raw J=0.167058398626 | polished J=0.167052318654 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167052008219 | refit J=0.167052008219
+COMPETE   compress   28 sites | frozen J=0.167052318654 | refit J=0.167052303187
+COMPETE   move       28 sites | frozen J=0.167052004955 | refit J=0.167052004690 <- selected
 deploy   train=0.167052004626   population=0.167052004626   transfer ceiling=0.167052004626
 ======== 27   k=0.20   N=28   seed=-1   mesh=0.0025
  0 compress   J=0.167047432950  Alice=+5.6724e-05  Bob=+1.0989e-07  response=[0.1669211333, 0.1669229825]
+COMPRESS  5575 occupied mesh cells | 5547 merges | raw J=0.167057749916 | polished J=0.167047542835 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   compress   28 sites | frozen J=0.167047542835 | refit J=0.167047432950 <- selected
+COMPETE   move       27 sites | frozen J=0.167104266488 | refit J=0.167104266488
+COMPETE   split      28 sites | frozen J=0.167093380331 | refit J=0.167093374638
  1 move       J=0.167047059557  Alice=+3.7074e-07  Bob=+2.6487e-09  response=[0.1669218178, 0.1669236496]
+COMPRESS  5678 occupied mesh cells | 5650 merges | raw J=0.167057601969 | polished J=0.167047454234 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167047432950 | refit J=0.167047432950
+COMPETE   compress   28 sites | frozen J=0.167047454234 | refit J=0.167047423706
+COMPETE   move       28 sites | frozen J=0.167047062206 | refit J=0.167047059557 <- selected
  2 move       J=0.167047016933  Alice=+4.1835e-08  Bob=+7.8906e-10  response=[0.1669218154, 0.1669236472]
+COMPRESS  5678 occupied mesh cells | 5650 merges | raw J=0.167057576652 | polished J=0.167047451143 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167047059557 | refit J=0.167047059557
+COMPETE   compress   28 sites | frozen J=0.167047451143 | refit J=0.167047421150
+COMPETE   move       28 sites | frozen J=0.167047017722 | refit J=0.167047016933 <- selected
  3 move       J=0.167047009605  Alice=+6.7478e-09  Bob=+5.8073e-10  response=[0.1669218129, 0.1669236447]
+COMPRESS  5678 occupied mesh cells | 5650 merges | raw J=0.167057566858 | polished J=0.167047450187 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167047016933 | refit J=0.167047016933
+COMPETE   compress   28 sites | frozen J=0.167047450187 | refit J=0.167047420254
+COMPETE   move       28 sites | frozen J=0.167047010185 | refit J=0.167047009605 <- selected
 deploy   train=0.167047009528   population=0.167047009528   transfer ceiling=0.167047009528
 ======== 28   k=0.20   N=28   seed=0   mesh=0.005
  0 compress   J=0.166512354161  Alice=+2.0348e-04  Bob=+3.9801e-05  response=[0.1664723487, 0.1664796413]
+COMPRESS  120 occupied mesh cells | 92 merges | raw J=0.166556211874 | polished J=0.166552155058 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.166755631649 | refit J=0.166755631649
+COMPETE   compress   28 sites | frozen J=0.166552155058 | refit J=0.166512354161 <- selected
+COMPETE   move       19 sites | frozen J=0.166674533940 | refit J=0.166634949561
+COMPETE   split      20 sites | frozen J=0.166654845729 | refit J=0.166615156653
  1 compress   J=0.166368589482  Alice=+4.5489e-05  Bob=+9.8276e-05  response=[0.1663901051, 0.1663973890]
+COMPRESS  118 occupied mesh cells | 90 merges | raw J=0.166469368704 | polished J=0.166466865012 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166512354161 | refit J=0.166512354161
+COMPETE   compress   28 sites | frozen J=0.166466865012 | refit J=0.166368589482 <- selected
+COMPETE   move       27 sites | frozen J=0.166474547326 | refit J=0.166376269493
  2 compress   J=0.166228640523  Alice=+7.3856e-05  Bob=+6.6093e-05  response=[0.1662185164, 0.1662257944]
+COMPRESS  117 occupied mesh cells | 89 merges | raw J=0.166297431965 | polished J=0.166294733174 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166368589482 | refit J=0.166368589482
+COMPETE   compress   28 sites | frozen J=0.166294733174 | refit J=0.166228640523 <- selected
+COMPETE   move       28 sites | frozen J=0.166297396518 | refit J=0.166231320268
  3 compress   J=0.166115004911  Alice=+5.9626e-05  Bob=+5.4010e-05  response=[0.1660924761, 0.1660997513]
+COMPRESS  122 occupied mesh cells | 94 merges | raw J=0.166172264119 | polished J=0.166169014677 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166228640523 | refit J=0.166228640523
+COMPETE   compress   28 sites | frozen J=0.166169014677 | refit J=0.166115004911 <- selected
+COMPETE   move       28 sites | frozen J=0.166171849652 | refit J=0.166117842954
 deploy   train=0.166091708392   population=0.167756112382   transfer ceiling=0.221149328516
 ======== 29   k=0.20   N=28   seed=1   mesh=0.005
  0 compress   J=0.166094462455  Alice=+1.0893e-04  Bob=+1.8044e-05  response=[0.1660413933, 0.1660486661]
+COMPRESS  112 occupied mesh cells | 84 merges | raw J=0.166115575774 | polished J=0.166112506714 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.166221441252 | refit J=0.166221441252
+COMPETE   compress   28 sites | frozen J=0.166112506714 | refit J=0.166094462455 <- selected
+COMPETE   move       21 sites | frozen J=0.166173457888 | refit J=0.166155422694
+COMPETE   split      22 sites | frozen J=0.166166077436 | refit J=0.166148042000
  1 move       J=0.166062702933  Alice=+1.6762e-05  Bob=+1.4997e-05  response=[0.1660069846, 0.1660142581]
+COMPRESS  113 occupied mesh cells | 85 merges | raw J=0.166081269230 | polished J=0.166079400923 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166094462455 | refit J=0.166094462455
+COMPETE   compress   28 sites | frozen J=0.166079400923 | refit J=0.166064402811
+COMPETE   move       28 sites | frozen J=0.166077700069 | refit J=0.166062702933 <- selected
  2 move       J=0.166036392825  Alice=+1.3758e-05  Bob=+1.2552e-05  response=[0.1659784313, 0.1659857070]
+COMPRESS  111 occupied mesh cells | 83 merges | raw J=0.166054268537 | polished J=0.166052064986 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166062702933 | refit J=0.166062702933
+COMPETE   compress   28 sites | frozen J=0.166052064986 | refit J=0.166039509577
+COMPETE   move       28 sites | frozen J=0.166048944441 | refit J=0.166036392825 <- selected
  3 move       J=0.166014319020  Alice=+1.1540e-05  Bob=+1.0534e-05  response=[0.1659542463, 0.1659615239]
+COMPRESS  112 occupied mesh cells | 84 merges | raw J=0.166026464422 | polished J=0.166025317170 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166036392825 | refit J=0.166036392825
+COMPETE   compress   28 sites | frozen J=0.166025317170 | refit J=0.166014784405
+COMPETE   move       28 sites | frozen J=0.166024852704 | refit J=0.166014319020 <- selected
 deploy   train=0.166013829460   population=0.167918315346   transfer ceiling=0.318770887029
 ======== 30   k=0.20   N=28   seed=2   mesh=0.005
  0 compress   J=0.151923633971  Alice=+1.4506e-04  Bob=+8.2369e-05  response=[0.1519332701, 0.1519406016]
+COMPRESS  121 occupied mesh cells | 93 merges | raw J=0.152012131811 | polished J=0.152006003104 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.152151064228 | refit J=0.152151064228
+COMPETE   compress   28 sites | frozen J=0.152006003104 | refit J=0.151923633971 <- selected
+COMPETE   move       21 sites | frozen J=0.152089239382 | refit J=0.152006869991
  1 move       J=0.151799257798  Alice=+6.5085e-05  Bob=+5.9291e-05  response=[0.1517860976, 0.1517934214]
+COMPRESS  116 occupied mesh cells | 88 merges | raw J=0.151867724778 | polished J=0.151862819473 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.151923633971 | refit J=0.151923633971
+COMPETE   compress   28 sites | frozen J=0.151862819473 | refit J=0.151803533947
+COMPETE   move       28 sites | frozen J=0.151858549082 | refit J=0.151799257798 <- selected
  2 move       J=0.151695487858  Alice=+5.3701e-05  Bob=+5.0069e-05  response=[0.1516722297, 0.1516795481]
+COMPRESS  120 occupied mesh cells | 92 merges | raw J=0.151750089904 | polished J=0.151748246458 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.151799257798 | refit J=0.151799257798
+COMPETE   compress   28 sites | frozen J=0.151748246458 | refit J=0.151698179330
+COMPETE   move       28 sites | frozen J=0.151745556638 | refit J=0.151695487858 <- selected
  3 compress   J=0.151607753997  Alice=+4.5328e-05  Bob=+4.2406e-05  response=[0.1515762283, 0.1515835419]
+COMPRESS  124 occupied mesh cells | 96 merges | raw J=0.151657229706 | polished J=0.151650160058 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.151695487858 | refit J=0.151695487858
+COMPETE   compress   28 sites | frozen J=0.151650160058 | refit J=0.151607753997 <- selected
+COMPETE   move       28 sites | frozen J=0.151650299531 | refit J=0.151607894407
 deploy   train=0.151593633073   population=0.170068689612   transfer ceiling=0.208910273655
 ======== 31   k=0.20   N=28   seed=3   mesh=0.005
  0 compress   J=0.157911167418  Alice=+2.4079e-04  Bob=+1.0687e-04  response=[0.1579396295, 0.1579470100]
+COMPRESS  117 occupied mesh cells | 89 merges | raw J=0.158021080398 | polished J=0.158018034019 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.158258827061 | refit J=0.158258827061
+COMPETE   compress   28 sites | frozen J=0.158018034019 | refit J=0.157911167418 <- selected
+COMPETE   move       22 sites | frozen J=0.158122887131 | refit J=0.158016165576
  1 compress   J=0.157732365711  Alice=+9.4942e-05  Bob=+8.3859e-05  response=[0.1577384510, 0.1577458292]
+COMPRESS  117 occupied mesh cells | 89 merges | raw J=0.157819261319 | polished J=0.157816225123 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.157911167418 | refit J=0.157911167418
+COMPETE   compress   28 sites | frozen J=0.157816225123 | refit J=0.157732365711 <- selected
+COMPETE   move       28 sites | frozen J=0.157816757235 | refit J=0.157732896508
  2 compress   J=0.157592015713  Alice=+7.4140e-05  Bob=+6.6210e-05  response=[0.1575801438, 0.1575875199]
+COMPRESS  117 occupied mesh cells | 89 merges | raw J=0.157662624938 | polished J=0.157658225481 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.157732365711 | refit J=0.157732365711
+COMPETE   compress   28 sites | frozen J=0.157658225481 | refit J=0.157592015713 <- selected
+COMPETE   move       28 sites | frozen J=0.157658365409 | refit J=0.157592154865
  3 compress   J=0.157478704248  Alice=+6.0726e-05  Bob=+5.2585e-05  response=[0.1574548534, 0.1574622277]
+COMPRESS  119 occupied mesh cells | 91 merges | raw J=0.157534520128 | polished J=0.157531289479 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.157592015713 | refit J=0.157592015713
+COMPETE   compress   28 sites | frozen J=0.157531289479 | refit J=0.157478704248 <- selected
+COMPETE   move       28 sites | frozen J=0.157533520380 | refit J=0.157480933776
 deploy   train=0.157459121466   population=0.167333242679   transfer ceiling=0.225136525888
 ======== 32   k=0.20   N=28   seed=4   mesh=0.005
  0 compress   J=0.155647079773  Alice=+1.6069e-04  Bob=+6.3862e-05  response=[0.1556350404, 0.1556423345]
+COMPRESS  116 occupied mesh cells | 88 merges | raw J=0.155713702390 | polished J=0.155710942149 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.155871630245 | refit J=0.155871630245
+COMPETE   compress   28 sites | frozen J=0.155710942149 | refit J=0.155647079773 <- selected
+COMPETE   move       20 sites | frozen J=0.155775099363 | refit J=0.155711273806
+COMPETE   split      21 sites | frozen J=0.155766337915 | refit J=0.155702456279
  1 compress   J=0.155532046662  Alice=+6.0057e-05  Bob=+5.4976e-05  response=[0.1555120535, 0.1555193480]
+COMPRESS  113 occupied mesh cells | 85 merges | raw J=0.155590833407 | polished J=0.155587022581 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.155647079773 | refit J=0.155647079773
+COMPETE   compress   28 sites | frozen J=0.155587022581 | refit J=0.155532046662 <- selected
+COMPETE   move       27 sites | frozen J=0.155596661700 | refit J=0.155541711136
  2 compress   J=0.155433221950  Alice=+5.1141e-05  Bob=+4.7684e-05  response=[0.1554057547, 0.1554130502]
+COMPRESS  121 occupied mesh cells | 93 merges | raw J=0.155484747797 | polished J=0.155480905873 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.155532046662 | refit J=0.155532046662
+COMPETE   compress   28 sites | frozen J=0.155480905873 | refit J=0.155433221950 <- selected
+COMPETE   move       27 sites | frozen J=0.155490942525 | refit J=0.155443284028
  3 compress   J=0.155347833542  Alice=+4.3734e-05  Bob=+4.1654e-05  response=[0.1553134061, 0.1553207025]
+COMPRESS  120 occupied mesh cells | 92 merges | raw J=0.155393836818 | polished J=0.155389487621 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.155433221950 | refit J=0.155433221950
+COMPETE   compress   28 sites | frozen J=0.155389487621 | refit J=0.155347833542 <- selected
+COMPETE   move       27 sites | frozen J=0.155397743431 | refit J=0.155356108495
 deploy   train=0.155336287830   population=0.167698835155   transfer ceiling=0.253023327551
 ======== 33   k=0.20   N=28   seed=5   mesh=0.005
  0 compress   J=0.161939265656  Alice=+1.9335e-04  Bob=+7.9480e-05  response=[0.1619506227, 0.1619578874]
+COMPRESS  115 occupied mesh cells | 87 merges | raw J=0.162022845665 | polished J=0.162018746074 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.162212100439 | refit J=0.162212100439
+COMPETE   compress   28 sites | frozen J=0.162018746074 | refit J=0.161939265656 <- selected
+COMPETE   move       20 sites | frozen J=0.162109504766 | refit J=0.162030072882
+COMPETE   split      21 sites | frozen J=0.162101514287 | refit J=0.162022076861
  1 compress   J=0.161800478100  Alice=+7.3298e-05  Bob=+6.5490e-05  response=[0.1617990895, 0.1618063492]
+COMPRESS  117 occupied mesh cells | 89 merges | raw J=0.161870724861 | polished J=0.161865967720 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.161939265656 | refit J=0.161939265656
+COMPETE   compress   28 sites | frozen J=0.161865967720 | refit J=0.161800478100 <- selected
+COMPETE   move       28 sites | frozen J=0.161872439620 | refit J=0.161806950124
  2 compress   J=0.161687183972  Alice=+5.9101e-05  Bob=+5.4193e-05  response=[0.1616740544, 0.1616813118]
+COMPRESS  119 occupied mesh cells | 91 merges | raw J=0.161745436425 | polished J=0.161741377290 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.161800478100 | refit J=0.161800478100
+COMPETE   compress   28 sites | frozen J=0.161741377290 | refit J=0.161687183972 <- selected
+COMPETE   move       28 sites | frozen J=0.161747427519 | refit J=0.161693241532
  3 compress   J=0.161558882352  Alice=+5.6405e-05  Bob=+7.1896e-05  response=[0.1615656361, 0.1615728940]
+COMPRESS  116 occupied mesh cells | 88 merges | raw J=0.161634147346 | polished J=0.161630778807 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.161687183972 | refit J=0.161687183972
+COMPETE   compress   28 sites | frozen J=0.161630778807 | refit J=0.161558882352 <- selected
+COMPETE   move       28 sites | frozen J=0.161636583646 | refit J=0.161564692427
 deploy   train=0.161536742952   population=0.167734793604   transfer ceiling=0.258494041078
 ======== 34   k=0.20   N=28   seed=0   mesh=0.005
  0 compress   J=0.163720631292  Alice=+9.0296e-05  Bob=+1.7693e-05  response=[0.1636358279, 0.1636432499]
+COMPRESS  164 occupied mesh cells | 136 merges | raw J=0.163746563805 | polished J=0.163738324747 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.163828620485 | refit J=0.163828620485
+COMPETE   compress   28 sites | frozen J=0.163738324747 | refit J=0.163720631292 <- selected
+COMPETE   move       22 sites | frozen J=0.163794238501 | refit J=0.163776561133
+COMPETE   split      23 sites | frozen J=0.163785659420 | refit J=0.163767956697
  1 compress   J=0.163689660671  Alice=+1.7381e-05  Bob=+1.3589e-05  response=[0.1636027441, 0.1636101663]
+COMPRESS  166 occupied mesh cells | 138 merges | raw J=0.163712644358 | polished J=0.163703249978 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163720631292 | refit J=0.163720631292
+COMPETE   compress   28 sites | frozen J=0.163703249978 | refit J=0.163689660671 <- selected
+COMPETE   move       28 sites | frozen J=0.163706870464 | refit J=0.163693284544
  2 move       J=0.163668765333  Alice=+1.0406e-05  Bob=+1.0489e-05  response=[0.1635771724, 0.1635845944]
+COMPRESS  167 occupied mesh cells | 139 merges | raw J=0.163689805499 | polished J=0.163682340922 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163689660671 | refit J=0.163689660671
+COMPETE   compress   28 sites | frozen J=0.163682340922 | refit J=0.163671866130
+COMPETE   move       28 sites | frozen J=0.163679254703 | refit J=0.163668765333 <- selected
  3 compress   J=0.163650466420  Alice=+9.5693e-06  Bob=+8.7296e-06  response=[0.1635572558, 0.1635646779]
+COMPRESS  170 occupied mesh cells | 142 merges | raw J=0.163666428721 | polished J=0.163659195985 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163668765333 | refit J=0.163668765333
+COMPETE   compress   28 sites | frozen J=0.163659195985 | refit J=0.163650466420 <- selected
+COMPETE   move       28 sites | frozen J=0.163659464731 | refit J=0.163650737172
 deploy   train=0.163646150273   population=0.167408953855   transfer ceiling=0.232107886308
 ======== 35   k=0.20   N=28   seed=1   mesh=0.005
  0 compress   J=0.166807529023  Alice=+7.4787e-05  Bob=+1.3696e-05  response=[0.1667119513, 0.1667193686]
+COMPRESS  171 occupied mesh cells | 143 merges | raw J=0.166825277598 | polished J=0.166821225330 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.166896012149 | refit J=0.166896012149
+COMPETE   compress   28 sites | frozen J=0.166821225330 | refit J=0.166807529023 <- selected
+COMPETE   move       23 sites | frozen J=0.166873384610 | refit J=0.166859671345
+COMPETE   split      24 sites | frozen J=0.166863488207 | refit J=0.166849777339
  1 compress   J=0.166783014719  Alice=+1.2717e-05  Bob=+1.1797e-05  response=[0.1666856421, 0.1666930613]
+COMPRESS  170 occupied mesh cells | 142 merges | raw J=0.166800372979 | polished J=0.166794811889 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166807529023 | refit J=0.166807529023
+COMPETE   compress   28 sites | frozen J=0.166794811889 | refit J=0.166783014719 <- selected
+COMPETE   move       28 sites | frozen J=0.166795444306 | refit J=0.166783646871
  2 move       J=0.166762416338  Alice=+1.0400e-05  Bob=+1.0198e-05  response=[0.1666628356, 0.1666702567]
+COMPRESS  168 occupied mesh cells | 140 merges | raw J=0.166782063324 | polished J=0.166774967225 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166783014719 | refit J=0.166783014719
+COMPETE   compress   28 sites | frozen J=0.166774967225 | refit J=0.166764767581
+COMPETE   move       28 sites | frozen J=0.166772614694 | refit J=0.166762416338 <- selected
  3 move       J=0.166744861620  Alice=+8.7087e-06  Bob=+8.8461e-06  response=[0.1666431437, 0.1666505666]
+COMPRESS  168 occupied mesh cells | 140 merges | raw J=0.166760596657 | polished J=0.166756761251 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166762416338 | refit J=0.166762416338
+COMPETE   compress   28 sites | frozen J=0.166756761251 | refit J=0.166747913666
+COMPETE   move       28 sites | frozen J=0.166753707685 | refit J=0.166744861620 <- selected
 deploy   train=0.166741739191   population=0.167096308277   transfer ceiling=0.228550404549
 ======== 36   k=0.20   N=28   seed=2   mesh=0.005
  0 compress   J=0.164954820402  Alice=+9.1171e-05  Bob=+1.9709e-05  response=[0.1648663547, 0.1648737273]
+COMPRESS  175 occupied mesh cells | 147 merges | raw J=0.164980084503 | polished J=0.164974529505 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165065700303 | refit J=0.165065700303
+COMPETE   compress   28 sites | frozen J=0.164974529505 | refit J=0.164954820402 <- selected
+COMPETE   move       22 sites | frozen J=0.165039797776 | refit J=0.165020094802
  1 compress   J=0.164910848930  Alice=+2.3949e-05  Bob=+2.0022e-05  response=[0.1648267366, 0.1648341085]
+COMPRESS  175 occupied mesh cells | 147 merges | raw J=0.164939934799 | polished J=0.164930871048 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.164954820402 | refit J=0.164954820402
+COMPETE   compress   28 sites | frozen J=0.164930871048 | refit J=0.164910848930 <- selected
+COMPETE   move       28 sites | frozen J=0.164934648750 | refit J=0.164914622359
  2 compress   J=0.164859240892  Alice=+1.7532e-05  Bob=+3.4076e-05  response=[0.1647877747, 0.1647951470]
+COMPRESS  177 occupied mesh cells | 149 merges | raw J=0.164900144488 | polished J=0.164893317368 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.164910848930 | refit J=0.164910848930
+COMPETE   compress   28 sites | frozen J=0.164893317368 | refit J=0.164859240892 <- selected
+COMPETE   move       28 sites | frozen J=0.164891481534 | refit J=0.164873780543
  3 move       J=0.164815735162  Alice=+2.1946e-05  Bob=+2.1560e-05  response=[0.1647322634, 0.1647396344]
+COMPRESS  175 occupied mesh cells | 147 merges | raw J=0.164843547058 | polished J=0.164838317283 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.164859240892 | refit J=0.164859240892
+COMPETE   compress   28 sites | frozen J=0.164838317283 | refit J=0.164816763100
+COMPETE   move       28 sites | frozen J=0.164837294952 | refit J=0.164815735162 <- selected
 deploy   train=0.164810023746   population=0.167212958038   transfer ceiling=0.214530102963
 ======== 37   k=0.20   N=28   seed=3   mesh=0.005
  0 compress   J=0.167094291860  Alice=+9.1882e-05  Bob=+8.7222e-06  response=[0.1669990028, 0.1670063910]
+COMPRESS  173 occupied mesh cells | 145 merges | raw J=0.167106149978 | polished J=0.167103014031 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167194895573 | refit J=0.167194895573
+COMPETE   compress   28 sites | frozen J=0.167103014031 | refit J=0.167094291860 <- selected
+COMPETE   move       22 sites | frozen J=0.167177544615 | refit J=0.167168840500
  1 move       J=0.167079835663  Alice=+7.7509e-06  Bob=+6.7053e-06  response=[0.1669827728, 0.1669901606]
+COMPRESS  173 occupied mesh cells | 145 merges | raw J=0.167095904906 | polished J=0.167087273136 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167094291860 | refit J=0.167094291860
+COMPETE   compress   28 sites | frozen J=0.167087273136 | refit J=0.167080568896
+COMPETE   move       28 sites | frozen J=0.167086540961 | refit J=0.167079835663 <- selected
  2 compress   J=0.167067130367  Alice=+7.5151e-06  Bob=+5.1902e-06  response=[0.1669701096, 0.1669774981]
+COMPRESS  173 occupied mesh cells | 145 merges | raw J=0.167079450672 | polished J=0.167072320576 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167079835663 | refit J=0.167079835663
+COMPETE   compress   28 sites | frozen J=0.167072320576 | refit J=0.167067130367 <- selected
+COMPETE   move       28 sites | frozen J=0.167073696578 | refit J=0.167068504993
  3 move       J=0.167057875788  Alice=+4.6953e-06  Bob=+4.5593e-06  response=[0.1669604412, 0.1669678303]
+COMPRESS  167 occupied mesh cells | 139 merges | raw J=0.167072312984 | polished J=0.167066993645 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167067130367 | refit J=0.167067130367
+COMPETE   compress   28 sites | frozen J=0.167066993645 | refit J=0.167062955404
+COMPETE   move       28 sites | frozen J=0.167062435072 | refit J=0.167057875788 <- selected
 deploy   train=0.167056937035   population=0.167143203471   transfer ceiling=0.211946014476
 ======== 38   k=0.20   N=28   seed=4   mesh=0.005
  0 compress   J=0.163048245634  Alice=+1.6018e-04  Bob=+1.1772e-05  response=[0.1629620943, 0.1629694077]
+COMPRESS  176 occupied mesh cells | 148 merges | raw J=0.163065738471 | polished J=0.163060017860 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.163220198890 | refit J=0.163220198890
+COMPETE   compress   28 sites | frozen J=0.163060017860 | refit J=0.163048245634 <- selected
+COMPETE   move       19 sites | frozen J=0.163183713889 | refit J=0.163172468279
+COMPETE   split      20 sites | frozen J=0.163164754739 | refit J=0.163153360339
  1 move       J=0.163029445193  Alice=+9.9659e-06  Bob=+8.8346e-06  response=[0.1629402340, 0.1629475481]
+COMPRESS  178 occupied mesh cells | 150 merges | raw J=0.163042093237 | polished J=0.163038636415 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163048245634 | refit J=0.163048245634
+COMPETE   compress   28 sites | frozen J=0.163038636415 | refit J=0.163029803646
+COMPETE   move       28 sites | frozen J=0.163038279757 | refit J=0.163029445193 <- selected
  2 move       J=0.163014615889  Alice=+7.8549e-06  Bob=+6.9744e-06  response=[0.1629238286, 0.1629311435]
+COMPRESS  173 occupied mesh cells | 145 merges | raw J=0.163028676465 | polished J=0.163023060388 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163029445193 | refit J=0.163029445193
+COMPETE   compress   28 sites | frozen J=0.163023060388 | refit J=0.163016088190
+COMPETE   move       28 sites | frozen J=0.163021590261 | refit J=0.163014615889 <- selected
  3 compress   J=0.163001333102  Alice=+7.7546e-06  Bob=+5.5282e-06  response=[0.1629105185, 0.1629178344]
+COMPRESS  170 occupied mesh cells | 142 merges | raw J=0.163011729754 | polished J=0.163006861331 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163014615889 | refit J=0.163014615889
+COMPETE   compress   28 sites | frozen J=0.163006861331 | refit J=0.163001333102 <- selected
+COMPETE   move       28 sites | frozen J=0.163008441962 | refit J=0.163002912489
 deploy   train=0.162999096694   population=0.167590692819   transfer ceiling=0.201881024949
 ======== 39   k=0.20   N=28   seed=5   mesh=0.005
  0 compress   J=0.165807597498  Alice=+1.0346e-04  Bob=+1.5105e-05  response=[0.1657224333, 0.1657298159]
+COMPRESS  170 occupied mesh cells | 142 merges | raw J=0.165830443833 | polished J=0.165822702037 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165926159561 | refit J=0.165926159561
+COMPETE   compress   28 sites | frozen J=0.165822702037 | refit J=0.165807597498 <- selected
+COMPETE   move       22 sites | frozen J=0.165902134127 | refit J=0.165887052026
  1 move       J=0.165779878141  Alice=+1.4327e-05  Bob=+1.3392e-05  response=[0.1656931376, 0.1657005179]
+COMPRESS  169 occupied mesh cells | 141 merges | raw J=0.165803048361 | polished J=0.165793699081 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165807597498 | refit J=0.165807597498
+COMPETE   compress   28 sites | frozen J=0.165793699081 | refit J=0.165780306727
+COMPETE   move       28 sites | frozen J=0.165793270433 | refit J=0.165779878141 <- selected
  2 compress   J=0.165750542836  Alice=+1.3531e-05  Bob=+1.5805e-05  response=[0.1656662535, 0.1656736334]
+COMPRESS  170 occupied mesh cells | 142 merges | raw J=0.165772211758 | polished J=0.165766347464 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165779878141 | refit J=0.165779878141
+COMPETE   compress   28 sites | frozen J=0.165766347464 | refit J=0.165750542836 <- selected
+COMPETE   move       28 sites | frozen J=0.165766400246 | refit J=0.165750595614
  3 compress   J=0.165716777569  Alice=+1.7094e-05  Bob=+1.6671e-05  response=[0.1656344437, 0.1656418226]
+COMPRESS  169 occupied mesh cells | 141 merges | raw J=0.165737947185 | polished J=0.165733448895 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165750542836 | refit J=0.165750542836
+COMPETE   compress   28 sites | frozen J=0.165733448895 | refit J=0.165716777569 <- selected
+COMPETE   move       28 sites | frozen J=0.165734503454 | refit J=0.165717837154
 deploy   train=0.165707088541   population=0.167095972991   transfer ceiling=0.192335339692
 ======== 40   k=0.20   N=28   seed=0   mesh=0.005
  0 compress   J=0.163633708683  Alice=+8.6092e-05  Bob=+6.6068e-06  response=[0.1635289941, 0.1635364263]
+COMPRESS  209 occupied mesh cells | 181 merges | raw J=0.163648214636 | polished J=0.163640315479 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163726407633 | refit J=0.163726407633
+COMPETE   compress   28 sites | frozen J=0.163640315479 | refit J=0.163633708683 <- selected
+COMPETE   move       22 sites | frozen J=0.163716481034 | refit J=0.163710257557
  1 move       J=0.163624055947  Alice=+5.2508e-06  Bob=+4.4019e-06  response=[0.1635179441, 0.1635253753]
+COMPRESS  205 occupied mesh cells | 177 merges | raw J=0.163640504715 | polished J=0.163634091088 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163633708683 | refit J=0.163633708683
+COMPETE   compress   28 sites | frozen J=0.163634091088 | refit J=0.163630270891
+COMPETE   move       28 sites | frozen J=0.163628457888 | refit J=0.163624055947 <- selected
  2 move       J=0.163615874280  Alice=+4.5335e-06  Bob=+3.6481e-06  response=[0.1635097319, 0.1635171618]
+COMPRESS  205 occupied mesh cells | 177 merges | raw J=0.163629515762 | polished J=0.163621813718 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163624055947 | refit J=0.163624055947
+COMPETE   compress   28 sites | frozen J=0.163621813718 | refit J=0.163617909335
+COMPETE   move       28 sites | frozen J=0.163619522425 | refit J=0.163615874280 <- selected
  3 compress   J=0.163609071524  Alice=+3.7126e-06  Bob=+3.0902e-06  response=[0.1635026319, 0.1635100606]
+COMPRESS  203 occupied mesh cells | 175 merges | raw J=0.163626154576 | polished J=0.163612161692 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.163615874280 | refit J=0.163615874280
+COMPETE   compress   28 sites | frozen J=0.163612161692 | refit J=0.163609071524 <- selected
+COMPETE   move       28 sites | frozen J=0.163612419331 | refit J=0.163609313363
 deploy   train=0.163607683430   population=0.167110452900   transfer ceiling=0.188964789335
 ======== 41   k=0.20   N=28   seed=1   mesh=0.005
  0 compress   J=0.167800002676  Alice=+8.6256e-05  Bob=+5.5792e-06  response=[0.1676873858, 0.1676948104]
+COMPRESS  212 occupied mesh cells | 184 merges | raw J=0.167812957781 | polished J=0.167805581886 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167891837858 | refit J=0.167891837858
+COMPETE   compress   28 sites | frozen J=0.167805581886 | refit J=0.167800002676 <- selected
+COMPETE   move       22 sites | frozen J=0.167883657786 | refit J=0.167878234547
  1 move       J=0.167790082288  Alice=+5.1352e-06  Bob=+4.7852e-06  response=[0.1676766594, 0.1676840837]
+COMPRESS  213 occupied mesh cells | 185 merges | raw J=0.167805597336 | polished J=0.167797101272 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167800002676 | refit J=0.167800002676
+COMPETE   compress   28 sites | frozen J=0.167797101272 | refit J=0.167792133920
+COMPETE   move       28 sites | frozen J=0.167794867448 | refit J=0.167790082288 <- selected
  2 move       J=0.167781496731  Alice=+4.4441e-06  Bob=+4.1414e-06  response=[0.1676674392, 0.1676748638]
+COMPRESS  210 occupied mesh cells | 182 merges | raw J=0.167794623572 | polished J=0.167787899867 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167790082288 | refit J=0.167790082288
+COMPETE   compress   28 sites | frozen J=0.167787899867 | refit J=0.167783755310
+COMPETE   move       28 sites | frozen J=0.167785638180 | refit J=0.167781496731 <- selected
  3 move       J=0.167773647033  Alice=+4.0253e-06  Bob=+3.8244e-06  response=[0.1676592085, 0.1676666336]
+COMPRESS  215 occupied mesh cells | 187 merges | raw J=0.167787558897 | polished J=0.167779024318 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.167781496731 | refit J=0.167781496731
+COMPETE   compress   28 sites | frozen J=0.167779024318 | refit J=0.167775179514
+COMPETE   move       28 sites | frozen J=0.167777471429 | refit J=0.167773647033 <- selected
 deploy   train=0.167772598277   population=0.167078203118   transfer ceiling=0.183976593073
 ======== 42   k=0.20   N=28   seed=2   mesh=0.005
  0 compress   J=0.166778537723  Alice=+6.4836e-05  Bob=+5.4932e-06  response=[0.1666637900, 0.1666711953]
+COMPRESS  205 occupied mesh cells | 177 merges | raw J=0.166788109823 | polished J=0.166784030937 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.166848867425 | refit J=0.166848867425
+COMPETE   compress   28 sites | frozen J=0.166784030937 | refit J=0.166778537723 <- selected
+COMPETE   move       23 sites | frozen J=0.166839986301 | refit J=0.166834392226
+COMPETE   split      24 sites | frozen J=0.166826477469 | refit J=0.166820884328
  1 move       J=0.166767703322  Alice=+5.4206e-06  Bob=+5.4138e-06  response=[0.1666528258, 0.1666602306]
+COMPRESS  206 occupied mesh cells | 178 merges | raw J=0.166785878332 | polished J=0.166774638183 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166778537723 | refit J=0.166778537723
+COMPETE   compress   28 sites | frozen J=0.166774638183 | refit J=0.166769166032
+COMPETE   move       28 sites | frozen J=0.166773117157 | refit J=0.166767703322 <- selected
  2 move       J=0.166757849837  Alice=+5.0048e-06  Bob=+4.8487e-06  response=[0.1666424554, 0.1666498606]
+COMPRESS  205 occupied mesh cells | 177 merges | raw J=0.166772744289 | polished J=0.166763482708 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166767703322 | refit J=0.166767703322
+COMPETE   compress   28 sites | frozen J=0.166763482708 | refit J=0.166758574141
+COMPETE   move       28 sites | frozen J=0.166762698527 | refit J=0.166757849837 <- selected
  3 move       J=0.166749115050  Alice=+4.4991e-06  Bob=+4.2357e-06  response=[0.1666330608, 0.1666404662]
+COMPRESS  205 occupied mesh cells | 177 merges | raw J=0.166759325939 | polished J=0.166753954439 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166757849837 | refit J=0.166757849837
+COMPETE   compress   28 sites | frozen J=0.166753954439 | refit J=0.166749718857
+COMPETE   move       28 sites | frozen J=0.166753350733 | refit J=0.166749115050 <- selected
 deploy   train=0.166746083302   population=0.167063769915   transfer ceiling=0.186089354077
 ======== 43   k=0.20   N=28   seed=3   mesh=0.005
  0 compress   J=0.166214330875  Alice=+8.4075e-05  Bob=+5.8755e-06  response=[0.1661060798, 0.1661135142]
+COMPRESS  208 occupied mesh cells | 180 merges | raw J=0.166227657062 | polished J=0.166220206395 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166304281857 | refit J=0.166304281857
+COMPETE   compress   28 sites | frozen J=0.166220206395 | refit J=0.166214330875 <- selected
+COMPETE   move       22 sites | frozen J=0.166295726128 | refit J=0.166289865004
  1 compress   J=0.166203319466  Alice=+6.4378e-06  Bob=+4.5736e-06  response=[0.1660949193, 0.1661023528]
+COMPRESS  212 occupied mesh cells | 184 merges | raw J=0.166217215192 | polished J=0.166207893091 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166214330875 | refit J=0.166214330875
+COMPETE   compress   28 sites | frozen J=0.166207893091 | refit J=0.166203319466 <- selected
+COMPETE   move       28 sites | frozen J=0.166209019504 | refit J=0.166204391945
  2 compress   J=0.166194554449  Alice=+4.9952e-06  Bob=+3.7698e-06  response=[0.1660862037, 0.1660936371]
+COMPRESS  211 occupied mesh cells | 183 merges | raw J=0.166204308828 | polished J=0.166198324283 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166203319466 | refit J=0.166203319466
+COMPETE   compress   28 sites | frozen J=0.166198324283 | refit J=0.166194554449 <- selected
+COMPETE   move       28 sites | frozen J=0.166198961153 | refit J=0.166195320143
  3 move       J=0.166187783723  Alice=+3.5050e-06  Bob=+3.2657e-06  response=[0.1660790424, 0.1660864755]
+COMPRESS  209 occupied mesh cells | 181 merges | raw J=0.166199175334 | polished J=0.166191475503 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166194554449 | refit J=0.166194554449
+COMPETE   compress   28 sites | frozen J=0.166191475503 | refit J=0.166188182401
+COMPETE   move       28 sites | frozen J=0.166191049406 | refit J=0.166187783723 <- selected
 deploy   train=0.166186822440   population=0.167082738652   transfer ceiling=0.185109689970
 ======== 44   k=0.20   N=28   seed=4   mesh=0.005
  0 compress   J=0.166440413496  Alice=+9.6056e-05  Bob=+9.2627e-06  response=[0.1663304947, 0.1663379438]
+COMPRESS  211 occupied mesh cells | 183 merges | raw J=0.166455596567 | polished J=0.166449676221 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166545732584 | refit J=0.166545732584
+COMPETE   compress   28 sites | frozen J=0.166449676221 | refit J=0.166440413496 <- selected
+COMPETE   move       22 sites | frozen J=0.166531560525 | refit J=0.166522421380
  1 compress   J=0.166422505356  Alice=+9.6857e-06  Bob=+8.2224e-06  response=[0.1663130612, 0.1663205099]
+COMPRESS  210 occupied mesh cells | 182 merges | raw J=0.166437492080 | polished J=0.166430727774 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166440413496 | refit J=0.166440413496
+COMPETE   compress   28 sites | frozen J=0.166430727774 | refit J=0.166422505356 <- selected
+COMPETE   move       28 sites | frozen J=0.166431510824 | refit J=0.166423170050
  2 compress   J=0.166407558942  Alice=+8.1860e-06  Bob=+6.7605e-06  response=[0.1662974642, 0.1663049129]
+COMPRESS  207 occupied mesh cells | 179 merges | raw J=0.166421782167 | polished J=0.166414319392 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166422505356 | refit J=0.166422505356
+COMPETE   compress   28 sites | frozen J=0.166414319392 | refit J=0.166407558942 <- selected
+COMPETE   move       28 sites | frozen J=0.166414539879 | refit J=0.166407977460
  3 move       J=0.166395072194  Alice=+6.7109e-06  Bob=+5.7758e-06  response=[0.1662845297, 0.1662919788]
+COMPRESS  209 occupied mesh cells | 181 merges | raw J=0.166409554735 | polished J=0.166404194924 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166407558942 | refit J=0.166407558942
+COMPETE   compress   28 sites | frozen J=0.166404194924 | refit J=0.166398420437
+COMPETE   move       28 sites | frozen J=0.166400848027 | refit J=0.166395072194 <- selected
 deploy   train=0.166393419453   population=0.167148359350   transfer ceiling=0.192847061192
 ======== 45   k=0.20   N=28   seed=5   mesh=0.005
  0 compress   J=0.165563871371  Alice=+7.2637e-05  Bob=+2.1610e-06  response=[0.1654494662, 0.1654568509]
+COMPRESS  207 occupied mesh cells | 179 merges | raw J=0.165570728351 | polished J=0.165566032415 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.165638669612 | refit J=0.165638669612
+COMPETE   compress   28 sites | frozen J=0.165566032415 | refit J=0.165563871371 <- selected
+COMPETE   move       22 sites | frozen J=0.165635061768 | refit J=0.165632938500
+COMPETE   split      23 sites | frozen J=0.165622377194 | refit J=0.165620233590
  1 compress   J=0.165558688457  Alice=+3.3627e-06  Bob=+1.8202e-06  response=[0.1654453060, 0.1654526887]
+COMPRESS  204 occupied mesh cells | 176 merges | raw J=0.165569037643 | polished J=0.165560508679 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165563871371 | refit J=0.165563871371
+COMPETE   compress   28 sites | frozen J=0.165560508679 | refit J=0.165558688457 <- selected
+COMPETE   move       28 sites | frozen J=0.165560904026 | refit J=0.165559082961
  2 move       J=0.165554588214  Alice=+2.5366e-06  Bob=+1.5636e-06  response=[0.1654417398, 0.1654491217]
+COMPRESS  205 occupied mesh cells | 177 merges | raw J=0.165567735952 | polished J=0.165557453914 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165558688457 | refit J=0.165558688457
+COMPETE   compress   28 sites | frozen J=0.165557453914 | refit J=0.165555735432
+COMPETE   move       28 sites | frozen J=0.165556151839 | refit J=0.165554588214 <- selected
  3 move       J=0.165551649430  Alice=+1.4574e-06  Bob=+1.4814e-06  response=[0.1654386084, 0.1654459897]
+COMPRESS  206 occupied mesh cells | 178 merges | raw J=0.165566174563 | polished J=0.165554871489 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165554588214 | refit J=0.165554588214
+COMPETE   compress   28 sites | frozen J=0.165554871489 | refit J=0.165553388316
+COMPETE   move       28 sites | frozen J=0.165553130849 | refit J=0.165551649430 <- selected
 deploy   train=0.165551022837   population=0.167298741113   transfer ceiling=0.196083877263
 ======== 46   k=0.20   N=28   seed=0   mesh=0.005
  0 compress   J=0.165331263436  Alice=+7.7098e-05  Bob=+3.2485e-06  response=[0.1652170563, 0.1652245023]
+COMPRESS  239 occupied mesh cells | 211 merges | raw J=0.165341978814 | polished J=0.165334511984 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165411610287 | refit J=0.165411610287
+COMPETE   compress   28 sites | frozen J=0.165334511984 | refit J=0.165331263436 <- selected
+COMPETE   move       22 sites | frozen J=0.165408033527 | refit J=0.165405060877
  1 move       J=0.165325519854  Alice=+3.0366e-06  Bob=+2.7069e-06  response=[0.1652109296, 0.1652183740]
+COMPRESS  238 occupied mesh cells | 210 merges | raw J=0.165334584722 | polished J=0.165328302691 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165331263436 | refit J=0.165331263436
+COMPETE   compress   28 sites | frozen J=0.165328302691 | refit J=0.165325579837
+COMPETE   move       28 sites | frozen J=0.165328226802 | refit J=0.165325519854 <- selected
  2 move       J=0.165320245051  Alice=+2.7419e-06  Bob=+2.5329e-06  response=[0.1652055333, 0.1652129771]
+COMPRESS  237 occupied mesh cells | 209 merges | raw J=0.165329235268 | polished J=0.165324508146 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165325519854 | refit J=0.165325519854
+COMPETE   compress   28 sites | frozen J=0.165324508146 | refit J=0.165321922481
+COMPETE   move       28 sites | frozen J=0.165322777968 | refit J=0.165320245051 <- selected
  3 move       J=0.165315554654  Alice=+2.3771e-06  Bob=+2.3133e-06  response=[0.1652006083, 0.1652080515]
+COMPRESS  240 occupied mesh cells | 212 merges | raw J=0.165326251903 | polished J=0.165321055407 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165320245051 | refit J=0.165320245051
+COMPETE   compress   28 sites | frozen J=0.165321055407 | refit J=0.165318442738
+COMPETE   move       28 sites | frozen J=0.165317867950 | refit J=0.165315554654 <- selected
 deploy   train=0.165313872859   population=0.167073814909   transfer ceiling=0.178485639951
 ======== 47   k=0.20   N=28   seed=1   mesh=0.005
  0 compress   J=0.165952472428  Alice=+7.4057e-05  Bob=+4.6530e-06  response=[0.1658328821, 0.1658403198]
+COMPRESS  239 occupied mesh cells | 211 merges | raw J=0.165961161812 | polished J=0.165957125427 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166031182871 | refit J=0.166031182871
+COMPETE   compress   28 sites | frozen J=0.165957125427 | refit J=0.165952472428 <- selected
+COMPETE   move       22 sites | frozen J=0.166024998669 | refit J=0.166021135579
  1 compress   J=0.165941399412  Alice=+7.6317e-06  Bob=+3.4413e-06  response=[0.1658243165, 0.1658317526]
+COMPRESS  240 occupied mesh cells | 212 merges | raw J=0.165953201508 | polished J=0.165944840740 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165952472428 | refit J=0.165952472428
+COMPETE   compress   28 sites | frozen J=0.165944840740 | refit J=0.165941399412 <- selected
+COMPETE   move       28 sites | frozen J=0.165948016999 | refit J=0.165944352284
  2 compress   J=0.165932820289  Alice=+5.6039e-06  Bob=+2.9752e-06  response=[0.1658175298, 0.1658249654]
+COMPRESS  240 occupied mesh cells | 212 merges | raw J=0.165945639308 | polished J=0.165935795537 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165941399412 | refit J=0.165941399412
+COMPETE   compress   28 sites | frozen J=0.165935795537 | refit J=0.165932820289 <- selected
+COMPETE   move       28 sites | frozen J=0.165937960387 | refit J=0.165934948668
  3 move       J=0.165927197506  Alice=+3.0398e-06  Bob=+2.5829e-06  response=[0.1658117332, 0.1658191683]
+COMPRESS  241 occupied mesh cells | 213 merges | raw J=0.165945792531 | polished J=0.165932573345 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165932820289 | refit J=0.165932820289
+COMPETE   compress   28 sites | frozen J=0.165932573345 | refit J=0.165930213696
+COMPETE   move       28 sites | frozen J=0.165929780451 | refit J=0.165927197506 <- selected
 deploy   train=0.165926227113   population=0.167069266374   transfer ceiling=0.178890809253
 ======== 48   k=0.20   N=28   seed=2   mesh=0.005
  0 compress   J=0.166615841342  Alice=+6.0675e-05  Bob=+1.4777e-06  response=[0.1664914153, 0.1664988426]
+COMPRESS  239 occupied mesh cells | 211 merges | raw J=0.166625158201 | polished J=0.166617319044 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.166677994292 | refit J=0.166677994292
+COMPETE   compress   28 sites | frozen J=0.166617319044 | refit J=0.166615841342 <- selected
+COMPETE   move       23 sites | frozen J=0.166674743065 | refit J=0.166672970052
+COMPETE   split      24 sites | frozen J=0.166663915509 | refit J=0.166662140899
  1 compress   J=0.166611677811  Alice=+2.2075e-06  Bob=+1.9560e-06  response=[0.1664881735, 0.1664956003]
+COMPRESS  242 occupied mesh cells | 214 merges | raw J=0.166625307304 | polished J=0.166613633794 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166615841342 | refit J=0.166615841342
+COMPETE   compress   28 sites | frozen J=0.166613633794 | refit J=0.166611677811 <- selected
+COMPETE   move       28 sites | frozen J=0.166613567202 | refit J=0.166611900282
  2 move       J=0.166607864017  Alice=+1.9764e-06  Bob=+1.8374e-06  response=[0.1664844342, 0.1664918614]
+COMPRESS  239 occupied mesh cells | 211 merges | raw J=0.166622756407 | polished J=0.166610826840 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166611677811 | refit J=0.166611677811
+COMPETE   compress   28 sites | frozen J=0.166610826840 | refit J=0.166608645020
+COMPETE   move       28 sites | frozen J=0.166609701394 | refit J=0.166607864017 <- selected
  3 move       J=0.166604370178  Alice=+1.7781e-06  Bob=+1.7157e-06  response=[0.1664808478, 0.1664882753]
+COMPRESS  238 occupied mesh cells | 210 merges | raw J=0.166618394426 | polished J=0.166606973893 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166607864017 | refit J=0.166607864017
+COMPETE   compress   28 sites | frozen J=0.166606973893 | refit J=0.166605191083
+COMPETE   move       28 sites | frozen J=0.166606085917 | refit J=0.166604370178 <- selected
 deploy   train=0.166603224139   population=0.167052257895   transfer ceiling=0.180454458160
 ======== 49   k=0.20   N=28   seed=3   mesh=0.005
  0 compress   J=0.166510539359  Alice=+7.5830e-05  Bob=+1.3310e-06  response=[0.1663958916, 0.1664033410]
+COMPRESS  235 occupied mesh cells | 207 merges | raw J=0.166521728598 | polished J=0.166511870347 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166587700496 | refit J=0.166587700496
+COMPETE   compress   28 sites | frozen J=0.166511870347 | refit J=0.166510539359 <- selected
+COMPETE   move       22 sites | frozen J=0.166585448499 | refit J=0.166583871955
  1 compress   J=0.166507149594  Alice=+2.0827e-06  Bob=+1.3070e-06  response=[0.1663931316, 0.1664005801]
+COMPRESS  235 occupied mesh cells | 207 merges | raw J=0.166516531350 | polished J=0.166508456628 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166510539359 | refit J=0.166510539359
+COMPETE   compress   28 sites | frozen J=0.166508456628 | refit J=0.166507149594 <- selected
+COMPETE   move       28 sites | frozen J=0.166508383705 | refit J=0.166507260334
  2 move       J=0.166504508984  Alice=+1.4794e-06  Bob=+1.1612e-06  response=[0.1663906586, 0.1663981070]
+COMPRESS  237 occupied mesh cells | 209 merges | raw J=0.166513105036 | polished J=0.166505963436 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166507149594 | refit J=0.166507149594
+COMPETE   compress   28 sites | frozen J=0.166505963436 | refit J=0.166504915025
+COMPETE   move       28 sites | frozen J=0.166505670179 | refit J=0.166504508984 <- selected
  3 move       J=0.166502615645  Alice=+1.0408e-06  Bob=+8.5251e-07  response=[0.1663885386, 0.1663959871]
+COMPRESS  238 occupied mesh cells | 210 merges | raw J=0.166512752819 | polished J=0.166506986475 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166504508984 | refit J=0.166504508984
+COMPETE   compress   28 sites | frozen J=0.166506986475 | refit J=0.166506109216
+COMPETE   move       28 sites | frozen J=0.166503468153 | refit J=0.166502615645 <- selected
 deploy   train=0.166502124294   population=0.167070853757   transfer ceiling=0.178660565466
 ======== 50   k=0.20   N=28   seed=4   mesh=0.005
  0 compress   J=0.165782935436  Alice=+7.8878e-05  Bob=+1.4402e-06  response=[0.1656625344, 0.1656699876]
+COMPRESS  243 occupied mesh cells | 215 merges | raw J=0.165792571414 | polished J=0.165784375619 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165863253261 | refit J=0.165863253261
+COMPETE   compress   28 sites | frozen J=0.165784375619 | refit J=0.165782935436 <- selected
+COMPETE   move       22 sites | frozen J=0.165861506898 | refit J=0.165860168240
  1 move       J=0.165779962465  Alice=+1.8280e-06  Bob=+1.1450e-06  response=[0.1656597857, 0.1656672399]
+COMPRESS  244 occupied mesh cells | 216 merges | raw J=0.165791212931 | polished J=0.165782257792 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165782935436 | refit J=0.165782935436
+COMPETE   compress   28 sites | frozen J=0.165782257792 | refit J=0.165781068118
+COMPETE   move       28 sites | frozen J=0.165781107454 | refit J=0.165779962465 <- selected
  2 move       J=0.165777927693  Alice=+1.0613e-06  Bob=+9.7343e-07  response=[0.1656575553, 0.1656650097]
+COMPRESS  242 occupied mesh cells | 214 merges | raw J=0.165785134250 | polished J=0.165778992326 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165779962465 | refit J=0.165779962465
+COMPETE   compress   28 sites | frozen J=0.165778992326 | refit J=0.165778115869
+COMPETE   move       28 sites | frozen J=0.165778901120 | refit J=0.165777927693 <- selected
  3 compress   J=0.165774447567  Alice=+2.5571e-06  Bob=+9.2304e-07  response=[0.1656556658, 0.1656631206]
+COMPRESS  240 occupied mesh cells | 212 merges | raw J=0.165782841204 | polished J=0.165775370611 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.165777927693 | refit J=0.165777927693
+COMPETE   compress   28 sites | frozen J=0.165775370611 | refit J=0.165774447567 <- selected
+COMPETE   move       28 sites | frozen J=0.165777006419 | refit J=0.165776177684
 deploy   train=0.165773821369   population=0.167072737521   transfer ceiling=0.179892595558
 ======== 51   k=0.20   N=28   seed=5   mesh=0.005
  0 compress   J=0.166692310968  Alice=+1.0780e-04  Bob=+6.9513e-07  response=[0.1665590033, 0.1665664169]
+COMPRESS  239 occupied mesh cells | 211 merges | raw J=0.166699094390 | polished J=0.166693006103 (Bob frozen)
+COMPETE   keep       27 sites | frozen J=0.166800810312 | refit J=0.166800810312
+COMPETE   compress   28 sites | frozen J=0.166693006103 | refit J=0.166692310968 <- selected
+COMPETE   move       21 sites | frozen J=0.166799052644 | refit J=0.166798370811
+COMPETE   split      22 sites | frozen J=0.166768085557 | refit J=0.166767289793
  1 compress   J=0.166687458046  Alice=+4.1416e-06  Bob=+7.1129e-07  response=[0.1665576728, 0.1665650851]
+COMPRESS  240 occupied mesh cells | 212 merges | raw J=0.166698487997 | polished J=0.166688169337 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166692310968 | refit J=0.166692310968
+COMPETE   compress   28 sites | frozen J=0.166688169337 | refit J=0.166687458046 <- selected
+COMPETE   move       28 sites | frozen J=0.166691655767 | refit J=0.166691121319
  2 move       J=0.166685884992  Alice=+1.0999e-06  Bob=+4.7315e-07  response=[0.1665564787, 0.1665638911]
+COMPRESS  238 occupied mesh cells | 210 merges | raw J=0.166691724345 | polished J=0.166687136310 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166687458046 | refit J=0.166687458046
+COMPETE   compress   28 sites | frozen J=0.166687136310 | refit J=0.166686629706
+COMPETE   move       28 sites | frozen J=0.166686358142 | refit J=0.166685884992 <- selected
  3 move       J=0.166685051054  Alice=+4.3854e-07  Bob=+3.9539e-07  response=[0.1665555780, 0.1665629904]
+COMPRESS  238 occupied mesh cells | 210 merges | raw J=0.166693627854 | polished J=0.166686139729 (Bob frozen)
+COMPETE   keep       28 sites | frozen J=0.166685884992 | refit J=0.166685884992
+COMPETE   compress   28 sites | frozen J=0.166686139729 | refit J=0.166685742451
+COMPETE   move       28 sites | frozen J=0.166685446447 | refit J=0.166685051054 <- selected
 deploy   train=0.166684892385   population=0.167055031822   transfer ceiling=0.182037808352

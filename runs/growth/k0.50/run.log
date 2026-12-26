@@ -1,0 +1,8 @@
+======== k=0.5  cap=7  used=7  restart  J=0.720713063850  Alice gap [0.0624, 0.0624]  grow
+======== k=0.5  cap=14  used=14  restart  J=0.659143378190  Alice gap [0.0152, 0.0152]  grow
+======== k=0.5  cap=28  used=28  restart  J=0.645039871143  Alice gap [0.00401, 0.00401]  grow
+======== k=0.5  cap=56  used=56  restart  J=0.641973518647  Alice gap [0.000978, 0.00098]  grow
+======== k=0.5  cap=112  used=112  continue  J=0.641234099971  Alice gap [0.000241, 0.000243]  grow
+======== k=0.5  cap=224  used=224  restart  J=0.641052939100  Alice gap [6.1e-05, 6.32e-05]  grow
+======== k=0.5  cap=448  used=448  restart  J=0.641006443100  Alice gap [1.45e-05, 1.68e-05]  grow
+======== k=0.5  cap=896  used=896  restart  J=0.640994973954  Alice gap [3.07e-06, 5.32e-06]  target

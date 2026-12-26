@@ -4,9 +4,13 @@
 
 **Choose how many signals Alice may use. Let the optimizer decide where they go.** A particle has a real location and a probability. The probability is the mass of the inputs Alice assigns to it. Bob observes the transmitted value plus continuous Gaussian noise.
 
-![How a 14-site controller reallocates its signals, savings at five budgets and frozen deployment after training](../runs/free/objective.png)
+![How a 14-site controller reallocates its signals and savings at five budgets](../runs/free/objective.png)
 
-Each dot at left represents one signal. We stack nearby signals vertically so that they remain visible. The starting rule spends sites as far out as ±40. The new rule moves more of that budget into the groups that most inputs use. The middle panel gives the saving over the **same starting controller**. This comparison allows additional computation.
+Each dot at left represents one signal. We stack nearby signals vertically so that they remain visible. The starting rule spends sites as far out as ±40. The new rule moves more of that budget into the groups that most inputs use. The right panel gives the saving over the **same starting controller**. This comparison allows additional computation.
+
+**The prior is known in the classical problem.** The designer computes particle probabilities by integrating the Gaussian over Alice’s cells. Only the optional [sample experiment](../runs/free/README.md#training-on-samples) replaces the prior with historical input frequencies.
+
+[See a worked round and the automatic cap rule](growth.md). To grow from seven sites until the numerical response test passes, try `python -m particles --budget 896 --response-tol 1e-5`.
 
 ## Run one fit
 

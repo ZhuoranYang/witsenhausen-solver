@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from particles.records.palette import BLUE, GREEN, GRID, INK, ORANGE, PAPER, PURPLE
+from particles.records.palette import BLUE, GREEN, ORANGE
 
 
 def draw(folder):
@@ -25,49 +25,13 @@ def draw(folder):
     ]
     small = paths[int(rows[1]["run"])]
     budgets = [int(r["budget"]) for r in rows]
-    plt.rcParams.update(
-        {
-            "text.color": INK,
-            "axes.labelcolor": INK,
-            "xtick.color": INK,
-            "ytick.color": INK,
-            "font.size": 10,
-            "axes.titlecolor": INK,
-        }
+    from scripts.growth_figures import canvas
+
+    fig, (a, b) = canvas(
+        "Where should Alice put her signals?",
+        "Classical Gaussian source   ·   k = 0.2   ·   both controllers know the source law",
+        ["Reallocate 14 signals", "Measure the saving at the same cap"],
     )
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(14.5, 4.6), facecolor=PAPER)
-    fig.subplots_adjust(left=0.057, right=0.98, bottom=0.21, top=0.76, wspace=0.32)
-    fig.text(
-        0.027, 0.91, "Free particles at k = 0.2 and σ = 5", fontsize=18, weight="bold"
-    )
-    captions = [
-        "Each mark is one signal",
-        "Same cap, extra optimization",
-        "Six fits per training size",
-    ]
-    for ax, title, caption in zip(
-        (a, b, c),
-        (
-            "1   Reallocate 14 signals",
-            "2   Measure the saving",
-            "3   Freeze Bob at deployment",
-        ),
-        captions,
-    ):
-        ax.set_title(title, loc="left", fontsize=13, fontweight="bold", pad=13)
-        ax.set_facecolor(PAPER)
-        ax.spines[:].set_visible(False)
-        ax.grid(axis="y", color=GRID)
-        ax.set_axisbelow(True)
-        ax.tick_params(length=0, pad=5)
-        fig.text(
-            ax.get_position().x0,
-            0.046,
-            caption,
-            fontsize=10,
-            color=PURPLE,
-            weight="bold",
-        )
     for j, (sites, label, color) in enumerate(
         (
             (small["initial"]["sites"], "Start", BLUE),
@@ -93,6 +57,30 @@ def draw(folder):
         ylabel="Cost saved, log scale",
         ylim=(4e-8, 0.007),
     )
+    fig.savefig(folder / "objective.png", dpi=160)
+    plt.close(fig)
+    fig, (d, c) = canvas(
+        "A separate experiment with historical data",
+        "The designer estimates the input law offline   ·   28 signals   ·   costs averaged over six fits per training size",
+        [
+            "Input distributions, one training sample",
+            "Fixed controller, two scoring distributions",
+        ],
+    )
+    from scipy.special import ndtr
+
+    sample = np.sort(np.random.default_rng(0).normal(0, 5, 256))
+    x = np.linspace(-15, 15, 1200)
+    d.step(
+        x,
+        np.searchsorted(sample, x, side="right") / 256,
+        where="post",
+        color=ORANGE,
+        label=r"$\widehat{P}$   256 past inputs",
+    )
+    d.plot(x, ndtr(x / 5), color=BLUE, lw=2, label=r"$P$   actual Gaussian law")
+    d.set(xlabel="Input x", ylabel="Probability of input ≤ x")
+    d.legend(loc="upper left", frameon=False, fontsize=10)
     sizes = [256, 1024, 4096, 16384]
     for key, title, style, color in [
         ("population", "True cost", "o-", GREEN),
@@ -111,7 +99,7 @@ def draw(folder):
         ylim=(0.159, 0.169),
     )
     c.legend(loc="lower right", frameon=False)
-    fig.savefig(folder / "objective.png", dpi=160)
+    fig.savefig(folder / "learning.png", dpi=160)
     plt.close(fig)
 
 

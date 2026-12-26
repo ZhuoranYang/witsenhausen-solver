@@ -2,7 +2,7 @@
 
 [Walkthrough](../../docs/free.md) · [Theory and limitations](../../docs/free-bounds.md) · [Table](summary.csv) · [All iterates and trained pairs](trace.jsonl) · [Log](run.log)
 
-![Signal allocation, costs saved and deployment after training](objective.png)
+![Signal allocation and costs saved for the known prior](objective.png)
 
 ## Does the additional pass help?
 
@@ -32,7 +32,15 @@ At price 0.1 and 0.2 the better 110-cap starting controller used 109 sites. Comp
 
 **Mesh sensitivity.** At 28 sites the classical costs for spacings 0.02, 0.01, 0.005 and 0.0025 were 0.16706111332, 0.16705200463, 0.16705204266 and 0.16704700953. The working mesh affects merge order. The displayed digits allow replay of these particular policies. They do not measure uncertainty in the optimum.
 
+## Which proposal won?
+
+![Alice’s fine response and the race between alternative first-round edits](rounds.png)
+
+At price 0.2 and 28 sites, the full log records 2,795 occupied mesh cells, 2,767 merges, and four refitted costs in round one. Compression won, then moving won three times. Across all 25 Gaussian fits there were 58 move wins, 40 compression wins and two single splits. [Walk through the calculation](../../docs/growth.md). The [interval table](intervals.csv) checks all 52 saved pairs under the true Gaussian distribution, plus the final classical pair from [automatic growth](../growth/README.md).
+
 ## Training on samples
+
+![A separate data experiment showing the empirical CDF and deployment scores](learning.png)
 
 At price 0.2 with 28 sites, draw independent Gaussian samples for each of six seeds and reuse their prefixes across sizes. Alice uses her learned power cells and Bob keeps his trained prior. We integrate those **same** policies against the known Gaussian population. The ceiling uses the Wasserstein distance to this known source, so it is an audit quantity.
 

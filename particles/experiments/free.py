@@ -9,7 +9,7 @@ import numpy as np
 
 from particles.scalar.bounds import gaussian_floor, transfer
 from particles.scalar.free import fit
-from particles.scalar.export import free_record
+from particles.scalar.export import free_record, round_log
 from particles.scalar.transport import Source
 
 
@@ -37,6 +37,8 @@ def study(folder, quick=False):
                     f"{i:2d} {r.action:9}  J={r.after:.12f}  Alice={r.frozen_gain:+.4e}  "
                     f"Bob={r.refit_gain:+.4e}  response=[{r.response_lower:.10f}, {r.response_upper:.10f}]"
                 )
+                for line in round_log(r):
+                    report(line)
             policy, training = result.deploy(source)
             _, cost = result.deploy(population)
             dist = source.gaussian_distance(5.0)

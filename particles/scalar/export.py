@@ -98,6 +98,23 @@ def free_record(result, alice):
     )
 
 
+def round_log(r):
+    """Use the same proposal transcript for the CLI and the experiment archive."""
+    yield (
+        f"COMPRESS  {r.fine_groups} occupied mesh cells | {r.merges} merges | "
+        f"raw J={r.raw_cost:.12f} | polished J={r.polished_cost:.12f} (Bob frozen)"
+    )
+    for p in r.proposals:
+        result = (
+            "guard rejected" if p.refitted is None else f"refit J={p.refitted:.12f}"
+        )
+        flag = " <- selected" if p.name == r.action else ""
+        yield (
+            f"COMPETE   {p.name:<9} {p.sites:3} sites | frozen J={p.frozen:.12f} | "
+            f"{result}{flag}"
+        )
+
+
 def run_free(folder, k, budget, source):
     """Command-line run with separate deployment rules for Alice and Bob."""
     import json
@@ -115,6 +132,8 @@ def run_free(folder, k, budget, source):
         report(f"======== two adaptive starts | k={k:g} | total budget={budget}")
         for i, r in enumerate(fit_result.rounds, 1):
             report(f"======== round {i} | {r.action} | {len(r.cells.sites)} sites")
+            for line in round_log(r):
+                report(line)
             report(
                 f"J {r.before:.12f} -> {r.after:.12f} | Alice gain {r.frozen_gain:+.6g} | Bob gain {r.refit_gain:+.6g}"
             )
