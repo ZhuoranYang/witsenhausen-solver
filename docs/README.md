@@ -1,83 +1,102 @@
-# Adaptive transport particles for Witsenhausen control
+# Witsenhausen’s counterexample with transport particles
 
-Alice moves a Gaussian state. Bob sees the new state through noise and tries to cancel it. A good move makes the signal easier to estimate without moving it too far. This solver learns where to put probability mass, then decides how much local variation to retain.
+**How much should you change a signal to make it easier for someone else to read?** Alice sees a Gaussian state and can move it at a cost. Bob sees the new state through noise. His job is to cancel the new state as accurately as possible. They agree on both rules in advance.
 
-**[Algorithm and derivation](algorithm.md)** · **[Experiment report](results.md)** · [All 207 runs](../runs/regimes/results.csv) · [Offline replay](replay.html) · [Setup](#reproduce)
+Suppose Alice rounds nearby values to the same number. Bob can usually tell which number she sent, even with noise. But rounding too aggressively costs Alice more. The solver searches for groups of values that Bob can distinguish, then lets Alice keep a little variation inside each group.
 
-![Cost across dimensions at the five benchmark prices](figures/benchmark.png)
+[Mathematical guide](algorithm.md) · [All experiments](results.md) · [Compare methods](comparison.md) · [Run the demo](#reproduce)
 
-## Reading guide
+![One trial from input through Alice, the noisy channel and Bob, followed by a cost-driven update for each dimension](figures/flow.svg)
 
-| Question | Where to look |
-|---|---|
-| How does optimal transport determine Alice’s map? | [Unified algorithm](algorithm.md) and [scalar derivation](scalar.md) |
-| Which refinements pay off? | [Scalar ablations](ablation.md), [step metrics](../runs/trajectory.csv) and [five exported controllers](results.md#scalar-leaderboard) |
-| How do the equations relate to Zhu and Zhang? | [Method comparison and switching surfaces](comparison.md) |
-| When do free particles give way to shared structure? | [Vector pilot](vector.md), [lattice experiments](lattices.md) and [learning the codebook](learning.md) |
-| How do we evaluate larger blocks? | [Hierarchical inference](hierarchy.md) and [block selection](algorithm.md#large-vectors) |
-| Does refitting recover a linear controller? | [Linear optimality](algorithm.md#linear-optimality) and [recovery experiment](results.md#linear-recovery) |
+## What did we find?
+
+In the classical problem the input has standard deviation 5, the noise has standard deviation 1 and the movement price is k = 0.2. We report **cost per coordinate**. Lower is better. Moving from one to two dimensions lets Alice and Bob coordinate pairs of values.
+
+| Controller | Movement cost | Bob’s error | Total | Integration SE |
+|---|---:|---:|---:|---:|
+| Linear, small-gain solution | 0.918258 | 0.041742 | **0.960000** | analytic |
+| [1D · local lines](../runs/refined-affine/k0.20-from35999-n72.json) | 0.134835 | 0.032087 | **0.166922** | quadrature |
+| [2D · triangular lattice](../runs/regimes/d2/01.json) | 0.124253 | 0.027659 | **0.151912** | 0.000236 |
+| [3D · checkerboard lattice](../runs/regimes/d3/01.json) | 0.119931 | 0.024424 | **0.144355** | 0.000319 |
+
+Applying the scalar controller twice would still cost 0.166922 per coordinate. The joint 2D policy lowers that cost by about **9%**. Both movement and estimation improve. SE measures numerical integration uncertainty for a fixed policy. We do not know the optimal 2D or 3D cost.
+
+### Read the controllers
+
+![Alice’s scalar staircase and Bob’s smooth estimate alongside first-coordinate output maps for triangular and checkerboard codes](figures/controllers.png)
+
+**Read down each column.** Alice’s scalar rule jumps between nearly flat stretches. Bob averages the plausible signals near each switch, so his curve is smooth. In 2D, each hexagon groups nearby inputs around one center. Color shows the first output coordinate. Neighboring cells can share a color when they differ mainly in the second coordinate. The 3D column cuts through a full three-dimensional controller.
+
+## How the algorithm learns
+
+A **particle** is a possible signal. Its weight is the probability that Alice sends it. For a given collection of particles and weights, optimal transport tells Alice how to assign inputs with the least movement. Bob averages the possible signals, weighting each by how well it explains his noisy observation. We can now score a proposed change to the particles.
+
+### Move, merge and split
+
+![Real accepted iterates in 1D, 2D and 3D with the training cost at each step](figures/particle-paths.png)
+
+The scalar run begins with too many nearby groups. Five merges leave five sites that are easier to distinguish. Later updates add sites in the tails and split cells to recover detail. In the vector experiments, sites move and their cell boundaries shift. A final split adds a second signal inside the central cell. The red rings locate that split.
+
+| Finite particle experiment | Start → finish | What changed? | Final cost |
+|---|---|---|---:|
+| [1D · 362 updates](../runs/trace/k0.20-n360.json) | 31 → 719 sites | Merge groups, extend tails, split and redistribute | 0.166922494 |
+| [2D · 10 updates](../runs/vector/path2.json) | 19 → 20 sites | Nine moves and a split | 0.158034 |
+| [3D · 15 updates](../runs/vector/path3.json) | 79 → 80 sites | Fourteen moves and a split | 0.151187 |
+
+The rightmost curves show training costs. The table uses independent scalar integration and held-out vector estimates. These runs isolate how an alphabet changes. The higher-accuracy policies in the first table use separate fits. [Explore the scalar replay](replay.html) by opening the downloaded HTML file locally.
+
+### Share structure across cells
+
+A separate vector search uses a regular grid of centers. It varies the distance between centers, how far to move each center, and how much of Alice’s original displacement to keep. A few shared parameters describe a controller with infinitely many cells.
+
+![Trial maps for the two lattice searches with the best objective tracked over all 15 trials](figures/lattice-paths.png)
+
+Both classical fits chose trial 4. The later gain and slope trials did not lower the training cost. The final comparison also tried recalibrating Bob and falling back to a linear pair. The original lattice decoder won in both cases.
+
+## Does the pattern hold at other prices?
+
+| k at σ = 5 | 1D | 2D | 3D |
+|---:|---:|---:|---:|
+| 0.1 | 0.052320 | 0.047030 | 0.044101 |
+| 0.2 | 0.166922 | 0.151912 | 0.144355 |
+| 0.3 | 0.314845 | 0.289826 | 0.277340 |
+| 0.4 | 0.477671 | 0.444534 | 0.428670 |
+| 0.5 | 0.640991 | 0.602445 | 0.583868 |
+
+These are the original [fixed-budget sweep](../runs/regimes/results.csv) estimates. [Independent numerical checks](results.md#checking-the-vector-costs) show how much the last digits vary.
+
+![Fixed-budget results at five movement prices through dimension 64](figures/benchmark.png)
+
+Across 23 settings and nine dimensions, the solver picked the explicit linear pair in **90 of 90** tests where linear control is optimal. Outside that region it beat linear in **78 of 117** tests. The 39 misses matter. A finite search can prefer a linear fallback even when a better nonlinear rule exists. The 32D and 64D runs repeat a 16D policy.
 
 ## Reproduce
 
-From the repository root, with Python 3.11 or later, install NumPy, SciPy and pytest. Versions in the saved experiment appear in [the manifest](../runs/reproduction.json). For a quick check, stop after the tests. The later commands regenerate local files.
+From the repository root with Python 3.11 or newer, install the package once and run the classical example.
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e '.[test,report]'
-export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -m pytest -q
-python -m particles --k 0.2 --half 360 18000
-python -m particles.compress runs/atomic/k0.20-n18000.json --half 72 80 128 360
-python -m particles.ablation
-python -m particles.controls
-python -m particles.scale
-python -m particles.vector
-python scripts/switches.py
-python scripts/vector_cells.py
+python scripts/experiments.py demo
 ```
 
-`--half` counts nonnegative sites, including the origin if present. The total is twice this count minus one for the centered case, or twice the count for a jump at zero. At up to 360 nonnegative sites the solver stores every accepted state of the selected run. The logs contain positive-half sites, cuts and probabilities. Reflect the sites to recover both sides and double the stored mass at zero.
+The demo fits the small scalar search and both classical lattice policies from scratch. It prints the linear reference, three scalar approximations and two vector costs. It leaves the saved results alone. The other experiments run independently with the data included here. Choose the question you want to check.
 
-To rerun the scalar experiments and compare the controllers with the saved outputs, obtain the [reference evaluator](https://github.com/hassanmunif/witsenhausen-leaderboard) separately. Only use trusted code. The scorer imports Python from that checkout. This is an offline reproduction with a saved board snapshot after the feed is fetched. Use the snapshot whose SHA-256 appears in the manifest. A newer feed can change rankings.
+| Question | Run from the repository root |
+|---|---|
+| Can I redraw these figures from the saved data? | `python scripts/experiments.py figures` |
+| Do the 2D and 3D particles follow the same paths? | `python scripts/experiments.py paths` |
+| Do fresh samples support all ten vector estimates? | `python scripts/experiments.py check` |
+| What happens at all 23 settings and in larger dimensions? | `python scripts/experiments.py sweep` |
+| Can I reproduce the large scalar runs at all five prices? | `python scripts/experiments.py precision` |
+| Do the mathematical and numerical checks pass? | `python -m pytest -q` |
 
-```sh
-git clone https://github.com/hassanmunif/witsenhausen-leaderboard.git ../board
-git -C ../board checkout faae1f6064ba054ff140603b98857d5dcb8b21f0
-curl -fsSL https://witsenhausen.org/api/leaderboard.json -o ../feed.json
-python scripts/rerun.py ../board ../feed.json
-python scripts/replay.py
-python scripts/figures.py
-```
+The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/reproduction.json). The figures can be rebuilt without rerunning the searches.
 
-For the 23-setting sweep, run the commands below after installing the package and checking out the evaluator. The vector sweep also runs on its own. Composition uses both sets of saved runs. To rebuild just the CSV and figures from this checkout, run the final command alone.
+## Further reading
 
-```sh
-python -m particles.benchmark
-python scripts/scalar_regimes.py ../board
-python -m particles.compose
-python scripts/check_composition.py
-python scripts/regime_report.py
-```
-
-`scripts/rerun.py` creates a fresh temporary directory, reoptimizes the dense laws, recompresses the outputs, compares saved bytes, and reruns eight selected evaluations. Matching hashes require the same numerical environment. [Score files](../runs/scores) include the reference result, numerical error estimate, record holder, candidate hash, and tolerance. `scripts/score.py` can rescore individual exports. The optional browser regression uses Playwright and Chromium.
-
-## Numerical details
-
-The fixed-mass site derivative is divided by particle mass in the transport metric. The full solver also adjusts interval boundaries. It accelerates both using a tridiagonal approximation to the frozen-decoder Hessian and a limited-memory quasi-Newton correction. It is a discrete search, with no convergence proof for a Wasserstein flow.
-
-The posterior is computed from the known Gaussian channel. [Energy evaluation](../particles/energy.py) uses direct sums for small systems. From 48 nonnegative sites onward it accelerates the sums by locally interpolating *Gaussian kernels* on a uniform grid and convolving in real space. This introduces a quadrature approximation. No polynomial is fitted to the sender during the optimization. A separate direct summation checks the final atomic cost, including the largest experiment. The kernel grid, stopping thresholds, group cutoff of one noise standard deviation, odd symmetry and initial close pairs are numerical choices.
-
-The trajectories use the exact one-dimensional quantile formula for $W_2(Q_t,Q_{t-1})$ on the union of the two sets of cuts. Accepted steps are not equally spaced in wall time. The plotted gap uses [Valafar's reported classical enclosure](https://github.com/Aram-Valafar/witsenhausen-counterexample) as a reference. We did not rebuild its Lean verification. Other primary references are [Wu and Verdú](https://www.stat.yale.edu/~yw562/reprints/wasswitz.cdc11.pdf), [Zhu](https://arxiv.org/abs/2609.18992), and [Astra and Zhang](https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample). We make no novelty claim for the particle equations or the use of local affine approximation.
-
-### Reproduce the learning and hierarchy experiments
-
-Run these commands from the repository root after installing the dependencies above. The saved lattice policies are the starting point. The scripts regenerate the reports and plot locally.
-
-```sh
-python -m particles.refit
-python -m particles.codebooks
-python -m particles.orbits
-python scripts/learning.py
-python -m particles.hierarchy
-```
+| Topic | Guide |
+|---|---|
+| Derive the objective, the posterior and the linear threshold | [Unified derivation](algorithm.md) |
+| Learn why a split helps and which steps matter | [Scalar method](scalar.md), [ablations](ablation.md) and [vector particles](vector.md) |
+| Relate the updates to Zhu and Zhang | [Equations and switching surfaces](comparison.md) |
+| Scale to larger problems | [Lattices](lattices.md), [learned codebooks](learning.md) and [two-level decoding](hierarchy.md) |
+| Inspect uncertainty, failures and block selection | [Experiment report](results.md) |

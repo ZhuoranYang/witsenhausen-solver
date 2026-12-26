@@ -118,7 +118,7 @@ def benchmark(rows):
     fig.text(
         0.045,
         0.038,
-        "The scalar column uses the fixed search budget. Full precision leaderboard exports are evaluated separately.",
+        "The scalar column uses the fixed search budget. Larger scalar exports are evaluated separately.",
         fontsize=10,
     )
     fig.savefig(FIG / "benchmark.png", dpi=175)

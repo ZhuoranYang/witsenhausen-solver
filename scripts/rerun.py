@@ -4,11 +4,9 @@ from pathlib import Path
 import hashlib
 import json
 import sys
-import argparse
 import tempfile
 import os
 import platform
-import subprocess
 import numpy
 import scipy
 
@@ -25,18 +23,13 @@ def main():
 
     from particles.controls import run as controls
 
-    p = argparse.ArgumentParser()
-    p.add_argument("reference", type=Path)
-    p.add_argument("feed", type=Path)
-    args = p.parse_args()
-    reference = args.reference.resolve()
-    feed = args.feed.resolve()
+    from particles.quadrature import evaluate
+
     report = dict(
         python=sys.version.split()[0],
         platform=platform.machine(),
         numpy=numpy.__version__,
         scipy=scipy.__version__,
-        feed_hash=hashlib.sha256(feed.read_bytes()).hexdigest(),
         replicas={},
         scores=[],
     )
@@ -86,23 +79,12 @@ def main():
             Path("runs/compact-flat/k0.20-from35999-n360.json"),
             Path("runs/compact-affine/k0.20-from35999-n72.json"),
         ]
-        subprocess.run(
-            [sys.executable, root / "scripts/score.py", reference, feed, *chosen],
-            check=True,
-        )
         for f in chosen:
-            score = Path("runs/scores") / (f.parent.name + "-" + f.name)
-            a = json.loads(score.read_text())
-            b = json.loads((root / score).read_text())
-            assert a == b, score
-            report["scores"].append(
-                dict(
-                    file=str(f),
-                    cost=a["result"]["cost"],
-                    rank=a["rank"],
-                    tied=a["tied"],
-                )
-            )
+            data = json.loads(f.read_text())
+            setting = data["setting"]
+            score, _ = evaluate(data["controller"], setting["k"], setting["sigma"])
+            print(f, score["cost"], flush=True)
+            report["scores"].append(dict(file=str(f), **score))
         os.chdir(root)
     (root / "runs/reproduction.json").write_text(json.dumps(report, indent=2) + "\n")
 
