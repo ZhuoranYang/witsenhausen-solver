@@ -1,0 +1,73 @@
+{
+  "evaluator": "1.1.0",
+  "generated": "2026-12-18T15:16:22Z",
+  "feed_sha256": "6b7ad608b059d2150d920a4934d7c16d4723b24cc784e9bf3e6904238a11b083",
+  "tolerance": 1e-13,
+  "items": [
+    {
+      "k": 0.1,
+      "file": "runs/refined/k0.10_s5/zhuoran-yang-transport-particles.json",
+      "sha256": "2d18c4b0905eaa7e59ae1e1f41ebb5ee4175b9808ecd969c3b4f84d4b77a0805",
+      "cost": 0.05231961909506426,
+      "error": 3.712882704954244e-15,
+      "pieces": 399,
+      "reference": 0.05231961909506426,
+      "margin": 1.0869787852225485e-13,
+      "rank": 1,
+      "tied": true,
+      "record": "kaiqing-zhang-optimal"
+    },
+    {
+      "k": 0.2,
+      "file": "runs/refined/k0.20_s5/zhuoran-yang-transport-particles.json",
+      "sha256": "b01397c44a772726d42ef7b647b6e18ae0db026f186daf816449341fae4f5b5c",
+      "cost": 0.166922310095541,
+      "error": 1.7177326671764536e-14,
+      "pieces": 839,
+      "reference": 0.1669223100955411,
+      "margin": 1.3307886131603949e-13,
+      "rank": 1,
+      "tied": true,
+      "record": "kaiqing-zhang-optimal"
+    },
+    {
+      "k": 0.3,
+      "file": "runs/refined/k0.30_s5/zhuoran-yang-transport-particles.json",
+      "sha256": "12af12a4ca882f07f8dd98413c09d9381e41e2af7afba3418be2f2db44f53458",
+      "cost": 0.3148453266909903,
+      "error": 4.691269463162683e-14,
+      "pieces": 1759,
+      "reference": 0.31484532669099385,
+      "margin": 1.769197103474883e-13,
+      "rank": 1,
+      "tied": true,
+      "record": "kaiqing-zhang-optimal"
+    },
+    {
+      "k": 0.4,
+      "file": "runs/refined/k0.40_s5/zhuoran-yang-transport-particles.json",
+      "sha256": "25723430cdac2085339aa6cc4ee40e600a7fad07aaa8288798f0e34fb7ca8f6c",
+      "cost": 0.4776709547315684,
+      "error": 9.297781459292376e-14,
+      "pieces": 3000,
+      "reference": 0.47767095473156806,
+      "margin": 3.1997177171870973e-13,
+      "rank": 1,
+      "tied": true,
+      "record": "kaiqing-zhang-optimal"
+    },
+    {
+      "k": 0.5,
+      "file": "runs/refined/k0.50_s5/zhuoran-yang-transport-particles.json",
+      "sha256": "9d583a0643f21e96bf53437672975bee787f5703ddb4af7937fa4496db102c66",
+      "cost": 0.6409911853408566,
+      "error": 1.4761095144987682e-13,
+      "pieces": 4200,
+      "reference": 0.6409911853408562,
+      "margin": 4.472076124967946e-13,
+      "rank": 1,
+      "tied": true,
+      "record": "kaiqing-zhang-optimal"
+    }
+  ]
+}

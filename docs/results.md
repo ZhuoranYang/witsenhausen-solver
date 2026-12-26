@@ -6,17 +6,19 @@ At the classical setting $`k=0.2,\ \sigma=5`$, a linear pair costs **0.96** per 
 
 We ran two scalar experiments. The first spends more computation to see how accurately a large collection of particles can be compressed. The second fixes the search budget so we can study the successes and failures of one procedure across 23 parameter settings.
 
+**New experiments.** The [blind fit](blind.md) measures recovery without access to the optimal linear controller. Its [207 comparisons](../runs/blind/README.md) include losses. The [refined exports](../runs/refined/README.md) start from the five scalar fits below. The rest of this page preserves the original experiments, which allowed an analytic fallback.
+
 ## Scalar precision
 
 Start with a dense discrete law, fit local lines and merge adjacent pieces. The table reports the cost of the resulting sender after computing a new posterior for Bob. The last column measures the difference between two integration grids. It is a diagnostic, not a rigorous error bound.
 
 | $`k`$ | Training sites | Affine pieces | Cost per coordinate | Grid difference |
 |---:|---:|---:|---:|---:|
-| 0.1 | 4,095 | [159](../runs/precision/k0.10-from4095-n80/refined-affine.json) | 0.052319619095 | 1.71e−11 |
-| 0.2 | 35,999 | [143](../runs/precision/k0.20-from35999-n72/refined-affine.json) | 0.166922310096 | 4.24e−12 |
-| 0.3 | 4,095 | [719](../runs/precision/k0.30-from4095-n360/refined-affine.json) | 0.314845326691 | 5.90e−13 |
-| 0.4 | 9,216 | [720](../runs/precision/k0.40-from9216-n360/refined-affine.json) | 0.477670954732 | 1.79e−14 |
-| 0.5 | 9,216 | [720](../runs/precision/k0.50-from9216-n360/refined-affine.json) | 0.640991185341 | 7.77e−16 |
+| 0.1 | 4,095 | [159](../runs/precision/k0.10-from4095-n80/refined-affine.json) | 0.052319619095065 | 1.71e−11 |
+| 0.2 | 35,999 | [143](../runs/precision/k0.20-from35999-n72/refined-affine.json) | 0.166922310095648 | 4.24e−12 |
+| 0.3 | 4,095 | [719](../runs/precision/k0.30-from4095-n360/refined-affine.json) | 0.314845326691030 | 5.90e−13 |
+| 0.4 | 9,216 | [720](../runs/precision/k0.40-from9216-n360/refined-affine.json) | 0.477670954731612 | 1.79e−14 |
+| 0.5 | 9,216 | [720](../runs/precision/k0.50-from9216-n360/refined-affine.json) | 0.640991185341105 | 7.77e−16 |
 
 These are selected budgets. The [complete search log](../runs/logs/controllers.log) records both initializations and the final coefficient checks. The [precision run](../scripts/rerun.py) regenerated 92 files byte for byte and evaluated eight exported controllers. See the [raw numerical checks](../runs/precision/reproduction.json) and [ablation](ablation.md).
 
@@ -58,33 +60,33 @@ The largest original versus Gaussian discrepancy was 2.39 combined standard erro
 
 ## All 23 settings
 
-Each row gives the exact linear benchmark rounded for display, the selected scalar and 16D costs, and how many of the nine direct tests beat linear numerically. $`k_*`$ denotes the [critical price](algorithm.md#linear-optimality) for that row. A star in the region column marks a proven linear optimum.
+Each row gives the exact linear benchmark rounded for display, the selected scalar and 16D costs, and how many of the nine direct tests beat linear numerically. $`k_*`$ denotes the [critical price](algorithm.md#linear-optimality) for that row. The optimality column states whether linear control is globally optimal. A “No” means a nonlinear policy can strictly improve on linear.
 
-| Index | $`k`$ | $`\sigma`$ | Region | Linear | 1D | 16D | Wins / 9 |
+| Index | $`k`$ | $`\sigma`$ | Linear optimal? | Linear | 1D | 16D | Wins / 9 |
 |---:|---:|---:|:---:|---:|---:|---:|---:|
-| 00 | 0.1 | 5 | – | 0.24751870 | 0.05231962 | 0.02664494 | 9 |
-| 01 | 0.2 | 5 | – | 0.96000000 | 0.16692231 | 0.09328860 | 9 |
-| 02 | 0.3 | 5 | – | 0.96090008 | 0.31484533 | 0.18752408 | 9 |
-| 03 | 0.4 | 5 | – | 0.96118719 | 0.47767096 | 0.30179265 | 9 |
-| 04 | 0.5 | 5 | – | 0.96131585 | 0.64099121 | 0.42697214 | 9 |
-| 05 | 0.6 | 5 | – | 0.96138469 | 0.91070041 | 0.55925805 | 9 |
-| 06 | 0.75 | 5 | – | 0.96144047 | 0.96144047 | 0.75074826 | 8 |
-| 07 | 1 | 5 | – | 0.96148352 | 0.96148352 | 0.96148352 | 0 |
-| 08 | 1.5 | 5 | – | 0.96151410 | 0.96151410 | 0.96151410 | 0 |
-| 09 | 1.97 | 5 | – | 0.96152435 | 0.96152435 | 0.96152435 | 0 |
-| 10 | k∗ | 5 | ★ | 0.96152449 | 0.96152449 | 0.96152449 | 0 |
-| 11 | 2 | 5 | ★ | 0.96152477 | 0.96152477 | 0.96152477 | 0 |
-| 12 | 3 | 5 | ★ | 0.96153238 | 0.96153238 | 0.96153238 | 0 |
-| 13 | 0.2 | 0.25 | ★ | 0.00240384 | 0.00240384 | 0.00240384 | 0 |
-| 14 | 0.2 | 0.5 | ★ | 0.00961525 | 0.00961525 | 0.00961525 | 0 |
-| 15 | 1 | 0.5 | ★ | 0.12083399 | 0.12083399 | 0.12083399 | 0 |
-| 16 | 0.2 | 1 | – | 0.03845934 | 0.03845901 | 0.03845934 | 1 |
-| 17 | k∗ | 1 | ★ | 0.47166219 | 0.47166219 | 0.47166219 | 0 |
-| 18 | 2 | 1 | ★ | 0.48333597 | 0.48333597 | 0.48333597 | 0 |
-| 19 | 0.2 | 2 | – | 0.15381054 | 0.12488899 | 0.15381054 | 6 |
-| 20 | 2 | 2 | ★ | 0.79836368 | 0.79836368 | 0.79836368 | 0 |
-| 21 | 0.2 | 10 | – | 0.99007481 | 0.17091233 | 0.09596270 | 9 |
-| 22 | 2 | 10 | ★ | 0.99009877 | 0.99009877 | 0.99009877 | 0 |
+| 00 | 0.1 | 5 | No | 0.24751870 | 0.05231962 | 0.02664494 | 9 |
+| 01 | 0.2 | 5 | No | 0.96000000 | 0.16692231 | 0.09328860 | 9 |
+| 02 | 0.3 | 5 | No | 0.96090008 | 0.31484533 | 0.18752408 | 9 |
+| 03 | 0.4 | 5 | No | 0.96118719 | 0.47767096 | 0.30179265 | 9 |
+| 04 | 0.5 | 5 | No | 0.96131585 | 0.64099121 | 0.42697214 | 9 |
+| 05 | 0.6 | 5 | No | 0.96138469 | 0.91070041 | 0.55925805 | 9 |
+| 06 | 0.75 | 5 | No | 0.96144047 | 0.96144047 | 0.75074826 | 8 |
+| 07 | 1 | 5 | No | 0.96148352 | 0.96148352 | 0.96148352 | 0 |
+| 08 | 1.5 | 5 | No | 0.96151410 | 0.96151410 | 0.96151410 | 0 |
+| 09 | 1.97 | 5 | No | 0.96152435 | 0.96152435 | 0.96152435 | 0 |
+| 10 | k∗ | 5 | Yes | 0.96152449 | 0.96152449 | 0.96152449 | 0 |
+| 11 | 2 | 5 | Yes | 0.96152477 | 0.96152477 | 0.96152477 | 0 |
+| 12 | 3 | 5 | Yes | 0.96153238 | 0.96153238 | 0.96153238 | 0 |
+| 13 | 0.2 | 0.25 | Yes | 0.00240384 | 0.00240384 | 0.00240384 | 0 |
+| 14 | 0.2 | 0.5 | Yes | 0.00961525 | 0.00961525 | 0.00961525 | 0 |
+| 15 | 1 | 0.5 | Yes | 0.12083399 | 0.12083399 | 0.12083399 | 0 |
+| 16 | 0.2 | 1 | No | 0.03845934 | 0.03845901 | 0.03845934 | 1 |
+| 17 | k∗ | 1 | Yes | 0.47166219 | 0.47166219 | 0.47166219 | 0 |
+| 18 | 2 | 1 | Yes | 0.48333597 | 0.48333597 | 0.48333597 | 0 |
+| 19 | 0.2 | 2 | No | 0.15381054 | 0.12488899 | 0.15381054 | 6 |
+| 20 | 2 | 2 | Yes | 0.79836368 | 0.79836368 | 0.79836368 | 0 |
+| 21 | 0.2 | 10 | No | 0.99007481 | 0.17091233 | 0.09596270 | 9 |
+| 22 | 2 | 10 | Yes | 0.99009877 | 0.99009877 | 0.99009877 | 0 |
 
 Below the critical curve, **78 of 117** direct tests improved on linear and **39** returned the linear fallback. Of the 78 wins, nine came from scalar tangent exports, 47 from the initial vector decoder and 22 from its calibrated version. At index 16, tangent and compressed costs agreed to floating-point precision. The code takes the first minimum. A win by a calibrated policy does not establish that calibration itself had a significant effect.
 
