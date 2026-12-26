@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from particles.model import Model
-from particles.vector import (
+from particles.scalar.model import Model
+from particles.vector.free import (
     assign,
     children,
     decode,
@@ -84,7 +84,9 @@ def test_saved_vector_policy(d):
 
 
 def test_scalar_controls():
-    rows = json.loads((Path(__file__).parents[1] / "runs/controls.json").read_text())
+    rows = json.loads(
+        (Path(__file__).parents[1] / "runs/precision/controls.json").read_text()
+    )
     keys = {(r["adaptive"], r["rebalance"], r["grow_tail"]) for r in rows}
     assert len(keys) == len(rows) == 8
     for r in rows:

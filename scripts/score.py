@@ -30,8 +30,8 @@ def main():
         rec, _ = assign_records(entries, tol)
         ranked(entries, tol)
         row = dict(
-            file=path.name,
-            mode=path.parent.name,
+            file=path.parent.name + ".json",
+            mode=path.stem,
             sha256=entry["sha256"],
             generated=feed["generated_at"],
             reference=old["result"]["cost"],
@@ -52,7 +52,7 @@ def main():
             row["tied"],
             flush=True,
         )
-        out = Path("runs/scores") / (path.parent.name + "-" + path.name)
+        out = Path("runs/precision/scores") / (path.stem + "-" + row["file"])
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(row, indent=2) + "\n")
 

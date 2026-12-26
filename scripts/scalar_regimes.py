@@ -1,19 +1,29 @@
 """Reoptimize scalar laws and score each export with local Gaussian quadrature."""
 
-from particles.quadrature import evaluate
-from particles.regimes import cases, regime, alternating
-from particles.adapt import solve
-from particles.compress import agglomerate
-from particles.report import save, tangent
-from particles.model import Model
+from particles.records.history import History
+from particles.records.storage import save
+from particles.regimes import alternating, cases, regime
+from particles.scalar.adapt import solve
+from particles.scalar.compress import agglomerate
+from particles.scalar.export import tangent
+from particles.scalar.model import Model
+from particles.scalar.quadrature import evaluate
 
 
-def run(k, sigma, half=96, *, progress=None):
+def run(k, sigma, half=96, *, progress=None, history=None):
     model = Model(k, sigma)
     info = regime(k, sigma)
     state, e, _ = min(
         (
-            solve(model, half, center, trace=False, tail_budget=6, progress=progress)
+            solve(
+                model,
+                half,
+                center,
+                trace=False,
+                tail_budget=6,
+                progress=progress,
+                observe=history.scalar if history else None,
+            )
             for center in (True, False)
         ),
         key=lambda row: row[1].cost,
@@ -59,12 +69,14 @@ def run(k, sigma, half=96, *, progress=None):
 
 
 if __name__ == "__main__":
-    from particles.progress import Progress
+    from particles.records.progress import Progress
 
     progress = Progress()
     for index, (k, sigma) in enumerate(cases()):
         progress.section(
             f"SCALAR SWEEP   {index + 1}/{len(cases())}   k={k:g}   sigma={sigma:g}"
         )
-        row = run(k, sigma, progress=progress)
-        save(f"runs/regimes/scalar/{index:02d}.json", row)
+        history = History()
+        row = run(k, sigma, progress=progress, history=history)
+        history.write(f"runs/regimes/scalar/{index:02d}")
+        save(f"runs/regimes/scalar/{index:02d}/result.json", row)

@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from particles.structured import Policy, posterior, quantize, merge
-from particles.planar import product_reference
-from particles.blocks import repeated, standard
+from particles.vector.structured import Policy, posterior, quantize, merge
+from particles.experiments.planar import product_reference
+from particles.vector.blocks import repeated, standard
 
 ROOT = Path(__file__).resolve().parents[1] / "runs" / "structured"
 
@@ -71,7 +71,7 @@ def test_block_average():
 @pytest.mark.parametrize("d", [1, 2, 3, 4, 5, 8])
 def test_replay_policy(d):
     data = json.loads((ROOT / f"d{d}.json").read_text())
-    from particles.sweep import score, draws
+    from particles.vector.sweep import score, draws
 
     stage = data["stages"]["affine"]
     p = Policy(**stage["policy"])

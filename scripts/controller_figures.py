@@ -11,8 +11,8 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.collections import LineCollection
 import numpy as np
 
-from particles.benchmark import make_policy
-from particles.vector import assign
+from particles.vector.benchmark import make_policy
+from particles.vector.free import assign
 
 OUT = Path("docs/figures")
 INK, FADE, PAPER, SAGE, RUST = "#233e40", "#536869", "#faf9f4", "#287265", "#a75239"
@@ -92,9 +92,11 @@ def staircase(ax, edges, intercepts, slopes, limit=12):
 
 
 def controllers():
-    from particles.quadrature import ScalarPair
+    from particles.scalar.quadrature import ScalarPair
 
-    f = ScalarPair(read("refined-affine/k0.20-from35999-n72.json")["controller"], 5.0)
+    f = ScalarPair(
+        read("precision/k0.20-from35999-n72/refined-affine.json")["controller"], 5.0
+    )
     fig, axes = plt.subplots(2, 3, figsize=(12, 8.6))
     fig.subplots_adjust(
         left=0.09, right=0.97, top=0.81, bottom=0.132, hspace=0.3, wspace=0.22
@@ -138,7 +140,7 @@ def controllers():
             ax.plot(y, f.decode(y), color=RUST, lw=2.5)
         ax.set_xlabel("State x" if not i else "Observation y", labelpad=2)
         for d in [2, 3]:
-            fit = read(f"regimes/d{d}/01.json")
+            fit = read(f"regimes/d{d}/01/result.json")
             assert fit["choice"] == "raw"
             p = make_policy(fit["policy"])
             data = plane(d)
@@ -178,9 +180,9 @@ def progression():
     ):
         fig.text(axes[0, j].get_position().x0, 0.848, label, weight="bold", size=13)
     for d, indices in [(1, [0, 5, 362]), (2, [0, 1, 10]), (3, [0, 1, 15])]:
-        hist = read("trace/k0.20-n360.json" if d == 1 else f"vector/path{d}.json")[
-            "history"
-        ]
+        hist = read(
+            "precision/k0.20-n360/trace.json" if d == 1 else f"vector/path{d}.json"
+        )["history"]
         assert indices[-1] == len(hist) - 1
         for j, t in enumerate(indices):
             a = axes[d - 1, j]
@@ -283,7 +285,7 @@ def structured():
     ):
         fig.text(axes[0, j].get_position().x0, 0.817, label, weight="bold", size=13)
     for i, d in enumerate([2, 3]):
-        fit = read(f"regimes/d{d}/01.json")
+        fit = read(f"regimes/d{d}/01/result.json")
         rows = np.array(fit["search"])
         assert np.argmin(rows[:, -1]) == 3
         for j, t in enumerate([0, 1, 3]):

@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from scipy.optimize import check_grad
 
-from particles.structured import Policy
-from particles.law import (
+from particles.vector.structured import Policy
+from particles.vector.law import (
     Cloud,
     baseline,
     certificate,
@@ -15,7 +15,7 @@ from particles.law import (
     radial_limit,
     send,
 )
-from particles.codebooks import Book, periodic, policy, objective
+from particles.vector.codebooks import Book, periodic, policy, objective
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -92,8 +92,8 @@ def test_certified_maps(d):
 
 def test_codebook_exports():
     log = json.loads((ROOT / "runs/law/books.json").read_text())
-    from particles.cosets import tilted
-    from particles.sweep import score
+    from particles.vector.cosets import tilted
+    from particles.vector.sweep import score
 
     for name, row in log["stages"].items():
         p = Book(**row["policy"])
@@ -102,7 +102,7 @@ def test_codebook_exports():
 
 
 def test_binary_expansion_and_merge():
-    from particles.orbits import expand, merge
+    from particles.vector.orbits import expand, merge
 
     shifts, gaps = expand(16, 64)
     assert gaps[1] == 16 and min(gaps[2:32]) == 8 and max(gaps[32:]) == 6

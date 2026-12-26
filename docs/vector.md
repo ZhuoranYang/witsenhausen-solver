@@ -1,6 +1,6 @@
 # Vector particles and their limits
 
-[Home](README.md) · [Three methods and switching surfaces](comparison.md) · [Scalar search](scalar.md) · [Implementation](../particles/vector.py)
+[Home](README.md) · [Three methods and switching surfaces](comparison.md) · [Scalar search](scalar.md) · [Implementation](../particles/vector/free.py)
 
 This experiment isolates two operations on a finite alphabet. Does moving the cell walls help? What happens when we add one site? The [lattice study](lattices.md) tests shared structure and the [larger sweep](results.md) evaluates policies through 64D.
 
@@ -106,7 +106,7 @@ Subtract paired costs within each scramble before computing standard errors. Pos
 | Moving sites alone → moving sites and offsets | 0.00001739 ± 0.00000152 | −0.00000712 ± 0.00000190 |
 | Moving sites and offsets → one more site | 0.00033930 ± 0.00000178 | 0.00011221 ± 0.00000073 |
 
-The offset correction has mixed results. The split improves both runs using extra capacity. The zero-offset control tests one choice made in Zhu's published vector experiments, using our own optimizer and seeds. These comparisons do not establish superiority over another implementation. The final costs have individual standard errors of 0.00009815 and 0.00019850 respectively. The [scalar export](../runs/refined-affine/k0.20-from35999-n360.json) used independently would cost about 0.16692231 per coordinate. Neither this comparison nor these error estimates certify a vector optimum.
+The offset correction has mixed results. The split improves both runs using extra capacity. The zero-offset control tests one choice made in Zhu's published vector experiments, using our own optimizer and seeds. These comparisons do not establish superiority over another implementation. The final costs have individual standard errors of 0.00009815 and 0.00019850 respectively. The [scalar export](../runs/precision/k0.20-from35999-n360/refined-affine.json) used independently would cost about 0.16692231 per coordinate. Neither this comparison nor these error estimates certify a vector optimum.
 
 ### Evaluation protocol
 

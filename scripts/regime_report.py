@@ -20,11 +20,11 @@ INK, SAGE, RUST, PAPER = "#28393e", "#39736c", "#a25541", "#fbfaf6"
 def records():
     for d in DIMS:
         folder = BASE / ("scalar" if d == 1 else f"d{d}")
-        for file in sorted(folder.glob("*.json")):
+        for file in sorted(folder.glob("*/result.json")):
             r = json.loads(file.read_text())
             method, lin = r["choice"], r["linear"]
             row = dict(
-                index=int(file.stem),
+                index=int(file.parent.name),
                 d=d,
                 k=r["k"],
                 sigma=r["sigma"],

@@ -18,7 +18,7 @@ The [previous round](lattices.md) used nearest lattice center $`q`$, local displ
 
 ## Round 1A · Is a higher-degree local map useful?
 
-[Transport and regression](../particles/law.py) · [Ablation driver](../particles/refit.py)
+[Transport and regression](../particles/vector/law.py) · [Ablation driver](../particles/experiments/refit.py)
 
 Try a radial polynomial shared across all cells. With $`v`$ the baseline mean squared displacement per coordinate, let
 
@@ -80,7 +80,7 @@ Training uses $`2^{18}`$ source-noise pairs and each evaluation scramble uses $`
 
 ## Round 1B · Can we learn a 16D codebook from samples?
 
-[Training](../particles/codebooks.py) · [Policies, training traces and paired scores](../runs/law/books.json)
+[Training](../particles/vector/codebooks.py) · [Policies, training traces and paired scores](../runs/law/books.json)
 
 Use the union $`\mathcal C=\bigcup_{j=1}^M(a_j+H)`$, where $`H`$ is the even-sum integer checkerboard scaled by $`9.6/\sqrt{2}`$. The trainable parameters are the $`M`$ shift vectors $`a_j\in\mathbb R^{16}`$. Each shift moves an entire repeated set of sites, giving an infinite codebook with only 512 parameters for $`M=32`$. This shares information across rare cells. With $`q`$ the nearest site of the union, use the baseline gain and slope. The sender is still optimal transport because $`f(x)=\beta x+(c-\beta)q`$ is the gradient of a convex potential for any such set and $`0\le\beta\le c`$.
 
@@ -120,14 +120,14 @@ The channel penalty reduces held-out cost by $`0.004514\pm0.000456`$ relative to
 Run from the project root after [setup](README.md#reproduce). The scripts read the saved baseline policies, including the 16D construction. The saved training traces include optimizer trial evaluations, which can increase even during a successful line search.
 
 ```sh
-python -m particles.refit
-python -m particles.codebooks
+python -m particles.experiments.refit
+python -m particles.vector.codebooks
 python -m pytest -q
 ```
 
 ## Round 2 · Expand, merge and move whole families of sites
 
-[Algorithm](../particles/orbits.py) · [Results and search trace](../runs/law/orbits.json)
+[Algorithm](../particles/vector/orbits.py) · [Results and search trace](../runs/law/orbits.json)
 
 ![Training, binary shifts and the effect of expanding the alphabet](figures/learning.png)
 
@@ -150,4 +150,4 @@ After expanding to 64, assign each shift closer than eight bits to an earlier re
 
 The 64-shift row keeps $`a=9.6`$ and doubles the point density, unlike the matched-density trial in Round 1B. The added shifts all enter at Hamming distance six. They save movement but raise estimation loss sharply. Moving all entries from the separated start raises paired cost by $`0.000473\pm0.000077`$. The training objective is only a proxy for the control loss.
 
-The spacing search tests 17 values from 9.40 to 9.80 on one tilted sample of size $`2^{14}`$. A separate sample of the same size selects the model among the six rows. The winner uses 9.625. On 12 held-out tilted scrambles with $`2^{13}`$ points each, its paired reduction relative to 9.6 is only $`0.0000011\pm0.0000219`$. There is no resolved advantage. The two panels of cost results in the plot use their own paired samples. Rerun with `python -m particles.orbits` and `python scripts/learning.py`.
+The spacing search tests 17 values from 9.40 to 9.80 on one tilted sample of size $`2^{14}`$. A separate sample of the same size selects the model among the six rows. The winner uses 9.625. On 12 held-out tilted scrambles with $`2^{13}`$ points each, its paired reduction relative to 9.6 is only $`0.0000011\pm0.0000219`$. There is no resolved advantage. The two panels of cost results in the plot use their own paired samples. Rerun with `python -m particles.vector.orbits` and `python scripts/learning.py`.

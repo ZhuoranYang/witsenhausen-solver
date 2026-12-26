@@ -4,7 +4,7 @@
 
 Suppose Alice rounds nearby values to the same number. Bob can usually tell which number she sent, even with noise. But rounding too aggressively costs Alice more. The solver searches for groups of values that Bob can distinguish, then lets Alice keep a little variation inside each group.
 
-[Mathematical guide](algorithm.md) · [All experiments](results.md) · [Compare methods](comparison.md) · [Run the demo](#reproduce)
+[Mathematical guide](algorithm.md) · [Code map](../particles/README.md) · [Run archive](../runs/README.md) · [All experiments](results.md) · [Compare methods](comparison.md) · [Run the demo](#reproduce)
 
 ![One trial from input through Alice, the noisy channel and Bob, followed by a cost-driven update for each dimension](figures/flow.svg)
 
@@ -15,13 +15,13 @@ In the classical problem the input has standard deviation 5, the noise has stand
 | Controller | Movement cost | Bob’s error | Total | Integration SE |
 |---|---:|---:|---:|---:|
 | Linear, small-gain solution | 0.918258 | 0.041742 | **0.960000** | analytic |
-| [1D · local lines](../runs/refined-affine/k0.20-from35999-n72.json) | 0.134835 | 0.032087 | **0.166922** | quadrature |
-| [2D · triangular lattice](../runs/regimes/d2/01.json) | 0.124253 | 0.027659 | **0.151912** | 0.000236 |
-| [3D · checkerboard lattice](../runs/regimes/d3/01.json) | 0.119931 | 0.024424 | **0.144355** | 0.000319 |
+| [1D · local lines](../runs/precision/k0.20-from35999-n72/refined-affine.json) | 0.134835 | 0.032087 | **0.166922** | quadrature |
+| [2D · triangular lattice](../runs/regimes/d2/01/result.json) | 0.124253 | 0.027659 | **0.151912** | 0.000236 |
+| [3D · checkerboard lattice](../runs/regimes/d3/01/result.json) | 0.119931 | 0.024424 | **0.144355** | 0.000319 |
 
 Applying the scalar controller twice would still cost 0.166922 per coordinate. The joint 2D policy lowers that cost by about **9%**. Both movement and estimation improve. The 2D and 3D numbers are costs of specific controllers. The minimum possible cost in each dimension remains unknown.
 
-**Integration standard error (SE)** measures how much the estimated average cost would vary if we repeated the numerical integration with the same controller. Freeze Alice and Bob. Estimate their average cost eight times using independent scrambles of the integration points. The standard error (SE) is the sample standard deviation of those eight estimates divided by the square root of eight. In the [2D run](../runs/regimes/d2/01.json), the estimates range from 0.151020 to 0.153006. Their average is 0.151912 with SE 0.000236. The SE does not bound how much a better controller could save. [Calculate it in Python](algorithm.md#what-integration-se-measures), [see the eight test estimates](../runs/logs/demo.log) or [compare independent simulations](results.md#checking-the-vector-costs).
+**Integration standard error (SE)** measures how much the estimated average cost would vary if we repeated the numerical integration with the same controller. Freeze Alice and Bob. Estimate their average cost eight times using independent scrambles of the integration points. The standard error (SE) is the sample standard deviation of those eight estimates divided by the square root of eight. In the [2D run](../runs/regimes/d2/01/result.json), the estimates range from 0.151020 to 0.153006. Their average is 0.151912 with SE 0.000236. The SE does not bound how much a better controller could save. [Calculate it in Python](algorithm.md#what-integration-se-measures), [see the eight test estimates](../runs/logs/demo.log) or [compare independent simulations](results.md#checking-the-vector-costs).
 
 ### Read the controllers
 
@@ -45,7 +45,7 @@ A **particle** is a possible signal. Its weight is the probability that Alice se
 
 ![Animation of the six stages of a scalar particle run, with the measured signal map, decoder and cost](figures/particle-flow.gif)
 
-The animation uses 32 snapshots from the [recorded 719-site run](../runs/trace/k0.20-n360.json). The green segments are Alice’s signal levels. The orange curve is Bob’s posterior mean. The step counter skips intermediate updates. The horizontal window shows the center of the map, while the tail panel shows what happens outside it.
+The animation uses 32 snapshots from the [recorded 719-site run](../runs/precision/k0.20-n360/trace.json). The green segments are Alice’s signal levels. The orange curve is Bob’s posterior mean. The step counter skips intermediate updates. The horizontal window shows the center of the map, while the tail panel shows what happens outside it.
 
 ![Before and after cartoons of the first merge and one split in the same run](figures/merge-split.png)
 
@@ -57,7 +57,7 @@ The scalar run begins with too many nearby groups. Five merges leave five sites 
 
 | Finite particle experiment | Start → finish | What changed? | Final cost |
 |---|---|---|---:|
-| [1D · 362 updates](../runs/trace/k0.20-n360.json) | 31 → 719 sites | Merge groups, extend tails, split and redistribute | 0.166922494 |
+| [1D · 362 updates](../runs/precision/k0.20-n360/trace.json) | 31 → 719 sites | Merge groups, extend tails, split and redistribute | 0.166922494 |
 | [2D · 10 updates](../runs/vector/path2.json) | 19 → 20 sites | Nine moves and a split | 0.158034 |
 | [3D · 15 updates](../runs/vector/path3.json) | 79 → 80 sites | Fourteen moves and a split | 0.151187 |
 
@@ -108,7 +108,7 @@ The demo fits the small scalar search and both classical lattice policies from s
 | Can I reproduce the large scalar runs at all five prices? | `python scripts/experiments.py precision` |
 | Do the mathematical and numerical checks pass? | `python -m pytest -q` |
 
-The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/reproduction.json). The figures can be rebuilt without rerunning the searches.
+The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/precision/reproduction.json). The figures can be rebuilt without rerunning the searches.
 
 ### Follow a run
 
@@ -116,7 +116,13 @@ The full runs refresh their corresponding local artifacts. The precision check c
 python scripts/experiments.py demo --every 1 --log tmp/my-demo.log
 ```
 
-The terminal and log show the same progress. The default interval prints every tenth accepted move, plus all structural operations. Use `--every 1` to see every move. Step numbers restart for each initialization. A positive gain means the cost went down. A zero at the displayed precision can occur near convergence. The solver counts reflected sites on both sides of zero. Merge indices and split sizes refer to the stored half.
+Every named experiment saves its terminal log in a new timestamped folder under `runs/local/`. The demo saves the three fitted policies, their objective plots and `steps.csv` files there. The other numerical jobs retain their corresponding outputs. Use `--log` for a second copy of the transcript. The default shows every accepted move. Use `--every 10` for shorter text. The CSV still includes every accepted update.
+
+For a custom scalar run, try `python -m particles --k 0.2 0.3 --half 96 360`. Each price and budget gets a separate folder inside one timestamped session. The `report` extra enables plots. Use `--trace-limit` to set the largest half-budget for saving full arrays of sites and cuts. The default is 360.
+
+Browse the [reference runs](../runs/README.md) by experiment. Each entry links the data, step log and objective plot. Rebuild those indexes and plots from disk with `python -m scripts.archive`.
+
+Step numbers restart for each initialization. A positive gain means the cost went down. A zero at the displayed precision can occur near convergence. The solver counts reflected sites on both sides of zero. Merge indices and split sizes refer to the stored half.
 
 | Recorded run | What to look for |
 |---|---|

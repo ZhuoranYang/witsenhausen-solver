@@ -1,5 +1,7 @@
 # Designing a signal that survives noise
 
+[Code map](../particles/README.md) · [Run archive](../runs/README.md) · [Example of both scalar starts](../runs/precision/k0.20-n360/steps.csv)
+
 [Guide](README.md) · [Results](results.md) · [Detailed scalar derivation](scalar.md) · [Comparison with Zhu and Zhang](comparison.md)
 
 **How to use this guide.** Start with the objective and then run the Python examples in order. The first example needs only three letters. By the end you will have checked a gradient, fitted a scalar law, inspected a vector controller and reconstructed its uncertainty from the saved samples.
@@ -100,7 +102,7 @@ Start with three letters at −6, 0 and 6. Alice sends zero for inputs between �
 import json
 from pathlib import Path
 import numpy as np
-from particles.model import Law, Model, initial, posterior
+from particles.scalar.model import Law, Model, initial, posterior
 
 model = Model(k=0.2, sigma=5.0)
 toy = Law(s=np.array([0., 6.]), cuts=np.array([3.]), center=True)
@@ -109,7 +111,7 @@ inputs = np.array([-7., -2., 0., 1., 4.])
 np.testing.assert_array_equal(toy.encode(inputs), [-6., 0., 0., 0., 6.])
 ```
 
-[`Law`](../particles/model.py) stores the nonnegative half. The flag `center=True` pins the first site to zero. With `center=False` the first positive site has a distinct negative partner and the map jumps across zero. Values exactly at cuts have probability zero under a Gaussian source.
+[`Law`](../particles/scalar/model.py) stores the nonnegative half. The flag `center=True` pins the first site to zero. With `center=False` the first positive site has a distinct negative partner and the map jumps across zero. Values exactly at cuts have probability zero under a Gaussian source.
 
 | Object | Shape for `n` stored sites | Interpretation |
 |---|---|---|
@@ -150,10 +152,10 @@ At observation 3 the letters 0 and 6 have equal likelihood. Zero has higher prio
 
 ### Recover the objective from the arrays
 
-[`energy.evaluate`](../particles/energy.py) updates Bob and integrates his error. Below 48 stored sites it evaluates the finite mixture directly. Larger systems use interpolated Gaussian kernels and convolution. The independent check sums the original mixture in batches.
+[`energy.evaluate`](../particles/scalar/energy.py) updates Bob and integrates his error. Below 48 stored sites it evaluates the finite mixture directly. Larger systems use interpolated Gaussian kernels and convolution. The independent check sums the original mixture in batches.
 
 ```python
-from particles.energy import evaluate as atomic_energy, check
+from particles.scalar.energy import evaluate as atomic_energy, check
 
 e = atomic_energy(model, toy)
 movement = model.K * (model.sigma**2 + 2 * (w * toy.s - 2*m) @ toy.s)
@@ -167,10 +169,10 @@ Expand the movement square. The source contributes $`\sigma^2`$, the signal cont
 
 ### Check the gradient and take one step
 
-[`Energy.gradient`](../particles/energy.py) returns mass-scaled site derivatives and cut residuals. [`metric`](../particles/move.py) converts them to the gradient used by the optimizer. In this example the slots contain the pinned site, the cut and the outer site, in that order.
+[`Energy.gradient`](../particles/scalar/energy.py) returns mass-scaled site derivatives and cut residuals. [`metric`](../particles/scalar/move.py) converts them to the gradient used by the optimizer. In this example the slots contain the pinned site, the cut and the outer site, in that order.
 
 ```python
-from particles.move import metric, relax
+from particles.scalar.move import metric, relax
 
 g, diagonal, off_diagonal = metric(model, toy, e)
 assert g.shape == (3,) and off_diagonal.shape == (2,)
@@ -199,7 +201,7 @@ print(f"{e.cost:.9f} -> {after.cost:.9f}")
 # 0.242808933 -> 0.238991524
 ```
 
-The first step changes both the outer letter and its switch. Inside [`relax`](../particles/move.py) the solver follows four steps.
+The first step changes both the outer letter and its switch. Inside [`relax`](../particles/scalar/move.py) the solver follows four steps.
 
 1. Interleave sites and cuts. A cut directly interacts with its two neighbors in the frozen quadratic approximation. The resulting matrix has only three populated diagonals.
 2. Scale by the diagonal and solve a damped banded system. Increase damping if the factorization fails. The fallback uses just the diagonal.
@@ -215,7 +217,7 @@ The matrix couples the two updates. The sign of the cut derivative alone does no
 With site motion alone, a crowded alphabet can settle near a poor stationary point. Reproduce the first merge in the [classical demo](../runs/logs/demo.log).
 
 ```python
-from particles.adapt import merges, solve, split
+from particles.scalar.adapt import merges, solve, split
 
 start = initial(model, center=True, crowded=True)
 start_energy = atomic_energy(model, start)
@@ -247,7 +249,7 @@ assert proposal.valid() and proposal.count == moved.count + 2
 print("trial cost", atomic_energy(model, proposal).cost)
 ```
 
-This scores a proposal. The acceptance logic belongs to [`solve`](../particles/adapt.py). The same distinction applies to the five vector split displacements below.
+This scores a proposal. The acceptance logic belongs to [`solve`](../particles/scalar/adapt.py). The same distinction applies to the five vector split displacements below.
 
 ### Replay both starting configurations
 
@@ -268,16 +270,16 @@ np.testing.assert_allclose(energy.cost, 0.166924971575, atol=1e-10)
 
 The demo uses 96 stored sites and caps accepted tail insertions at six. The central start ends with 191 levels and the jump start with 192. The central start wins. Its recorded trace has one initialization, five merges, 289 moves, three tail insertions, eight split batches and one redistribution. Floating-point comparisons near convergence can change the trace length.
 
-For large budgets use `trace=False` and pass `progress=Progress(every=10)` from [`particles.progress`](../particles/progress.py). This prints each structural change and every tenth accepted move without retaining a full copy of each array.
+For large budgets use `trace=False` and pass `progress=Progress(every=10)` from [`particles.records.progress`](../particles/records/progress.py). This prints each structural change and every tenth accepted move without retaining a full copy of each array.
 
 ### Replace flat letters with short lines
 
 The first export keeps the sites flat. The second keeps the cuts and tilts the output inside each cell. The third starts again from the atomic law, merges neighboring regressions and refines the remaining cuts.
 
 ```python
-from particles.compress import agglomerate
-from particles.report import tangent
-from particles.quadrature import ScalarPair, evaluate as score_table
+from particles.scalar.compress import agglomerate
+from particles.scalar.export import tangent
+from particles.scalar.quadrature import ScalarPair, evaluate as score_table
 
 exports = {
     "atomic": law.spec(),
@@ -294,14 +296,14 @@ for label, spec in exports.items():
 
 The two sloped costs differ by roughly $`3\times10^{-12}`$, comparable to the grid diagnostic here. The small affine table captures most of the benefit of the dense one.
 
-[`agglomerate`](../particles/compress.py) maintains a heap of adjacent merges. Each block stores weighted means and centered second moments. Neighboring blocks can be joined without visiting every source sample. The merge penalty is a weighted regression error. After compression, up to six alternating sweeps move shared cuts when the two neighboring regressions improve. The final score comes from a new posterior because the regression proxy ignores Bob’s response.
+[`agglomerate`](../particles/scalar/compress.py) maintains a heap of adjacent merges. Each block stores weighted means and centered second moments. Neighboring blocks can be joined without visiting every source sample. The merge penalty is a weighted regression error. After compression, up to six alternating sweeps move shared cuts when the two neighboring regressions improve. The final score comes from a new posterior because the regression proxy ignores Bob’s response.
 
 ### Load the larger 143-piece controller
 
 The larger classical export uses 18,000 nonnegative training sites and 35,999 distinct levels. Compression retains 72 stored pieces, including one through the origin. Reflection gives 143 pieces. The [five-case driver](../scripts/controllers.py) checks every coefficient against the archived export before scoring.
 
 ```python
-file = Path("runs/refined-affine/k0.20-from35999-n72.json")
+file = Path("runs/precision/k0.20-from35999-n72/refined-affine.json")
 record = json.loads(file.read_text())
 pair = ScalarPair(record["controller"], record["setting"]["sigma"])
 x = np.array([-4., 0., 4.])
@@ -311,13 +313,13 @@ estimate = pair.decode(s + z)
 print(np.column_stack([x, s, s + z, estimate, s - estimate]).round(4))
 ```
 
-Each row gives the original state, signal, observation, estimate and final residual. Three illustrative inputs cannot establish a cost. [`ScalarPair`](../particles/quadrature.py) uses Gaussian quadrature over the affine pieces to compute the posterior. The [precision report](results.md#scalar-precision) describes the two-grid check.
+Each row gives the original state, signal, observation, estimate and final residual. Three illustrative inputs cannot establish a cost. [`ScalarPair`](../particles/scalar/quadrature.py) uses Gaussian quadrature over the affine pieces to compute the posterior. The [precision report](results.md#scalar-precision) describes the two-grid check.
 
 ## Small vectors
 
 In two or three dimensions a free site can own a power cell. Its score at $`x`$ is $`K\|x-s_i\|^2+r_i`$. For fixed sites, one can solve for offsets that realize prescribed positive masses. With variable masses the frozen-decoder choice $`r_i=R(s_i)`$ represents the risk of each action. An active cell wall lies on the hyperplane where the two scores tie and neither exceeds any other score. The [free-site experiment](vector.md) estimates cell moments and moves the sites and offsets. Integrating over many small cells becomes expensive.
 
-The [larger sweep](../particles/benchmark.py) ties many sites together. Let $`q(x)`$ be the closest lattice point. Use
+The [larger sweep](../particles/vector/benchmark.py) ties many sites together. Let $`q(x)`$ be the closest lattice point. Use
 
 ```math
 T(x)=c q(x)+\beta(x-q(x)),\qquad 0\le\beta\le c.
@@ -349,12 +351,12 @@ The implementation truncates the lattice sums. The [lattice derivation](lattices
 
 ### Inspect a vector split
 
-The [free-site search](../particles/vector.py) and the [shared lattice search](../particles/benchmark.py) use different parameters. The former has one location and offset per site. The latter uses a few numbers describing the whole tessellation. A lattice fit is a separate experiment, not the next iteration after the free-site split.
+The [free-site search](../particles/vector/free.py) and the [shared lattice search](../particles/vector/benchmark.py) use different parameters. The former has one location and offset per site. The latter uses a few numbers describing the whole tessellation. A lattice fit is a separate experiment, not the next iteration after the free-site split.
 
 For a finite alphabet the implementation divides the assignment cost by $`K`$. The stored offsets therefore have the units of squared distance. A smaller offset makes the site more attractive. The decoder takes a soft average over all sites using the **training** prior probabilities.
 
 ```python
-from particles.vector import assign, decode
+from particles.vector.free import assign, decode
 
 path = json.loads(Path("runs/vector/path2.json").read_text())["history"]
 parent, children = path[-2:]
@@ -383,9 +385,9 @@ The [path log](../runs/logs/paths.log) reports five offsets along this direction
 The [interactive version](mesh.html) rotates all four surfaces together. The two left plots give the components of one map $`T:\mathbb R^2\to\mathbb R^2`$. The input axes on the right are observations. Compare two points on either side of the first cell wall.
 
 ```python
-from particles.benchmark import make_policy
+from particles.vector.benchmark import make_policy
 
-fit2 = json.loads(Path("runs/regimes/d2/01.json").read_text())
+fit2 = json.loads(Path("runs/regimes/d2/01/result.json").read_text())
 policy = make_policy(fit2["policy"])
 assert fit2["choice"] == "raw"    # use the original model decoder
 x2 = np.array([[3.4, 0.], [3.5, 0.], [3., 5.]])
@@ -405,7 +407,7 @@ print(policy.decode(x2).round(3))  # same coordinates, now interpreted as observ
 
 Along the first axis the switch occurs at $`6.95/2=3.475`$. Moving the input only 0.1 across this wall changes the first signal coordinate by about 6.69. Bob averages plausible centers near the transition. The last column evaluates Bob at the **first** column to compare the functions on a common grid. To simulate a trial, add noise to the third column before calling Bob.
 
-Inside [`closest`](../particles/structured.py) the triangular lattice is represented as a rectangular grid with an even-sum constraint. Round in the two scaled coordinates. If the resulting integers have odd sum, change one coordinate by one grid unit. Choose the coordinate with the smallest increase in squared distance. This avoids searching a list of lattice points.
+Inside [`closest`](../particles/vector/structured.py) the triangular lattice is represented as a rectangular grid with an even-sum constraint. Round in the two scaled coordinates. If the resulting integers have odd sum, change one coordinate by one grid unit. Choose the coordinate with the smallest increase in squared distance. This avoids searching a list of lattice points.
 
 ```python
 unit, shifts, parity = policy.geometry
@@ -437,10 +439,10 @@ The first seven trials vary spacing. At the winning spacing the solver reuses th
 
 ### Fit Bob and inspect selection
 
-The [benchmark driver](../particles/benchmark.py) fits Alice’s parameters on 4,096 training pairs. The next 8,192 pairs fit the two coefficients multiplying the initial estimate and the observation. Here we replay the calibration using the same seed and verify the saved coefficients.
+The [benchmark driver](../particles/vector/benchmark.py) fits Alice’s parameters on 4,096 training pairs. The next 8,192 pairs fit the two coefficients multiplying the initial estimate and the observation. Here we replay the calibration using the same seed and verify the saved coefficients.
 
 ```python
-from particles.benchmark import sample, signals, refit
+from particles.vector.benchmark import sample, signals, refit
 
 calibration = sample(2, fit2["sigma"], fit2["k"], 13, fit2["seed"] + 1)
 values = signals(policy, calibration)
@@ -523,11 +525,11 @@ Apply each stored sender and decoder to its own coordinates.
 Use fresh integration draws or combine frozen held-out block estimates.
 ```
 
-The [implementation](../particles/compose.py) supports arbitrary integer $`d\ge2`$. This example reconstructs the mixed 16D controller from the saved runs. Run it from the repository root.
+The [implementation](../particles/vector/compose.py) supports arbitrary integer $`d\ge2`$. This example reconstructs the mixed 16D controller from the saved runs. Run it from the repository root.
 
 ```python
 import numpy as np
-from particles.compose import Team, archived, scalar_record
+from particles.vector.compose import Team, archived, scalar_record
 
 i = 19  # k = 0.2, sigma = 2
 team = Team(16, 0.2, 2, archived(i), scalar_record(i))
@@ -538,14 +540,14 @@ s = team.send(x)
 estimate = team.decode(s + rng.normal(size=s.shape))
 ```
 
-For a fresh fit, use `particles.compose.train(d, k, sigma)`. Supply a matching `scalar=` record to enable the additional atomic option. Repetition alone preserves expected cost per coordinate. It provides a scalable upper bound and leaves the gains from genuinely larger joint codes open.
+For a fresh fit, use `particles.vector.compose.train(d, k, sigma)`. Supply a matching `scalar=` record to enable the additional atomic option. Repetition alone preserves expected cost per coordinate. It provides a scalable upper bound and leaves the gains from genuinely larger joint codes open.
 
 ### Verify the block choice
 
-The menu in [`compose.py`](../particles/compose.py) prices each block using validation results. Multiplication by the width converts a per-coordinate cost into the total contribution. To see why this matters, compare the case above with the same menu after removing the atomic option.
+The menu in [`compose.py`](../particles/vector/compose.py) prices each block using validation results. Multiplication by the width converts a per-coordinate cost into the total contribution. To see why this matters, compare the case above with the same menu after removing the atomic option.
 
 ```python
-from particles.compose import estimate, partition, validation_prices
+from particles.vector.compose import estimate, partition, validation_prices
 
 records = archived(i)
 scalar = scalar_record(i)
@@ -649,7 +651,7 @@ python scripts/experiments.py paths --log tmp/paths.log
 | If the log shows… | Check next |
 |---|---|
 | A large drop after `MERGE` | Compare movement and estimation. A worse first-stage cost can be worthwhile if Bob’s error drops more. |
-| Many step halvings | Inspect the search direction, ordering constraints and decrease test in [`move.py`](../particles/move.py). |
+| Many step halvings | Inspect the search direction, ordering constraints and decrease test in [`move.py`](../particles/scalar/move.py). |
 | A rejected split | Compare the proposed batch with the next smaller one. The inclusion of a site must pay for the new estimation error. |
 | A different cost after `RESCORE` | Check which sender was scored. Tilting the cells changes the posterior. |
 | A linear fallback | Compare the validation mean plus its allowance to the analytic benchmark, then consult the threshold separately. |

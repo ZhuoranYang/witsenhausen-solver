@@ -12,17 +12,17 @@ Start with a dense discrete law, fit local lines and merge adjacent pieces. The 
 
 | $`k`$ | Training sites | Affine pieces | Cost per coordinate | Grid difference |
 |---:|---:|---:|---:|---:|
-| 0.1 | 4,095 | [159](../runs/refined-affine/k0.10-from4095-n80.json) | 0.052319619095 | 1.71e−11 |
-| 0.2 | 35,999 | [143](../runs/refined-affine/k0.20-from35999-n72.json) | 0.166922310096 | 4.24e−12 |
-| 0.3 | 4,095 | [719](../runs/refined-affine/k0.30-from4095-n360.json) | 0.314845326691 | 5.90e−13 |
-| 0.4 | 9,216 | [720](../runs/refined-affine/k0.40-from9216-n360.json) | 0.477670954732 | 1.79e−14 |
-| 0.5 | 9,216 | [720](../runs/refined-affine/k0.50-from9216-n360.json) | 0.640991185341 | 7.77e−16 |
+| 0.1 | 4,095 | [159](../runs/precision/k0.10-from4095-n80/refined-affine.json) | 0.052319619095 | 1.71e−11 |
+| 0.2 | 35,999 | [143](../runs/precision/k0.20-from35999-n72/refined-affine.json) | 0.166922310096 | 4.24e−12 |
+| 0.3 | 4,095 | [719](../runs/precision/k0.30-from4095-n360/refined-affine.json) | 0.314845326691 | 5.90e−13 |
+| 0.4 | 9,216 | [720](../runs/precision/k0.40-from9216-n360/refined-affine.json) | 0.477670954732 | 1.79e−14 |
+| 0.5 | 9,216 | [720](../runs/precision/k0.50-from9216-n360/refined-affine.json) | 0.640991185341 | 7.77e−16 |
 
-These are selected budgets. The [complete search log](../runs/logs/controllers.log) records both initializations and the final coefficient checks. The [precision run](../scripts/rerun.py) regenerated 92 files byte for byte and evaluated eight exported controllers. See the [raw numerical checks](../runs/reproduction.json) and [ablation](ablation.md).
+These are selected budgets. The [complete search log](../runs/logs/controllers.log) records both initializations and the final coefficient checks. The [precision run](../scripts/rerun.py) regenerated 92 files byte for byte and evaluated eight exported controllers. See the [raw numerical checks](../runs/precision/reproduction.json) and [ablation](ablation.md).
 
 ### How the scalar check works
 
-The [local evaluator](../particles/quadrature.py) splits the input at every cut, integrates the Gaussian source on each interval and reflects the positive half. For each observation it evaluates the Gaussian likelihoods of the resulting signals and computes their weighted mean. The residual variance is integrated directly around that mean to avoid subtracting two large second moments.
+The [local evaluator](../particles/scalar/quadrature.py) splits the input at every cut, integrates the Gaussian source on each interval and reflects the positive half. For each observation it evaluates the Gaussian likelihoods of the resulting signals and computes their weighted mean. The residual variance is integrated directly around that mean to avoid subtracting two large second moments.
 
 The two runs use 8 and 12 Gauss–Legendre nodes per panel, with observation steps 0.125 and 0.0625. Input tails are truncated at 12 source standard deviations. The observation window extends 12 noise standard deviations beyond the outermost quadrature signal. The finer grid supplies the cost. The selection allowance is the larger of the grid difference and 128 times machine epsilon times the cost. These choices are intended for the tabulated controllers. Neither grid comparison nor rounding establishes a certified optimum.
 
@@ -116,7 +116,7 @@ At $`k=0.2,\ \sigma=2`$, the 5D code costs about 0.10972 per coordinate. The dir
 
 We checked the two mixed policies again on [262,144 fresh Gaussian vectors](../runs/regimes/check_composition.json). Both policies saw the same source and noise draws. The costs were 0.112112 and 0.111186 respectively. The saving was **0.000926 with paired SE 0.000158**, estimated from 32 independent batches. This independent check supports the direction of the improvement for this setting.
 
-The scalar option improved 172 of the 1,449 estimated costs by more than $`10^{-12}`$. None worsened by that amount. Among the 819 below-threshold comparisons, the number beating linear rose from 567 to 630. At $`k=0.2,\ \sigma=1`$ every vector-only search chose linear. The [atomic scalar rule](../runs/regimes/scalar/16.json) costs 0.0384591251 versus 0.0384593409 for linear, so applying it independently improves all 63 dimensions. These are related comparisons on the same data. The extension was motivated by the first sweep and should be tested again on new settings.
+The scalar option improved 172 of the 1,449 estimated costs by more than $`10^{-12}`$. None worsened by that amount. Among the 819 below-threshold comparisons, the number beating linear rose from 567 to 630. At $`k=0.2,\ \sigma=1`$ every vector-only search chose linear. The [atomic scalar rule](../runs/regimes/scalar/16/result.json) costs 0.0384591251 versus 0.0384593409 for linear, so applying it independently improves all 63 dimensions. These are related comparisons on the same data. The extension was motivated by the first sweep and should be tested again on new settings.
 
 ## How the numbers were obtained
 
@@ -130,4 +130,4 @@ The scalar option improved 172 of the 1,449 estimated costs by more than $`10^{-
 
 In the [CSV](../runs/regimes/results.csv), `raw` and `refit` mean atomic and compressed costs in 1D, original and calibrated decoder costs in vectors. The `tangent` column applies only to 1D. Sender errors compare those candidate maps with the stored minimizing linear gain, before selection. `scalar_error` belongs to the best numerical scalar candidate even if the exact linear rule wins. `test_se` describes the selected vector score. `paired_se` measures uncertainty in the difference between decoders evaluated on the same inputs. `source` links each row to its raw record relative to the CSV directory. For repeated policies, the record’s top-level dimension is the fitted width and `test.d` is the deployed dimension.
 
-The [scalar sweep](../scripts/scalar_regimes.py), [vector search](../particles/benchmark.py), [block comparison](../particles/compose.py) and [figure script](../scripts/regime_report.py) reproduce these tables and plots from the [setup instructions](README.md#reproduce). All nonanalytic costs are numerical estimates for feasible controllers. This study supplies no new certified lower bound or global nonlinear optimality proof.
+The [scalar sweep](../scripts/scalar_regimes.py), [vector search](../particles/vector/benchmark.py), [block comparison](../particles/vector/compose.py) and [figure script](../scripts/regime_report.py) reproduce these tables and plots from the [setup instructions](README.md#reproduce). All nonanalytic costs are numerical estimates for feasible controllers. This study supplies no new certified lower bound or global nonlinear optimality proof.

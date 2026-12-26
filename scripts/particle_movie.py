@@ -15,7 +15,7 @@ from matplotlib.patches import FancyArrowPatch
 import numpy as np
 from PIL import Image
 
-from particles.model import posterior
+from particles.scalar.model import posterior
 
 OUT = Path("docs/figures")
 PAPER, INK, MUTED, GREEN, CLAY, BLUE = (
@@ -266,7 +266,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--latex", action="store_true")
     args = parser.parse_args()
-    history = json.loads(Path("runs/trace/k0.20-n360.json").read_text())["history"]
+    history = json.loads(Path("runs/precision/k0.20-n360/trace.json").read_text())[
+        "history"
+    ]
     cartoons(history)
     frames, durations = [], []
     for stage, (indices, title, _, _) in enumerate(STEPS):

@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from particles.hierarchy import HierarchicalPolicy, SLOPES, centers, decode
-from particles.law import baseline
+from particles.vector.hierarchy import HierarchicalPolicy, SLOPES, centers, decode
+from particles.vector.law import baseline
 
 
 def test_shift_factorization():

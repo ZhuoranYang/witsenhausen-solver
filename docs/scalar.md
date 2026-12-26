@@ -79,7 +79,7 @@ m_i=\mathbb E[X\mid I_i]
 =\frac{\sigma}{w_i}\bigl[\phi(b_{i-1}/\sigma)-\phi(b_i/\sigma)\bigr].
 ```
 
-[The implementation](../particles/model.py) stores only $`X\geq0`$, evaluates upper-tail differences, and reflects each contribution. The centered case pins $`s_1=0`$ on the stored half and combines its two reflected masses. The jump case starts at $`s_1\gt 0`$. Both are odd up to the single point zero. Odd symmetry is a search restriction.
+[The implementation](../particles/scalar/model.py) stores only $`X\geq0`$, evaluates upper-tail differences, and reflects each contribution. The centered case pins $`s_1=0`$ on the stored half and combines its two reflected masses. The jump case starts at $`s_1\gt 0`$. Both are odd up to the single point zero. Odd symmetry is a search restriction.
 
 ```math
 h_Q(y)=\frac{\sum_j w_j s_j \phi(y-s_j)}{\sum_j w_j\phi(y-s_j)},\qquad
@@ -111,15 +111,15 @@ A risky letter receives a smaller interval. Equality of the two costs is the fin
 
 ### Numerical relaxation
 
-[The move routine](../particles/move.py) interleaves sites and cuts. It uses the ordinary gradient in these coordinates, removing the common reflection factor on the stored half. Define $`L_i=\max(2K,2K+H(s_i))`$. The tridiagonal approximation uses site diagonal $`w_iL_i`$, cut diagonal $`2Kp_X(b_i)\Delta s_i`$, and cross entries $`2Kp_X(b_i)(m_i-b_i)`$ and $`2Kp_X(b_i)(b_i-m_{i+1})`$ around that cut. These are the frozen-Bob entries at stationarity with a curvature floor. The pinned coordinate has zero gradient and no coupling.
+[The move routine](../particles/scalar/move.py) interleaves sites and cuts. It uses the ordinary gradient in these coordinates, removing the common reflection factor on the stored half. Define $`L_i=\max(2K,2K+H(s_i))`$. The tridiagonal approximation uses site diagonal $`w_iL_i`$, cut diagonal $`2Kp_X(b_i)\Delta s_i`$, and cross entries $`2Kp_X(b_i)(m_i-b_i)`$ and $`2Kp_X(b_i)(b_i-m_{i+1})`$ around that cut. These are the frozen-Bob entries at stationarity with a curvature floor. The pinned coordinate has zero gradient and no coupling.
 
 The code scales by the diagonal, increases damping if factorization fails, and applies six-pair L-BFGS acceleration. It halves a unit step until the sites and cuts remain ordered, the tail guards pass, and the recomputed cost satisfies Armijo decrease with coefficient $`2\times10^{-4}`$ in the code's gradient convention. It stops on a tiny predicted decrease, failed backtracking after clearing memory, or an iteration cap. Memory resets after each change of support.
 
-[Energy evaluation](../particles/energy.py) uses direct quadrature below 48 nonnegative sites. Larger laws use a 12-node interpolation stencil for translated kernels and grid spacing $`1/16`$. The final atomic check sums the original mixture directly at spacing $`0.04`$ out to 12 noise standard deviations past the largest site. Agreement is a numerical check. It supplies no rigorous quadrature enclosure.
+[Energy evaluation](../particles/scalar/energy.py) uses direct quadrature below 48 nonnegative sites. Larger laws use a 12-node interpolation stencil for translated kernels and grid spacing $`1/16`$. The final atomic check sums the original mixture directly at spacing $`0.04`$ out to 12 noise standard deviations past the largest site. Agreement is a numerical check. It supplies no rigorous quadrature enclosure.
 
 ## 3. When to merge, move, or split
 
-[Support adaptation](../particles/adapt.py) addresses two different failures. A poor spacing between groups makes letters hard to distinguish. Once groups are separated, a flat approximation within each group still costs Alice extra movement.
+[Support adaptation](../particles/scalar/adapt.py) addresses two different failures. A poor spacing between groups makes letters hard to distinguish. Once groups are separated, a flat approximation within each group still costs Alice extra movement.
 
 **Group removal.** Consecutive stored sites separated by at most one noise standard deviation form a group. For each pair of neighboring groups, pool all their letters at the mass-weighted mean, pinning the origin if included. Eliminate the internal cuts and reflect. Choose the largest measured decrease. This can be a large, discontinuous change in the law.
 
@@ -179,7 +179,7 @@ The same schedule produces different group counts at different prices. The next 
 
 ## 4. What to deploy at a fixed budget
 
-There are four outputs. The atomic law and its uncompressed tangents use the same cuts. The two compressed outputs start **independently** from dense atoms. Their implementation is in [compress.py](../particles/compress.py).
+There are four outputs. The atomic law and its uncompressed tangents use the same cuts. The two compressed outputs start **independently** from dense atoms. Their implementation is in [compress.py](../particles/scalar/compress.py).
 
 * **Atomic** sends $`s_i`$ throughout the cell.
 * **Tangent** sends $`g_i(x)=s_i+\alpha_i(x-m_i)`$, or $`\alpha_i x`$ on the pinned half-cell.

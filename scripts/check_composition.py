@@ -2,9 +2,9 @@
 
 import numpy as np
 
-from particles.benchmark import OUT
-from particles.compose import Team, archived, scalar_record
-from particles.report import save
+from particles.vector.benchmark import OUT
+from particles.vector.compose import Team, archived, scalar_record
+from particles.records.storage import save
 
 
 def check(seed=9217021, batches=32, size=8192):
