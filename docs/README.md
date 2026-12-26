@@ -21,7 +21,7 @@ In the classical problem the input has standard deviation 5, the noise has stand
 
 Applying the scalar controller twice would still cost 0.166922 per coordinate. The joint 2D policy lowers that cost by about **9%**. Both movement and estimation improve. The 2D and 3D numbers are costs of specific controllers. The minimum possible cost in each dimension remains unknown.
 
-**What does SE mean?** Freeze Alice and Bob. Estimate their average cost eight times using independent scrambles of the integration points. The standard error (SE) is the sample standard deviation of those eight estimates divided by the square root of eight. In the [2D run](../runs/regimes/d2/01.json), the estimates range from 0.151020 to 0.153006. Their average is 0.151912 with SE 0.000236. This measures how accurately we evaluated this pair. A better design could still cost much less. [See the eight test estimates](../runs/logs/demo.log) or [compare independent simulations](results.md#checking-the-vector-costs).
+**Integration standard error (SE)** measures how much the estimated average cost would vary if we repeated the numerical integration with the same controller. Freeze Alice and Bob. Estimate their average cost eight times using independent scrambles of the integration points. The standard error (SE) is the sample standard deviation of those eight estimates divided by the square root of eight. In the [2D run](../runs/regimes/d2/01.json), the estimates range from 0.151020 to 0.153006. Their average is 0.151912 with SE 0.000236. The SE does not bound how much a better controller could save. [Calculate it in Python](algorithm.md#what-integration-se-measures), [see the eight test estimates](../runs/logs/demo.log) or [compare independent simulations](results.md#checking-the-vector-costs).
 
 ### Read the controllers
 
@@ -42,6 +42,14 @@ The two inputs lie on the floor of each plot. The height shows one output. Read 
 A **particle** is a possible signal. Its weight is the probability that Alice sends it. For a given collection of particles and weights, optimal transport tells Alice how to assign inputs with the least movement. Bob averages the possible signals, weighting each by how well it explains his noisy observation. We can now score a proposed change to the particles.
 
 ### Move, merge and split
+
+![Animation of the six stages of a scalar particle run, with the measured signal map, decoder and cost](figures/particle-flow.gif)
+
+The animation uses 32 snapshots from the [recorded 719-site run](../runs/trace/k0.20-n360.json). The green segments are Alice’s signal levels. The orange curve is Bob’s posterior mean. The step counter skips intermediate updates. The horizontal window shows the center of the map, while the tail panel shows what happens outside it.
+
+![Before and after cartoons of the first merge and one split in the same run](figures/merge-split.png)
+
+**Why do both?** Merging separates groups that noise makes hard to distinguish. Splitting later gives Alice finer control inside each remaining group. At step 82 two new letters differ by only 0.107. Bob can treat them almost alike while Alice saves a little movement. [Follow the same operations in Python](algorithm.md#change-the-number-of-particles).
 
 ![Real accepted iterates in 1D, 2D and 3D with the training cost at each step](figures/particle-paths.png)
 
@@ -116,7 +124,7 @@ The terminal and log show the same progress. The default interval prints every t
 | [Five scalar controllers](../runs/logs/controllers.log) | Follow each merge, tail insertion and split through compression, cut refinement and a new posterior evaluation. Each MATCH line checks the actual exported coefficients. |
 | [Free particles in 2D and 3D](../runs/logs/paths.log) | Compare fixed and moving cell walls, then inspect the five candidate displacements before the split. |
 
-Rebuild the interactive mesh with `python -m scripts.mesh`. The optional [browser check](../scripts/check_mesh.py) uses Playwright and Chrome or Chromium to refresh its static preview.
+Rebuild the animation and cartoons with `python -m scripts.particle_movie --latex` using TeX Live and `dvipng`. Omit `--latex` to use Matplotlib’s built-in equation renderer. Rebuild the interactive mesh with `python -m scripts.mesh`. The optional [browser check](../scripts/check_mesh.py) uses Playwright and Chrome or Chromium to refresh its static preview.
 
 ## Further reading
 
