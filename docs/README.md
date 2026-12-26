@@ -93,6 +93,8 @@ We withheld the optimal linear controller and the theorem label during training.
 
 The full algorithm also tries a learned one-cell merge. It matched the linear cost in **90 of 90** evaluations where linear is optimal. In the other 117 evaluations the direct fit beat linear 78 times, matched it 36 times and lost three times. Allowing smaller learned blocks raised the count to 89 improvements with 28 matches. The 32D and 64D direct evaluations reuse 16D fits.
 
+A [separate tail experiment](tails.md) gives an explicit nonlinear policy beating the best linear cost in **all 28 remaining matches**. It uses the exact linear gains and changes the rule on a rare event. The guaranteed savings are too small to resolve in the table. [Policies and verification](../runs/tails/README.md)
+
 ![Linear and particle cost comparisons for 23 settings in nine dimensions](../runs/blind/comparison.png)
 
 [All 207 comparisons with theorem labels](../runs/blind/README.md) · [What the algorithm learned and where it failed](blind.md) · [Full precision CSV](../runs/blind/results.csv)

@@ -37,7 +37,7 @@ G(x,s)=\nabla_s C(x,s)=2K(s-x)+\mathbb E[2e+Z\lVert e\rVert^2].
 
 At an unrestricted team optimum Alice must choose a global minimizer of $`C(x,\cdot)`$ almost everywhere. A local interior minimizer satisfies $`G=0`$. Multiple roots can be maxima or more expensive local minima. That distinction is why a small stationarity residual by itself cannot prove optimality.
 
-## Zhang — solve the smooth pieces and match their ends
+## Zhang — solve the smooth pieces and match costs at switches
 
 [The released fit routine](https://github.com/kzhang66/kzhang66.github.io/blob/master/assets/Witsenhausen-Counterexample/code/fit_costs/solver/collocation.py#L14-L69) takes a scalar branch count $`B`$, degree $`D`$, a finite endpoint $`T`$, an initialization and a symmetry choice. On $`[0,T]`$ let $`0=b_0\lt \cdots\lt b_B=T`$. On branch $`j`$ write
 
@@ -194,6 +194,8 @@ More generally, if a parameter $`\theta`$ changes Bob or the fitted branches, di
 \frac{dx}{d\theta}\cdot\frac{\nabla_x F_{ij}}{\lVert\nabla_x F_{ij}\rVert}
 =-\frac{\partial_\theta F_{ij}}{\lVert\nabla_x F_{ij}\rVert}.
 ```
+
+For an explicit 2D policy with a circular switch, see the [radial tail experiment](tails.md). It prescribes a jump and verifies a cost improvement. It leaves the optimal boundary unknown.
 
 A direct generalization of scalar collocation would have to enforce indifference across the interface and integrate each branch over its changing region. **An explicit surface mesh is optional.** One alternative is to evaluate several local branches at each integration point, choose the cheapest, and rebuild Bob. The active regions then change implicitly. This is a proposed hybrid, separate from the released Zhang code and from our current vector experiments.
 

@@ -4,6 +4,7 @@
 
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
+| Verify the 28 tail improvements | [Search and interval bound](vector/tails.py) | [Experiment](../scripts/tails.py) and [derivation](../docs/tails.md) |
 | Learn without a linear benchmark | [`experiments/blind.py`](experiments/blind.py) | [Independent local fits](scalar/polish.py) and [shared merge](merge.py) |
 | Refine the five scalar fits | [`experiments/precision.py`](experiments/precision.py) | [Branch and switch updates](scalar/branches.py) |
 | Trace one scalar update | [`scalar/adapt.py`](scalar/adapt.py) · `solve` | [Gaussian law](scalar/model.py) → [posterior and gradients](scalar/energy.py) → [joint site and cut motion](scalar/move.py) |
