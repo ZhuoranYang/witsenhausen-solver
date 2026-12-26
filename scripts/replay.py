@@ -15,7 +15,7 @@ for path in sorted((ROOT / "runs/trace").glob("*-n360.json")):
             if i + 1 < len(h) and h[i + 1]["operation"] == "move":
                 keep.add(i + 1)
     data[f"{d['k']:.1f}"] = [dict(**h[i], step=i) for i in sorted(keep)]
-src = (ROOT / "web/replay.html").read_text()
+src = (ROOT / "scripts/replay.html.in").read_text()
 (ROOT / "docs/replay.html").write_text(
     src.replace("__TRACE__", json.dumps(data, separators=(",", ":")))
 )

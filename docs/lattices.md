@@ -1,6 +1,6 @@
 # How far can lattice particles take us?
 
-[Home](../README.md) · [Free particles](vector.md) · [Derivations](comparison.md) · [Saved policies and scores](../runs/structured)
+[Home](README.md) · [Free particles](vector.md) · [Derivations](comparison.md) · [Saved policies and scores](../runs/structured)
 
 **Start with a triangular lattice in 2D. Its nearest-point regions are hexagons.** There are two ways to build on this idea. For a small fixed alphabet we can move each site independently. For a large alphabet we can apply the same local refinement inside every cell. The experiments below separate these approaches.
 
@@ -170,7 +170,7 @@ A useful next experiment is to fit different local gains on symmetry classes of 
 
 ## Reproduce
 
-Use the [repository setup](../README.md#reproduce), then run from the root. The block audit depends on saved outputs from the sweep. All scripts write local files.
+Use the [repository setup](README.md#reproduce), then run from the root. The block audit depends on saved outputs from the sweep. All scripts write local files.
 
 ```sh
 python -m particles.planar

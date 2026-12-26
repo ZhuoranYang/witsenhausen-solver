@@ -1,6 +1,6 @@
 # One decision problem, three numerical methods
 
-[Home](../README.md) · [Our complete algorithm](algorithm.md) · [Scalar controls](ablation.md) · [Vector experiments](vector.md)
+[Home](README.md) · [Our complete algorithm](scalar.md) · [Scalar controls](ablation.md) · [Vector experiments](vector.md)
 
 **What is a switch?** Fix Bob's decoder. For some inputs Alice may prefer to move the state toward the origin. For others she may prefer to send a larger, easier-to-recognize signal. At a switch these two plans cost exactly the same. The set of inputs where this happens lives in Alice's **source space**. Bob need never see the boundary.
 
@@ -29,7 +29,7 @@ R(s)=\int\lVert s-h_Q(y)\rVert^2\phi_d(y-s)\,dy,\qquad
 C(x,s)=K\lVert x-s\rVert^2+R(s).
 $$
 
-The dependence of $R$ on the current law matters. It changes after each policy update. For a first variation we can freeze Bob by the [conditional-mean identity](algorithm.md#1-from-a-team-to-a-law). With $e=s-h_Q(s+Z)$,
+The dependence of $R$ on the current law matters. It changes after each policy update. For a first variation we can freeze Bob by the [conditional-mean identity](scalar.md#1-from-a-team-to-a-law). With $e=s-h_Q(s+Z)$,
 
 $$
 G(x,s)=\nabla_s C(x,s)=2K(s-x)+\mathbb E[2e+Z\lVert e\rVert^2].
@@ -132,7 +132,7 @@ Select by atomic cost and verify by direct Gaussian sums
 Optionally compress local affine approximations and evaluate the actual export
 ```
 
-The [full algorithm](algorithm.md) gives the priority formula and stopping rules. In vectors we currently use a damped joint fixed-point update for sites and power offsets. That version is particularly close to Zhu's generalized Lloyd proposal. Our [experiments](vector.md) isolate the assignment correction within our own solver. They do not benchmark Zhu's software.
+The [full algorithm](scalar.md) gives the priority formula and stopping rules. In vectors we currently use a damped joint fixed-point update for sites and power offsets. That version is particularly close to Zhu's generalized Lloyd proposal. Our [experiments](vector.md) isolate the assignment correction within our own solver. They do not benchmark Zhu's software.
 
 **Another shared equation.** Differentiating $G(x,f(x))=0$ on a regular scalar branch gives $(2K+R''(f(x))) f'(x)=2K$. The leading cost of perturbing that branch with Bob fixed is weighted by
 

@@ -83,6 +83,7 @@ def solve(
     trace=True,
     *,
     grow_tail=True,
+    tail_budget=None,
     rebalance=True,
     adaptive=True,
 ):
@@ -131,6 +132,7 @@ def solve(
             state, e, params = found
             record(state, e, "merge", **params)
     state, e = moves(state, 80)
+    births = 0
     while len(state.s) < half:
         if merge:
             found = best(merges(state, e))
@@ -139,12 +141,13 @@ def solve(
                 record(state, e, "merge", **params)
                 state, e = moves(state, 55)
                 continue
-        if not grow_tail:
+        if not grow_tail or (tail_budget is not None and births >= tail_budget):
             break
         found = best(tails(model, state))
         if not found:
             break
         state, e, params = found
+        births += 1
         record(state, e, "tail", **params)
         state, e = moves(state, 55)
     while len(state.s) < half:

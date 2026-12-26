@@ -1,219 +1,212 @@
-# How the scalar particle solver works
+# Designing a signal that survives noise
 
-[Home](../README.md) · [Ablations](ablation.md) · [Vector extension](vector.md) · [Replay](replay.html)
+[Guide](README.md) · [Results](results.md) · [Detailed scalar derivation](scalar.md) · [Comparison with Zhu and Zhang](comparison.md)
 
-**The search variable is a distribution.** Think of Alice as designing a noisy alphabet. Each letter costs something to reach from her input. Letters too close together confuse Bob. A particle is a letter, its weight is its probability of use, and its input interval tells Alice when to send it. The solver can remove an entire group of letters, open a distant group, or spend extra letters within a group. A separate export step can replace many nearby letters by a single sloping line.
+Alice knows the initial state $X$. Bob observes the state **after** Alice has changed it, through a noisy sensor. They agree on both rules before the experiment. Bob knows Alice’s rule, but he never sees her realized action. They want the final state $S-h(Y)$ to be small.
 
-## Comparison with Zhang
+$$
+X\sim N(0,\sigma^2 I_d),\qquad S=T(X),\qquad
+Y=S+Z,\qquad Z\sim N(0,I_d),\quad Z\perp X.
+$$
 
-The two searches solve related first-order equations in different coordinates. The comparison below concerns the public controller generator in [Astra and Zhang's project](https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample), specifically [generation settings](https://github.com/kzhang66/kzhang66.github.io/blob/master/assets/Witsenhausen-Counterexample/code/fit_costs/solver/generate.py) and [the collocation and projection code](https://github.com/kzhang66/kzhang66.github.io/blob/master/assets/Witsenhausen-Counterexample/code/fit_costs/solver/collocation.py). Their separate global verification argument is outside this comparison.
+Write $K=k^2$. The price of writing a clearer signal competes with the cost of decoding it. We report loss per coordinate throughout.
 
-| Question | Zhang's released scalar generator | This solver |
-|---|---|---|
-| What is stored during search? | Values on Chebyshev nodes of smooth branches and switch locations | Ordered output sites and ordered source cuts |
-| Where do jumps come from? | Supply a branch configuration and solve for its switches | Try two odd symmetries, merge groups and propose new sites. Gaps emerge in the finite law |
-| What drives an update? | Root solving for branch stationarity and matching across switches | Preconditioned energy descent plus discrete proposals, with a new posterior at each trial |
-| How is the export fitted? | Weighted spline projection within smooth branches | Optional local lines and adjacent weighted regressions with movable cuts. Neighboring lines can differ at a cut |
-| What does it establish? | A controller construction, complemented by separate proof work | Numerical upper-bound candidates only |
+$$
+J(T,h)=\frac{1}{d}\mathbb E\left[K\|S-X\|^2+\|S-h(Y)\|^2\right].
+$$
 
-Zhang's Chebyshev nodes represent a smooth function efficiently on each branch. Our kernel interpolation accelerates Gaussian sums. Our final affine pieces **are** degree-one polynomials. The approximation objectives even agree locally, as derived below. We have no head-to-head runtime or reliability study.
+Imagine rounding to multiples of six. For most noise draws, Bob can see which multiple Alice used. At a midpoint he might confuse two distant values. A small slope within each rounding cell saves Alice some movement while making Bob’s job harder. That tradeoff explains why we start with discrete particles and then test local slopes.
 
-The closest antecedent for the particle search is [Zhu, Remarks 4.12–4.13](https://arxiv.org/pdf/2609.18992v2#page=46), including finite levels and splitting. [Section 6](https://arxiv.org/pdf/2609.18992v2#page=64) also discusses vector geometry. The particular combination of group removal, tail growth, redistribution and compression is what the experiments below evaluate. The finite-level equations and the vector geometry have prior art.
+## From a pair of rules to a distribution
 
-## Workflow
+Let $P$ be the law of $X$ and $Q$ the law of $S$. Squared error makes Bob’s problem an orthogonal projection. Set $h_Q(y)=\mathbb E[S\mid Y=y]$. Expanding the square gives
+
+$$
+\mathbb E\|S-h(Y)\|^2
+=\underbrace{\mathbb E\|S-h_Q(Y)\|^2}_{M(Q)}
++\mathbb E\|h_Q(Y)-h(Y)\|^2 .
+$$
+
+The cross term vanishes because the residual has conditional mean zero. For $T(x)=ax$, dividing Bob’s estimate by $a$ would target the original state. The quantity Bob needs to cancel is $S$ itself.
+
+For a fixed $Q$ with finite second moment, all senders inducing it give Bob the same joint law of $(S,Y)$. Alice can therefore minimize movement separately. The Gaussian source has a density, so quadratic optimal transport attains the minimum by a map. This gives the reduction in [Wu and Verdú](https://www.stat.yale.edu/~yw562/reprints/wasswitz.cdc11.pdf) and the measure formulation in [Zhu](https://arxiv.org/abs/2609.18992).
+
+$$
+\inf_{T,h}J=\frac1d\inf_Q\left[K W_2^2(P,Q)+M(Q)\right],
+\qquad
+h_Q(y)=\frac{\int s\,e^{-\|y-s\|^2/2}\,dQ(s)}
+{\int e^{-\|y-s\|^2/2}\,dQ(s)} .
+$$
+
+The two terms pull in different directions. Mixing two transport plans gives convexity of the transport cost in $Q$. For a fixed decoder its risk is linear in $Q$, so the infimum over decoders is concave. This reduction still leaves a nonconvex search. It also gives a practical way to check an approximation. Any error in Bob’s posterior adds exactly the squared discrepancy above.
 
 ```mermaid
 flowchart TD
-    A["Gaussian source, noise, k, half budget"] --> B["Run each odd configuration"]
-    B --> C["Merge whole groups while cost falls"]
-    C --> D["Relax sites and source cuts"]
-    D --> E{"Room and an improving group merge or distant birth?"}
-    E -->|Yes| F["Take merge first, otherwise best distant birth"]
-    F --> D
-    E -->|No| G["Split high-priority cells in batches and relax"]
-    G --> H["Redistribute at fixed count and relax"]
-    H --> I["Choose lower atomic cost across starts and check by direct sums"]
-    I --> J["Export atoms or local tangent lines"]
-    I --> K["Flat merge, resplit and relax"]
-    I --> L["Merge local line moments and refine shared cuts"]
-    J --> M["Evaluate actual export with a new decoder"]
-    K --> M
-    L --> M
+    A["Choose k, σ and dimension"] --> B["Solve the linear reference"]
+    A --> C{"Which representation fits?"}
+    C --> D["1D • sorted sites and cuts"]
+    C --> E["Small blocks • sites or lattice cells"]
+    C --> F["Large vectors • shared 16D code and smaller blocks"]
+    D --> G["Move, merge and split · fit local slopes"]
+    E --> H["Tune spacing and slopes · calibrate Bob"]
+    F --> H
+    G --> I["Compare policies with the linear reference"]
+    H --> I
+    B --> I
+    I --> J["For blocks, choose a partition using validation costs"]
+    I --> K["Evaluate the scalar export"]
+    J --> L["Report held-out cost per coordinate"]
 ```
 
-![Evolution of the signal law and the noisy observations](figures/signal-law.png)
+## One dimension
 
-## 1. From a team to a law
+For ordered sites $s_i$ with masses $p_i$, Alice uses $T=F_Q^{-1}\circ F_P$. Equivalently the cut $t_i$ satisfies $F_P(t_i)=\sum_{j\le i}p_j$. Sorting solves the transport problem exactly, even when a whole interval moves to one site. We optimize cuts directly so every valid iterate already gives a sender.
 
-Let $X\sim N(0,\sigma^2)$ and $Z\sim N(0,1)$ be independent. Alice sees $X$, picks $S=f(X)$ and pays for $S-X$. Bob observes only $Y=S+Z$ and applies $h(Y)$ to leave a small residual $S-h(Y)$. Both know the policy. For $K=k^2>0$ their cost is
-
-$$
-J(f,h)=K\,\mathbb E (X-S)^2+\mathbb E (S-h(Y))^2.
-$$
-
-Bob estimates $S$ because it is the quantity in the second square. Writing $h_Q(y)=\mathbb E[S\mid Y=y]$ for $S\sim Q$, the second term equals $M(Q)+\mathbb E(h_Q(Y)-h(Y))^2$, where $M$ is the minimum mean square error. This follows by conditioning the cross term on $Y$.
-
-For fixed $Q$, changing who sends each letter leaves $M(Q)$ unchanged. A crossed assignment of $x_1<x_2$ to $s_2>s_1$ wastes $2(x_2-x_1)(s_2-s_1)$ in total squared distance. Sorting gives the quantile map $f(x)=F_Q^{-1}(F_X(x))$. This yields the [Wu–Verdú transport formulation](https://www.stat.yale.edu/~yw562/reprints/wasswitz.cdc11.pdf)
+Let $R(s)=\mathbb E_Z[(s-h_Q(s+Z))^2]$ with the current decoder frozen. Bob is optimal at the current law. A first-order change in his rule contributes zero by the projection identity. Hence a site has transport gradient
 
 $$
-\inf_{Q\in\mathcal P_2(\mathbb R)}\mathcal J(Q),\qquad
-\mathcal J(Q)=K W_2^2(P_X,Q)+M(Q).
+\frac{1}{p_i}\frac{\partial (dJ)}{\partial s_i}
+=2K(s_i-\mathbb E[X\mid t_{i-1}<X<t_i])+R'(s_i).
 $$
 
-For fixed $h$ write $R_h(s)=\mathbb E_Z (s-h(s+Z))^2$. The identity for Bob implies
+The mass division is the Wasserstein scaling. Moving a site by $\delta$ costs $p_i\delta^2$ in squared transport distance. Moving a cut changes the two masses instead. An interior stationary cut makes the adjacent actions equally expensive at that input.
 
 $$
-M(Q')-M(Q)=\int R_{h_Q}\,d(Q'-Q)
--\mathbb E_{Q',Z}\bigl(h_{Q'}(S+Z)-h_Q(S+Z)\bigr)^2.
+t_i=\frac{s_i+s_{i+1}}2+\frac{R(s_{i+1})-R(s_i)}{2K(s_{i+1}-s_i)} .
 $$
-
-Freezing Bob gives an upper model tight at $Q$. At smooth finite configurations its first derivative is exact. It overstates the new cost by the amount Bob can gain by adapting. Also $M$ is an infimum of linear functionals of $Q$, hence concave in mixture weights. The transport term is convex in those weights. Global convexity does not follow.
-
-## 2. Coordinates and gradients
-
-Use full-line notation $Q=\sum_i w_i\delta_{s_i}$ with strictly increasing sites. Alice sends $s_i$ on $I_i=(b_{i-1},b_i]$ with infinite outer endpoints. For standard normal density $\phi$ and CDF $\Phi$,
-
-$$
-w_i=\Phi(b_i/\sigma)-\Phi(b_{i-1}/\sigma),\quad
-m_i=\mathbb E[X\mid I_i]
-=\frac{\sigma}{w_i}\bigl[\phi(b_{i-1}/\sigma)-\phi(b_i/\sigma)\bigr].
-$$
-
-[The implementation](../particles/model.py) stores only $X\geq0$, evaluates upper-tail differences, and reflects each contribution. The centered case pins $s_1=0$ on the stored half and combines its two reflected masses. The jump case starts at $s_1>0$. Both are odd up to the single point zero. Odd symmetry is a search restriction.
-
-$$
-h_Q(y)=\frac{\sum_j w_j s_j \phi(y-s_j)}{\sum_j w_j\phi(y-s_j)},\qquad
-\mathcal J=K\left(\sigma^2+\sum_i w_i(s_i^2-2s_i m_i)\right)+\sum_i w_iR_{h_Q}(s_i).
-$$
-
-Set $R=R_{h_Q}$ and hold the function $h_Q$ fixed. To see the derivatives, write $R(s)=\int (s-h_Q(y))^2\phi(y-s)\,dy$. Differentiating the kernel once multiplies it by $y-s$, twice by $(y-s)^2-1$. Substituting $e=s-h_Q(s+Z)$ **after** differentiation gives
-
-$$
-D(s)=R'(s)=\mathbb E[2e+Ze^2],\qquad
-H(s)=R''(s)=\mathbb E[2+4Ze+(Z^2-1)e^2].
-$$
-
-**Move a letter.** With cuts fixed, an ordered perturbation costs $\sum_i w_i(ds_i)^2$ in squared Wasserstein distance. Dividing the ordinary site derivative by $w_i$ gives the restricted transport gradient
-
-$$
-g_i=2K(s_i-m_i)+D(s_i).
-$$
-
-**Move a boundary.** Increasing $b_i$ transfers an infinitesimal strip from the right cell to the left. Write $C_i(x)=K(x-s_i)^2+R(s_i)$ and $\Delta s_i=s_{i+1}-s_i$. Then
-
-$$
-\partial_{b_i}\mathcal J=p_X(b_i)[C_i(b_i)-C_{i+1}(b_i)]
-=2K p_X(b_i)\Delta s_i
-\left[b_i-\frac{s_i+s_{i+1}}2-\frac{R(s_{i+1})-R(s_i)}{2K\Delta s_i}\right].
-$$
-
-A risky letter receives a smaller interval. Equality of the two costs is the finite-alphabet switch equation. Changing a cut changes masses. The complete algorithm combines this operation with transport descent.
-
-### Numerical relaxation
-
-[The move routine](../particles/move.py) interleaves sites and cuts. It uses the ordinary gradient in these coordinates, removing the common reflection factor on the stored half. Define $L_i=\max(2K,2K+H(s_i))$. The tridiagonal approximation uses site diagonal $w_iL_i$, cut diagonal $2Kp_X(b_i)\Delta s_i$, and cross entries $2Kp_X(b_i)(m_i-b_i)$ and $2Kp_X(b_i)(b_i-m_{i+1})$ around that cut. These are the frozen-Bob entries at stationarity with a curvature floor. The pinned coordinate has zero gradient and no coupling.
-
-The code scales by the diagonal, increases damping if factorization fails, and applies six-pair L-BFGS acceleration. It halves a unit step until the sites and cuts remain ordered, the tail guards pass, and the recomputed cost satisfies Armijo decrease with coefficient $2\times10^{-4}$ in the code's gradient convention. It stops on a tiny predicted decrease, failed backtracking after clearing memory, or an iteration cap. Memory resets after each change of support.
-
-[Energy evaluation](../particles/energy.py) uses direct quadrature below 48 nonnegative sites. Larger laws use a 12-node interpolation stencil for translated kernels and grid spacing $1/16$. The final atomic check sums the original mixture directly at spacing $0.04$ out to 12 noise standard deviations past the largest site. Agreement is a numerical check. It supplies no rigorous quadrature enclosure.
-
-## 3. When to merge, move, or split
-
-[Support adaptation](../particles/adapt.py) addresses two different failures. A poor spacing between groups makes letters hard to distinguish. Once groups are separated, a flat approximation within each group still costs Alice extra movement.
-
-**Group removal.** Consecutive stored sites separated by at most one noise standard deviation form a group. For each pair of neighboring groups, pool all their letters at the mass-weighted mean, pinning the origin if included. Eliminate the internal cuts and reflect. Choose the largest measured decrease. This can be a large, discontinuous change in the law.
-
-**Distant births.** Try a new outer letter $s_{\max}+g$ with cut $s_{\max}+g/2$ for $g=1,1.5,\ldots,\max(12,2\sigma)$ on the half-unit grid. Require the cut to increase and stay below $8.5\sigma$. The acceptance test for group removal and distant births uses an improvement threshold of $5\times10^{-16}$.
-
-**Local resolution.** On a smooth stationary branch, $2K(f(x)-x)+D(f(x))=0$, so differentiating gives $f'(x)=2K/(2K+H(f(x)))$ when the denominator is positive. Use the safeguarded slope $\alpha_i=2K/L_i$. Near the cell mean, approximate the desired output by $s_i+\alpha_i(x-m_i)$. A cell of length $\ell$ with nearly constant density and curvature incurs approximate excess frozen risk
-
-$$
-\frac{L_i}{2}\alpha_i^2 p_X(m_i)\int_{-\ell/2}^{\ell/2}u^2\,du
-=\frac{K\alpha_i p_X(m_i)}{12}\ell^3.
-$$
-
-For a local density $\rho$ of cells per unit length, replace $\ell$ by $1/\rho$. Minimizing $\int p_X\alpha/\rho^2$ at fixed $\int\rho$ gives $\rho\propto(p_X\alpha)^{1/3}$. This is a high-resolution heuristic. It can fail near switches. Because $p_X^{1/3}$ is proportional to a Gaussian density of standard deviation $\sqrt{3}\sigma$, the priority used by the code is
-
-$$
-P_i=\alpha_i^{1/3}
-\left[\Phi\left(\frac{b_i}{\sqrt{3}\sigma}\right)-
-\Phi\left(\frac{b_{i-1}}{\sqrt{3}\sigma}\right)\right].
-$$
-
-Bisect that Gaussian mass. For the centered half-cell, double its priority, split one third of the way through its mass, and keep the innermost site at zero. Initialize each child at $s_i+\alpha_i(m_{\rm child}-m_i)$, using zero as the parent mean for the pinned origin. Reorder sites if necessary and check the new energy. At fixed count, redistribute slots among groups by their total priority with at least one per group. Preserve the outer cuts between groups and reset sites by one local quadratic step.
-
-### Pseudocode for the search
 
 ```text
-Solve(K, σ, half budget N)
-  for symmetry in {centered, jump at zero}
-    initialize close pairs at offsets ±0.08 on a grid of spacing 2
-    if the start exceeds N, use the minimal start for this symmetry
-    repeat best improving adjacent-group removal until none qualifies
-    relax up to 80 steps
-    while n < N
-      choose best improving group removal if available
-      otherwise choose best improving distant birth, or break if none
-      apply it and relax up to 55 steps
-    while n < N
-      q ← min(N − n, max(1, floor(n/2)))
-      while q > 0
-        split the q highest-priority cells in a trial copy
-        if the trial is valid and cheaper, accept it and exit inner loop
-        q ← floor(q/2)
-      if q = 0, exit growth loop
-      relax up to 40 steps
-    if n ≥ 10, try up to three fixed-count redistributions
-      stop on invalid trial or insufficient improvement
-      after each acceptance relax up to 30 steps
-  keep the lower numerical atomic energy and check by independent summation
+For each odd start (central site or central jump)
+    Relax the sites and cuts, recomputing Bob after each trial.
+    Test removing a whole group and adding a distant group.
+    Use the remaining budget to split cells and redistribute sites.
+Keep the lower-cost atomic law.
+Try a slope within each cell and a separate compressed affine fit.
+Recompute Bob for each exported map and compare with the linear pair.
 ```
 
-Here $n$ counts nonnegative sites. Total full-line counts are $2n-1$ and $2n$ respectively. At equal half budgets the two starts can therefore differ by one full-line letter.
+The [full search](scalar.md) specifies the preconditioner, splitting priorities, acceptance checks and stopping rules. The [ablation](ablation.md) separates the effects of changing the law and changing its representation. [Zhu’s finite levels](https://arxiv.org/pdf/2609.18992v2#page=46) are a close antecedent. [Astra and Zhang](https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample) solve for smooth branches and switches directly. Our atomic search infers groups first. The affine exports share the local approximation idea.
 
-![Accepted operations and costs](figures/trajectory.png)
+## Small vectors
 
-## 4. What to deploy at a fixed budget
+In two or three dimensions a free site can own a power cell. Its score at $x$ is $K\|x-s_i\|^2+r_i$. For fixed sites, offsets enforce prescribed masses. With variable masses the frozen-decoder choice $r_i=R(s_i)$ represents the risk of each action. A cell wall is the hyperplane on which two scores agree. The [free-site experiment](vector.md) estimates cell moments and moves the sites and offsets. Integrating over many small cells becomes expensive.
 
-There are four outputs. The atomic law and its uncompressed tangents use the same cuts. The two compressed outputs start **independently** from dense atoms. Their implementation is in [compress.py](../particles/compress.py).
-
-* **Atomic** sends $s_i$ throughout the cell.
-* **Tangent** sends $g_i(x)=s_i+\alpha_i(x-m_i)$, or $\alpha_i x$ on the pinned half-cell.
-* **Flat compression** uses a heap of adjacent pairs ranked by the increase in constant-fit squared error times average representative curvature. The ordinary unpinned increase is $w_iw_j(s_i-s_j)^2/(w_i+w_j)$. At the budget the solver can temporarily remove slots, spend the same number on local splits, redistribute and relax. Acceptance uses actual recomputed atomic energy.
-* **Affine compression** approximates the local lines $g_i$ by a smaller number of lines. For a block $B$ of consecutive microcells minimize
+The [larger sweep](../particles/benchmark.py) ties many sites together. Let $q(x)$ be the closest lattice point. Use
 
 $$
-E_B(a,c)=\sum_{i\in B}L_i\int_{I_i}(g_i(x)-a x-c)^2\,dP_X(x).
+T(x)=c q(x)+\beta(x-q(x)),\qquad 0\le\beta\le c.
 $$
 
-This step imputes local variation from curvature. A collection of flat atoms alone has zero within-cell output variance. Put $u_i=L_iw_i$ and $V_i=\operatorname{Var}(X\mid I_i)$. Each initial block carries weight $u_i$, means $(m_i,g_i(m_i))$ and centered scatter entries
+There is an exact transport reason for this choice. Away from ties this map is the gradient of the convex function
 
 $$
-(S_{xx},S_{xy},S_{yy})=u_i V_i(1,\alpha_i,\alpha_i^2).
+\psi(x)=\tfrac12\beta\|x\|^2
++(c-\beta)\max_{q\in\Lambda}\{\langle q,x\rangle-\tfrac12\|q\|^2\}.
 $$
 
-Use truncated Gaussian moments with the short-interval approximation $V_i\approx\ell^2/12$ when $\ell<0.002\sigma$. Merge scatters by adding the two matrices and $u_Au_B(\mu_A-\mu_B)(\mu_A-\mu_B)^\top/(u_A+u_B)$. For a free block the solution is $a=S_{xy}/S_{xx}$ and $c=\bar y-a\bar x$. For the pinned block take $c=0$ and $a=(S_{xy}+u\bar x\bar y)/(S_{xx}+u\bar x^2)$.
+The maximizer minimizes squared distance. Thus the sender implements optimal transport to **its own induced law**. Searching only over lattice shape, spacing and two coefficients restricts which laws we can reach. We use a triangular lattice in 2D, checkerboards in 3D–5D and $E_8$ in 8D.
+
+Bob starts with a tractable approximation $h_0$. Fit $v=\mathbb E\|X-q(X)\|^2/d$ and approximate the center prior by a discrete Gaussian with variance parameter $V=\sigma^2+v$. Within a cell use mean $gq$ and covariance $rI_d$, where $g=c-\beta v/V$ and $r=\beta^2v\sigma^2/V$. Conditioning this model gives
+
+$$
+h_0(y)=\frac{g\,\mathbb E_{\rm model}[q\mid y]+r y}{1+r},
+\quad
+\Pr_{\rm model}(q\mid y)\propto
+\exp\left(-\frac{\|q\|^2}{2V}-\frac{\|y-gq\|^2}{2(1+r)}\right).
+$$
+
+The implementation truncates the lattice sums. The [lattice derivation](lattices.md) explains parity and shifts. We fit two more coefficients by weighted least squares on separate calibration draws, $h(y)=B h_0(y)+C y$. This step leaves Alice’s map unchanged. Validation chooses between the two decoders and can reject both in favor of a linear pair.
+
+## Large vectors
+
+The 16D code uses a union of shifted checkerboards. A shared binary index couples two 8D halves. Conditional on the index, the nearest-center calculation separates and posterior weights factor. Retaining the shared alternatives permits joint inference. [Hierarchy experiments](hierarchy.md) measure the loss from greedy pruning.
+
+For larger $d$, fit a menu of blocks. If block $m$ costs $C_m$ per coordinate, $n_m$ copies contribute $m n_m C_m/d$. Independence makes each block’s decoder valid without seeing the others. Optimizing the partition takes a short dynamic program.
+
+$$
+D(0)=0,\qquad D(j)=\min_{m\le j}\{D(j-m)+m U_m\}.
+$$
+
+Here $U_m$ is the validation mean plus two estimated integration standard errors for the chosen vector rule. Width one has the analytic linear cost and, if supplied, the scalar atomic score plus its numerical error estimate. This allowance is a selection heuristic. The recursion is exact for these input prices, with no guarantee for all joint controllers.
 
 ```text
-AffineExport(dense law, half budget B)
-  initialize one moment block per microcell
-  put every adjacent pair on a min-heap
-  key ← (crosses a gap above 1, increase in best-fit error)
-  while more than B blocks remain
-    pop the cheapest still-valid pair and join their moments
-    invalidate stale pairs and update the two neighbors
-  for up to six alternating forward and backward sweeps
-    for each shared cut away from a large gap
-      try every internal microcell boundary of the two blocks
-      use prefix and suffix moments to compute both optimal lines
-      keep the best strict decrease in the sum of proxy errors
-    stop if no cut moved
-  export one line per block and reflect by odd symmetry
-  recompute Bob for the exported map and score it
+Fit each supported block width up to min(d,16).
+    Try seven spacings, then two rounds of gain and slope adjustments.
+    Calibrate Bob on independent samples.
+    Choose the decoder by validation mean and compare its adjusted price to linear.
+Include the linear option and any supplied scalar law at width one.
+Fill D from 1 to d. Backtrack to recover the blocks.
+Apply each stored sender and decoder to its own coordinates.
+Use fresh integration draws or combine frozen held-out block estimates.
 ```
 
-The proxy ignores how Bob adapts. Even with positive within-block slopes, arbitrary fitted lines need not meet or preserve global monotonicity across cuts. A feasible sender can still be scored directly. The cost of the atomic law cannot be reused for a sloping sender.
+The [implementation](../particles/compose.py) supports arbitrary integer $d\ge2$. This example reconstructs the mixed 16D controller from the saved runs. Run it from the repository root.
 
-## 5. What has been established?
+```python
+import numpy as np
+from particles.compose import Team, archived, scalar_record
 
-For exact finite Gaussian mixtures the derivative identities above follow by conditioning and differentiation. The support proposals, clipping, computational stopping rules and compression are numerical choices. A finite solution need not be even locally optimal for unrestricted laws, as the [split argument](vector.md) illustrates. The [ablation](ablation.md) separates measured improvements from assumptions. The [three-way derivation](comparison.md) explains the shared mathematical structure.
+i = 19  # k = 0.2, sigma = 2
+team = Team(16, 0.2, 2, archived(i), scalar_record(i))
+assert team.blocks == [1, 5, 5, 5]
+rng = np.random.default_rng(42)
+x = 2 * rng.normal(size=(1024, 16))
+s = team.send(x)
+estimate = team.decode(s + rng.normal(size=s.shape))
+```
+
+For a fresh fit, use `particles.compose.train(d, k, sigma)`. Supply a matching `scalar=` record to enable the additional atomic option. Repetition alone preserves expected cost per coordinate. It provides a scalable upper bound and leaves the gains from genuinely larger joint codes open.
+
+## Linear optimality
+
+If $S=aX$, Gaussian conditioning gives $h(Y)=bY$ with $b=v/(1+v)$ and $v=a^2\sigma^2$. The per-coordinate cost and the stationary equation are
+
+$$
+L(a)=K\sigma^2(1-a)^2+\frac{v}{1+v},\qquad
+K(a-1)+\frac{a}{(1+v)^2}=0.
+$$
+
+A general matrix sender cannot improve on $\min_a L(a)$ in this isotropic model. Its estimation error depends only on its singular values. For those values the trace is largest when the sender is positive semidefinite, minimizing movement. The resulting cost is the average of the scalar costs along the eigenvectors. A constant offset adds movement and can be subtracted by Bob.
+
+The [linear solver](../particles/regimes.py) brackets all stationary gains in $(0,1)$ by splitting where $1+\sigma^2a^2(4a-3)=0$. This matters at $(k,\sigma)=(0.2,5)$, where gains near $0.04174$ and $0.95826$ both cost $0.96$. Choosing just one initial gain could select a poor local minimum elsewhere.
+
+[Lu and Li, Theorem 1](https://arxiv.org/pdf/2610.25853v2#page=3) give the scalar threshold. For $\sigma\le 1/2$ set $k_*=0$. Otherwise take the unique $q\in(0,1)$ satisfying
+
+$$
+\sigma^2q(2-q)(1+q)^2=1,\qquad k_*=(2-q)\sqrt{1-q^2}.
+$$
+
+Linear control is globally optimal for $k\ge k_*$. Below the curve the scalar theorem gives strict improvement by a nonlinear rule. Applying that rule independently in every coordinate proves the same strict comparison with linear control for any finite $d$.
+
+### Why the sufficient condition extends to independent coordinates
+
+Here is a dimension-independent calculation for the Gaussian model above. Take any stationary linear pair and any competing signal $S=aX+e(X)$ of finite energy. With Bob fixed at $bY$, expanding the two squares cancels the cross term by stationarity. Allowing Bob to reoptimize subtracts the projection error. Thus
+
+$$
+d\,[J(T,h_Q)-L(a)]
+=\left[K+(1-b)^2\right]\mathbb E\|e\|^2
+-\mathbb E\|\mathbb E[S\mid Y]-bY\|^2 .
+$$
+
+We only need an upper bound on how much Bob can gain. Compare the actual joint law of $(X,Y)$ with the reference law of $(X,aX+Z)$. Their relative entropy is $\mathbb E\|e\|^2/2$ by conditioning on $X$. Under the reference, $X$ given $Y=y$ is Gaussian with mean $\ell y$ and covariance $V I_d$, where $\ell=a\sigma^2/(1+v)$ and $V=\sigma^2/(1+v)$. Conditioning the entropy in the opposite order, dropping the nonnegative output divergence and retaining the conditional mean shift gives
+
+$$
+\mathbb E\|\mathbb E[X\mid Y]-\ell Y\|^2\le V\mathbb E\|e\|^2 .
+$$
+
+For the mean-shift step, insert a Gaussian with the actual conditional mean and the reference covariance into the log density ratio. The remaining divergence to this shifted Gaussian is nonnegative. Now $a\ell=b$. Decompose Bob’s correction into $\mathbb E[e\mid Y]+a(\mathbb E[X\mid Y]-\ell Y)$. The triangle inequality in $L^2$ and contraction of conditional expectation give
+
+$$
+d\,[J(T,h_Q)-L(a)]
+\ge \left[K+(1-b)^2-(1+\sqrt b)^2\right]\mathbb E\|e\|^2 .
+$$
+
+To see the threshold directly, put $r=\sqrt b$. Stationarity gives $K=a(1-b)^2/(1-a)$. The bracket is nonnegative exactly when $a\ge 2r-r^2$, or $\sigma^2(1-r^2)(2-r)^2\le1$. For $\sigma\le1/2$ this holds for every positive stationary gain. Otherwise equality gives $q=1-r$ and the critical price above. The stationary gain at equality is $1-q^2$. As $a$ increases from there to one, $r$ increases and the stationary price varies continuously to infinity. Every higher price therefore has a stationary pair satisfying the bound. This proves sufficiency for finite isotropic vectors. At equality this estimate alone leaves uniqueness undecided.
+
+### Three different meanings of recovery
+
+1. **Local affine export.** Fit many short lines to the scalar particles. Their combined sender can approach a global line. Check its actual root mean square distance to $aX$.
+2. **Decoder calibration.** The vector regression changes only Bob. It cannot turn a nonlinear Alice into a linear Alice.
+3. **Explicit linear branch.** The selector can choose the analytic pair. As a separate check, start with $b=P_S/(1+P_S)$ using the measured signal power per coordinate. Alternate $a=K/[K+(1-b)^2]$ and $b=a^2\sigma^2/(1+a^2\sigma^2)$. This diagnostic restricts both rules to be linear and can have multiple fixed points. It does not consult the critical curve.
+
+The [recovery experiment](results.md#linear-recovery) measures all three and records failures below the curve.
