@@ -17,6 +17,8 @@ The labels use [Lu and Li, Theorem 1](https://arxiv.org/pdf/2610.25853v2#page=3)
 | Linear globally optimal | 90 | 0 / 90 / 0 | 0 / 90 / 0 |
 | Strict nonlinear improvement known | 117 | 78 / 36 / 3 | 89 / 28 / 0 |
 
+In a [separate experiment using the exact linear solution](tails.md), a radial switch proves a strict saving for every one of the 28 matches in the last column. The table preserves the blind results.
+
 ![Comparison of learned and linear costs by setting and dimension](../runs/blind/comparison.png)
 
 “Match” means the per-coordinate costs agree within $`10^{-12}`$. The labels describe point estimates. Every direct vector improvement in this run exceeds 11 estimated integration standard errors. These errors measure randomized numerical integration for a fixed policy and give no guarantee of global optimality. The 32D and 64D direct policies use two and four copies of a 16D policy. They are separate evaluations of the same fit.
