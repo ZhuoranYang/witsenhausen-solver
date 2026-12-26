@@ -5,12 +5,14 @@ from pathlib import Path
 import numpy as np
 
 from particles.vector import pilot
+from particles.progress import Progress
 from particles.report import save
 
 
 def capture(d):
     states = []
-    replay = pilot(d, path=states)
+    progress = Progress()
+    replay = pilot(d, path=states, progress=progress)
     published = json.loads(Path(f"runs/vector/d{d}.json").read_text())
     expected = [published["stages"]["seed"]["train"], *published["moves"]]
     split = published["stages"]["split"]
@@ -25,6 +27,9 @@ def capture(d):
                 atol=1e-10,
                 rtol=1e-10,
             )
+    progress.line(
+        f"  MATCH   {len(states)} states including seed   all recorded training costs and five held-out policies checked"
+    )
     path = []
     for j, s in enumerate(states):
         mse = float(s.mass @ s.risk) / d

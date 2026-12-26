@@ -1,0 +1,537 @@
+
+======================================================================================
+RUN   demo   Fit the classical problem in 1D, 2D and 3D
+======================================================================================
+  Showing every 10 accepted scalar moves and every structural change.
+Classical case   k = 0.2, sigma = 5    cost per coordinate
+
+======================================================================================
+1D SEARCH   k=0.2   sigma=5   central site   budget=96 nonnegative sites
+======================================================================================
+Counts include reflected sites. Merge indices and split batches refer to the stored half.
+J = movement + estimation per coordinate. A positive gain means a lower cost.
+--------------------------------------------------------------------------------------
+Step 0000   START
+  Sites 31   stored 16/96   groups 15   outer |S| 14.08000
+  J=0.969570480304126   gain=+0.000e+00   movement=0.0111384362   estimation=0.9584320441
+  MERGE scan   candidates=7   accept best
+--------------------------------------------------------------------------------------
+Step 0001   MERGE      pool 2 + 2 sites at index 0 into one
+  Sites 25   stored 13/96   groups 13   outer |S| 14.08000
+  J=0.694357672609765   gain=+2.752e-01   movement=0.0580971902   estimation=0.6362604824
+  MERGE scan   candidates=6   accept best
+--------------------------------------------------------------------------------------
+Step 0002   MERGE      pool 1 + 2 sites at index 0 into one
+  Sites 21   stored 11/96   groups 11   outer |S| 14.08000
+  J=0.445924021952800   gain=+2.484e-01   movement=0.2028240828   estimation=0.2430999391
+  MERGE scan   candidates=5   accept best
+--------------------------------------------------------------------------------------
+Step 0003   MERGE      pool 2 + 2 sites at index 1 into one
+  Sites 15   stored 8/96   groups 9   outer |S| 14.08000
+  J=0.344819997133756   gain=+1.011e-01   movement=0.2123986027   estimation=0.1324213945
+  MERGE scan   candidates=4   accept best
+--------------------------------------------------------------------------------------
+Step 0004   MERGE      pool 1 + 2 sites at index 1 into one
+  Sites 11   stored 6/96   groups 7   outer |S| 14.08000
+  J=0.266730339568093   gain=+7.809e-02   movement=0.2280790866   estimation=0.0386512530
+  MERGE scan   candidates=3   accept best
+--------------------------------------------------------------------------------------
+Step 0005   MERGE      pool 2 + 2 sites at index 2 into one
+  Sites 5   stored 3/96   groups 5   outer |S| 12.66061
+  J=0.249848517008068   gain=+1.688e-02   movement=0.2299098709   estimation=0.0199386461
+  MERGE scan   candidates=2   no improving proposal
+Step 0015   MOVE       joint site and cut update 10
+  Sites 5   stored 3/96   groups 5   outer |S| 13.24942
+  J=0.171912533422303   gain=+6.246e-05   movement=0.1432917674   estimation=0.0286207660
+  MOVE phase ended at step 0020   accepted=15   step halvings=0   predicted gain below 3e-17
+  Phase gain=+7.794e-02   J=0.171907501596811   sites=5
+  MERGE scan   candidates=2   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0021   TAIL       new outer site=20.2621   gap=7   cut=16.7621
+  Sites 7   stored 4/96   groups 7   outer |S| 20.26210
+  J=0.171383205970727   gain=+5.243e-04   movement=0.1431609396   estimation=0.0282222663
+Step 0026   MOVE       joint site and cut update 20
+  Sites 7   stored 4/96   groups 7   outer |S| 20.28117
+  J=0.171370033253777   gain=+3.944e-07   movement=0.1428082454   estimation=0.0285617878
+Step 0036   MOVE       joint site and cut update 30
+  Sites 7   stored 4/96   groups 7   outer |S| 20.22485
+  J=0.171368266372483   gain=+8.160e-11   movement=0.1425261287   estimation=0.0288421377
+Step 0046   MOVE       joint site and cut update 40
+  Sites 7   stored 4/96   groups 7   outer |S| 20.22478
+  J=0.171368266327764   gain=+6.523e-15   movement=0.1425254007   estimation=0.0288428656
+  MOVE phase ended at step 0049   accepted=28   step halvings=0   predicted gain below 3e-17
+  Phase gain=+1.494e-05   J=0.171368266327763   sites=7
+  MERGE scan   candidates=3   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0050   TAIL       new outer site=27.7248   gap=7.5   cut=23.9748
+  Sites 9   stored 5/96   groups 9   outer |S| 27.72478
+  J=0.171367426033174   gain=+8.403e-07   movement=0.1425244571   estimation=0.0288429689
+Step 0057   MOVE       joint site and cut update 50
+  Sites 9   stored 5/96   groups 9   outer |S| 27.69647
+  J=0.171367422972936   gain=+1.521e-11   movement=0.1425233697   estimation=0.0288440533
+Step 0067   MOVE       joint site and cut update 60
+  Sites 9   stored 5/96   groups 9   outer |S| 27.69619
+  J=0.171367422944850   gain=+5.515e-14   movement=0.1425223345   estimation=0.0288450884
+  MOVE phase ended at step 0073   accepted=23   step halvings=0   predicted gain below 3e-17
+  Phase gain=+3.088e-09   J=0.171367422944827   sites=9
+  MERGE scan   candidates=4   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0074   TAIL       new outer site=35.6961   gap=8   cut=31.6961
+  Sites 11   stored 6/96   groups 11   outer |S| 35.69607
+  J=0.171367422850543   gain=+9.428e-11   movement=0.1425223206   estimation=0.0288451022
+Step 0078   MOVE       joint site and cut update 70
+  Sites 11   stored 6/96   groups 11   outer |S| 35.72539
+  J=0.171367422850416   gain=+5.634e-15   movement=0.1425223202   estimation=0.0288451026
+  MOVE phase ended at step 0081   accepted=7   step halvings=0   predicted gain below 3e-17
+  Phase gain=+1.284e-13   J=0.171367422850415   sites=11
+  MERGE scan   candidates=5   no improving proposal
+  TAIL scan   candidates=23   no improving proposal
+--------------------------------------------------------------------------------------
+Step 0082   SPLIT      add 3 sites by local subdivision
+  Sites 17   stored 9/96   groups 11   outer |S| 35.72573
+  J=0.167803645302664   gain=+3.564e-03   movement=0.1355421369   estimation=0.0322615084
+Step 0089   MOVE       joint site and cut update 80
+  Sites 17   stored 9/96   groups 11   outer |S| 35.71846
+  J=0.167777665140773   gain=+3.756e-08   movement=0.1363382989   estimation=0.0314393662
+Step 0099   MOVE       joint site and cut update 90
+  Sites 17   stored 9/96   groups 11   outer |S| 35.79512
+  J=0.167777586046697   gain=+1.632e-12   movement=0.1363478066   estimation=0.0314297794
+Step 0109   MOVE       joint site and cut update 100
+  Sites 17   stored 9/96   groups 11   outer |S| 35.79359
+  J=0.167777586044931   gain=+9.714e-16   movement=0.1363475820   estimation=0.0314300040
+  MOVE phase ended at step 0110   accepted=28   step halvings=0   predicted gain below 3e-17
+  Phase gain=+2.606e-05   J=0.167777586044930   sites=17
+--------------------------------------------------------------------------------------
+Step 0111   SPLIT      add 4 sites by local subdivision
+  Sites 25   stored 13/96   groups 11   outer |S| 35.79354
+  J=0.167160288229210   gain=+6.173e-04   movement=0.1351355664   estimation=0.0320247218
+Step 0120   MOVE       joint site and cut update 110
+  Sites 25   stored 13/96   groups 11   outer |S| 35.79231
+  J=0.167153558762136   gain=+7.495e-09   movement=0.1352591373   estimation=0.0318944215
+Step 0130   MOVE       joint site and cut update 120
+  Sites 25   stored 13/96   groups 11   outer |S| 35.80613
+  J=0.167153555730758   gain=+2.257e-13   movement=0.1352633762   estimation=0.0318901796
+  MOVE phase ended at step 0137   accepted=26   step halvings=13   predicted gain below 3e-17
+  Phase gain=+6.732e-06   J=0.167153555730685   sites=25
+--------------------------------------------------------------------------------------
+Step 0138   SPLIT      add 6 sites by local subdivision
+  Sites 37   stored 19/96   groups 11   outer |S| 35.80463
+  J=0.167020678173683   gain=+1.329e-04   movement=0.1350023750   estimation=0.0320183032
+Step 0141   MOVE       joint site and cut update 130
+  Sites 37   stored 19/96   groups 11   outer |S| 35.80379
+  J=0.167020550947654   gain=+1.459e-08   movement=0.1350028875   estimation=0.0320176634
+Step 0151   MOVE       joint site and cut update 140
+  Sites 37   stored 19/96   groups 11   outer |S| 35.82758
+  J=0.167020547350751   gain=+8.063e-12   movement=0.1350103499   estimation=0.0320101974
+Step 0161   MOVE       joint site and cut update 150
+  Sites 37   stored 19/96   groups 11   outer |S| 35.81444
+  J=0.167020547348542   gain=+5.551e-17   movement=0.1350104399   estimation=0.0320101075
+  MOVE phase ended at step 0161   accepted=23   step halvings=2   predicted gain below 3e-17
+  Phase gain=+1.308e-07   J=0.167020547348542   sites=37
+--------------------------------------------------------------------------------------
+Step 0162   SPLIT      add 9 sites by local subdivision
+  Sites 55   stored 28/96   groups 11   outer |S| 35.81444
+  J=0.166964872679746   gain=+5.567e-05   movement=0.1349010684   estimation=0.0320638042
+Step 0172   MOVE       joint site and cut update 160
+  Sites 55   stored 28/96   groups 11   outer |S| 35.81440
+  J=0.166958952000209   gain=+3.713e-11   movement=0.1349059194   estimation=0.0320530326
+Step 0182   MOVE       joint site and cut update 170
+  Sites 55   stored 28/96   groups 11   outer |S| 35.81525
+  J=0.166958951969903   gain=+1.943e-16   movement=0.1349063363   estimation=0.0320526156
+  MOVE phase ended at step 0183   accepted=21   step halvings=5   predicted gain below 3e-17
+  Phase gain=+5.921e-06   J=0.166958951969903   sites=55
+--------------------------------------------------------------------------------------
+Step 0184   SPLIT      add 14 sites by local subdivision
+  Sites 83   stored 42/96   groups 11   outer |S| 35.81533
+  J=0.166940651965726   gain=+1.830e-05   movement=0.1348703868   estimation=0.0320702652
+Step 0193   MOVE       joint site and cut update 180
+  Sites 83   stored 42/96   groups 11   outer |S| 35.82840
+  J=0.166939514028194   gain=+1.316e-12   movement=0.1348677939   estimation=0.0320717201
+Step 0203   MOVE       joint site and cut update 190
+  Sites 83   stored 42/96   groups 11   outer |S| 35.83080
+  J=0.166939514026108   gain=+4.718e-16   movement=0.1348676823   estimation=0.0320718317
+Step 0213   MOVE       joint site and cut update 200
+  Sites 83   stored 42/96   groups 11   outer |S| 35.83453
+  J=0.166939514026106   gain=+0.000e+00   movement=0.1348676809   estimation=0.0320718331
+Step 0223   MOVE       joint site and cut update 210
+  Sites 83   stored 42/96   groups 11   outer |S| 35.83453
+  J=0.166939514026106   gain=+0.000e+00   movement=0.1348676809   estimation=0.0320718331
+  MOVE phase ended at step 0224   accepted=40   step halvings=416   iteration limit
+  Phase gain=+1.138e-06   J=0.166939514026106   sites=83
+--------------------------------------------------------------------------------------
+Step 0225   SPLIT      add 21 sites by local subdivision
+  Sites 125   stored 63/96   groups 11   outer |S| 35.83453
+  J=0.166929172766398   gain=+1.034e-05   movement=0.1348473596   estimation=0.0320818131
+Step 0234   MOVE       joint site and cut update 220
+  Sites 125   stored 63/96   groups 11   outer |S| 35.83456
+  J=0.166929007847438   gain=+6.592e-13   movement=0.1348475288   estimation=0.0320814791
+Step 0244   MOVE       joint site and cut update 230
+  Sites 125   stored 63/96   groups 11   outer |S| 35.83572
+  J=0.166929007843327   gain=+1.665e-16   movement=0.1348479746   estimation=0.0320810333
+  MOVE phase ended at step 0247   accepted=22   step halvings=117   line search exhausted
+  Phase gain=+1.649e-07   J=0.166929007843326   sites=125
+--------------------------------------------------------------------------------------
+Step 0248   SPLIT      add 31 sites by local subdivision
+  Sites 187   stored 94/96   groups 11   outer |S| 35.83556
+  J=0.166925732383492   gain=+3.275e-06   movement=0.1348415405   estimation=0.0320841919
+Step 0255   MOVE       joint site and cut update 240
+  Sites 187   stored 94/96   groups 11   outer |S| 35.84007
+  J=0.166925195680305   gain=+1.786e-12   movement=0.1348404428   estimation=0.0320847529
+Step 0265   MOVE       joint site and cut update 250
+  Sites 187   stored 94/96   groups 11   outer |S| 35.84185
+  J=0.166925195672522   gain=+2.859e-15   movement=0.1348410125   estimation=0.0320841832
+  MOVE phase ended at step 0274   accepted=26   step halvings=57   predicted gain below 3e-17
+  Phase gain=+5.367e-07   J=0.166925195672517   sites=187
+--------------------------------------------------------------------------------------
+Step 0275   SPLIT      add 2 sites by local subdivision
+  Sites 191   stored 96/96   groups 11   outer |S| 35.84522
+  J=0.166925115395880   gain=+8.028e-08   movement=0.1348408606   estimation=0.0320842548
+Step 0276   MOVE       joint site and cut update 260
+  Sites 191   stored 96/96   groups 11   outer |S| 35.84523
+  J=0.166925020668660   gain=+9.473e-08   movement=0.1348406516   estimation=0.0320843691
+Step 0286   MOVE       joint site and cut update 270
+  Sites 191   stored 96/96   groups 11   outer |S| 35.84533
+  J=0.166925018706589   gain=+2.054e-15   movement=0.1348406286   estimation=0.0320843901
+  MOVE phase ended at step 0292   accepted=17   step halvings=2   predicted gain below 3e-17
+  Phase gain=+9.669e-08   J=0.166925018706587   sites=191
+--------------------------------------------------------------------------------------
+Step 0293   REBALANCE  redistribute the fixed budget across separated groups
+  Sites 191   stored 96/96   groups 11   outer |S| 35.84539
+  J=0.166924972314794   gain=+4.639e-08   movement=0.1348405218   estimation=0.0320844505
+Step 0297   MOVE       joint site and cut update 280
+  Sites 191   stored 96/96   groups 11   outer |S| 35.84537
+  J=0.166924971574972   gain=+3.789e-14   movement=0.1348405093   estimation=0.0320844623
+  MOVE phase ended at step 0306   accepted=13   step halvings=2   predicted gain below 3e-17
+  Phase gain=+7.399e-10   J=0.166924971574903   sites=191
+  REBALANCE rejected   proposed J=0.166924972313832   insufficient decrease
+--------------------------------------------------------------------------------------
+END SEARCH   merge=5   move=289   tail=3   split=8   rebalance=1
+  budget reached   191 sites   J=0.969570480304 -> 0.166924971574903   total gain=+8.026455e-01
+
+======================================================================================
+1D SEARCH   k=0.2   sigma=5   jump at zero   budget=96 nonnegative sites
+======================================================================================
+Counts include reflected sites. Merge indices and split batches refer to the stored half.
+J = movement + estimation per coordinate. A positive gain means a lower cost.
+--------------------------------------------------------------------------------------
+Step 0000   START
+  Sites 28   stored 14/96   groups 14   outer |S| 13.08000
+  J=0.968366679854828   gain=+0.000e+00   movement=0.0119149590   estimation=0.9564517208
+  MERGE scan   candidates=6   accept best
+--------------------------------------------------------------------------------------
+Step 0001   MERGE      pool 2 + 2 sites at index 0 into one
+  Sites 22   stored 11/96   groups 12   outer |S| 13.08000
+  J=0.786323223793586   gain=+1.820e-01   movement=0.0359048948   estimation=0.7504183290
+  MERGE scan   candidates=5   accept best
+--------------------------------------------------------------------------------------
+Step 0002   MERGE      pool 1 + 2 sites at index 0 into one
+  Sites 18   stored 9/96   groups 10   outer |S| 13.08000
+  J=0.421188192289357   gain=+3.651e-01   movement=0.0899572378   estimation=0.3312309545
+  MERGE scan   candidates=4   accept best
+--------------------------------------------------------------------------------------
+Step 0003   MERGE      pool 1 + 2 sites at index 0 into one
+  Sites 14   stored 7/96   groups 8   outer |S| 13.08000
+  J=0.265466152329408   gain=+1.557e-01   movement=0.1655228975   estimation=0.0999432548
+  MERGE scan   candidates=3   accept best
+--------------------------------------------------------------------------------------
+Step 0004   MERGE      pool 2 + 2 sites at index 1 into one
+  Sites 8   stored 4/96   groups 6   outer |S| 13.08000
+  J=0.225266596213872   gain=+4.020e-02   movement=0.1689068209   estimation=0.0563597753
+  MERGE scan   candidates=2   accept best
+--------------------------------------------------------------------------------------
+Step 0005   MERGE      pool 1 + 2 sites at index 1 into one
+  Sites 4   stored 2/96   groups 4   outer |S| 10.11824
+  J=0.200740189750251   gain=+2.453e-02   movement=0.1783462535   estimation=0.0223939363
+  MERGE scan   candidates=1   no improving proposal
+Step 0015   MOVE       joint site and cut update 10
+  Sites 4   stored 2/96   groups 4   outer |S| 10.01109
+  J=0.177324303426898   gain=+7.479e-07   movement=0.1530060304   estimation=0.0243182731
+  MOVE phase ended at step 0023   accepted=18   step halvings=0   predicted gain below 3e-17
+  Phase gain=+2.342e-02   J=0.177324262160816   sites=4
+  MERGE scan   candidates=1   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0024   TAIL       new outer site=17.012   gap=7   cut=13.512
+  Sites 6   stored 3/96   groups 6   outer |S| 17.01204
+  J=0.171793520756364   gain=+5.531e-03   movement=0.1471392230   estimation=0.0246542977
+Step 0026   MOVE       joint site and cut update 20
+  Sites 6   stored 3/96   groups 6   outer |S| 16.85953
+  J=0.171511621074625   gain=+2.427e-04   movement=0.1449323061   estimation=0.0265793150
+Step 0036   MOVE       joint site and cut update 30
+  Sites 6   stored 3/96   groups 6   outer |S| 16.67953
+  J=0.171396441084150   gain=+5.968e-08   movement=0.1426237957   estimation=0.0287726454
+Step 0046   MOVE       joint site and cut update 40
+  Sites 6   stored 3/96   groups 6   outer |S| 16.67818
+  J=0.171396430505437   gain=+6.659e-14   movement=0.1426039974   estimation=0.0287924331
+  MOVE phase ended at step 0052   accepted=28   step halvings=1   predicted gain below 3e-17
+  Phase gain=+3.971e-04   J=0.171396430505422   sites=6
+  MERGE scan   candidates=2   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0053   TAIL       new outer site=24.1782   gap=7.5   cut=20.4282
+  Sites 8   stored 4/96   groups 8   outer |S| 24.17819
+  J=0.171368497309530   gain=+2.793e-05   movement=0.1425747584   estimation=0.0287937389
+Step 0057   MOVE       joint site and cut update 50
+  Sites 8   stored 4/96   groups 8   outer |S| 23.88921
+  J=0.171367791714752   gain=+3.776e-09   movement=0.1425534661   estimation=0.0288143256
+Step 0067   MOVE       joint site and cut update 60
+  Sites 8   stored 4/96   groups 8   outer |S| 23.89512
+  J=0.171367767970588   gain=+3.485e-12   movement=0.1425215403   estimation=0.0288462277
+Step 0077   MOVE       joint site and cut update 70
+  Sites 8   stored 4/96   groups 8   outer |S| 23.89534
+  J=0.171367767967003   gain=+9.714e-16   movement=0.1425212824   estimation=0.0288464856
+  MOVE phase ended at step 0079   accepted=26   step halvings=1   predicted gain below 3e-17
+  Phase gain=+7.293e-07   J=0.171367767967003   sites=8
+  MERGE scan   candidates=3   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0080   TAIL       new outer site=31.8953   gap=8   cut=27.8953
+  Sites 10   stored 5/96   groups 10   outer |S| 31.89534
+  J=0.171367755421526   gain=+1.255e-08   movement=0.1425212698   estimation=0.0288464856
+Step 0088   MOVE       joint site and cut update 80
+  Sites 10   stored 5/96   groups 10   outer |S| 31.63554
+  J=0.171367755098678   gain=+4.893e-14   movement=0.1425212440   estimation=0.0288465111
+Step 0098   MOVE       joint site and cut update 90
+  Sites 10   stored 5/96   groups 10   outer |S| 31.63613
+  J=0.171367755098658   gain=+5.551e-17   movement=0.1425212240   estimation=0.0288465311
+  MOVE phase ended at step 0100   accepted=20   step halvings=7   predicted gain below 3e-17
+  Phase gain=+3.229e-10   J=0.171367755098658   sites=10
+  MERGE scan   candidates=4   no improving proposal
+  TAIL scan   candidates=23   accept best
+--------------------------------------------------------------------------------------
+Step 0101   TAIL       new outer site=40.1363   gap=8.5   cut=35.8863
+  Sites 12   stored 6/96   groups 12   outer |S| 40.13628
+  J=0.171367755098356   gain=+3.019e-13   movement=0.1425212222   estimation=0.0288465329
+  MOVE phase ended at step 0104   accepted=3   step halvings=0   predicted gain below 3e-17
+  Phase gain=+4.913e-15   J=0.171367755098351   sites=12
+  MERGE scan   candidates=5   no improving proposal
+  TAIL scan   candidates=9   no improving proposal
+--------------------------------------------------------------------------------------
+Step 0105   SPLIT      add 3 sites by local subdivision
+  Sites 18   stored 9/96   groups 12   outer |S| 39.97761
+  J=0.168135786105005   gain=+3.232e-03   movement=0.1361893569   estimation=0.0319464292
+Step 0110   MOVE       joint site and cut update 100
+  Sites 18   stored 9/96   groups 12   outer |S| 39.95501
+  J=0.168116999629387   gain=+4.869e-07   movement=0.1369066686   estimation=0.0312103310
+Step 0120   MOVE       joint site and cut update 110
+  Sites 18   stored 9/96   groups 12   outer |S| 40.05320
+  J=0.168116960761426   gain=+7.706e-13   movement=0.1368996059   estimation=0.0312173548
+  MOVE phase ended at step 0127   accepted=22   step halvings=1   predicted gain below 3e-17
+  Phase gain=+1.883e-05   J=0.168116960761128   sites=18
+--------------------------------------------------------------------------------------
+Step 0128   SPLIT      add 4 sites by local subdivision
+  Sites 26   stored 13/96   groups 12   outer |S| 40.04664
+  J=0.167233768242141   gain=+8.832e-04   movement=0.1351656389   estimation=0.0320681294
+Step 0131   MOVE       joint site and cut update 120
+  Sites 26   stored 13/96   groups 12   outer |S| 40.04833
+  J=0.167232253310811   gain=+5.888e-07   movement=0.1352875307   estimation=0.0319447226
+Step 0141   MOVE       joint site and cut update 130
+  Sites 26   stored 13/96   groups 12   outer |S| 40.05267
+  J=0.167232054275419   gain=+6.931e-13   movement=0.1353727778   estimation=0.0318592764
+Step 0151   MOVE       joint site and cut update 140
+  Sites 26   stored 13/96   groups 12   outer |S| 40.06595
+  J=0.167232054274951   gain=+8.327e-17   movement=0.1353727300   estimation=0.0318593242
+  MOVE phase ended at step 0154   accepted=26   step halvings=5   predicted gain below 3e-17
+  Phase gain=+1.714e-06   J=0.167232054274951   sites=26
+--------------------------------------------------------------------------------------
+Step 0155   SPLIT      add 6 sites by local subdivision
+  Sites 38   stored 19/96   groups 12   outer |S| 40.06472
+  J=0.167022896051459   gain=+2.092e-04   movement=0.1349618874   estimation=0.0320610086
+Step 0162   MOVE       joint site and cut update 150
+  Sites 38   stored 19/96   groups 12   outer |S| 40.06614
+  J=0.167014234377284   gain=+5.282e-09   movement=0.1349996048   estimation=0.0320146296
+Step 0172   MOVE       joint site and cut update 160
+  Sites 38   stored 19/96   groups 12   outer |S| 40.06940
+  J=0.167014233403143   gain=+2.012e-13   movement=0.1349996261   estimation=0.0320146073
+  MOVE phase ended at step 0180   accepted=25   step halvings=1   predicted gain below 3e-17
+  Phase gain=+8.663e-06   J=0.167014233403082   sites=38
+--------------------------------------------------------------------------------------
+Step 0181   SPLIT      add 9 sites by local subdivision
+  Sites 56   stored 28/96   groups 12   outer |S| 40.06973
+  J=0.166964121468749   gain=+5.011e-05   movement=0.1349011374   estimation=0.0320629840
+Step 0183   MOVE       joint site and cut update 170
+  Sites 56   stored 28/96   groups 12   outer |S| 40.06972
+  J=0.166963320488939   gain=+4.364e-08   movement=0.1349006547   estimation=0.0320626658
+Step 0193   MOVE       joint site and cut update 180
+  Sites 56   stored 28/96   groups 12   outer |S| 40.08342
+  J=0.166963315982925   gain=+4.363e-12   movement=0.1349112200   estimation=0.0320520960
+Step 0203   MOVE       joint site and cut update 190
+  Sites 56   stored 28/96   groups 12   outer |S| 40.07572
+  J=0.166963315972682   gain=+1.055e-15   movement=0.1349113546   estimation=0.0320519613
+Step 0213   MOVE       joint site and cut update 200
+  Sites 56   stored 28/96   groups 12   outer |S| 40.07702
+  J=0.166963315972681   gain=+0.000e+00   movement=0.1349113553   estimation=0.0320519607
+  MOVE phase ended at step 0216   accepted=35   step halvings=348   line search exhausted
+  Phase gain=+8.055e-07   J=0.166963315972681   sites=56
+--------------------------------------------------------------------------------------
+Step 0217   SPLIT      add 14 sites by local subdivision
+  Sites 84   stored 42/96   groups 12   outer |S| 40.07702
+  J=0.166941055220539   gain=+2.226e-05   movement=0.1348676144   estimation=0.0320734408
+Step 0224   MOVE       joint site and cut update 210
+  Sites 84   stored 42/96   groups 12   outer |S| 40.07592
+  J=0.166937611701860   gain=+2.913e-12   movement=0.1348613962   estimation=0.0320762155
+Step 0234   MOVE       joint site and cut update 220
+  Sites 84   stored 42/96   groups 12   outer |S| 40.08248
+  J=0.166937611687208   gain=+1.221e-15   movement=0.1348622392   estimation=0.0320753724
+  MOVE phase ended at step 0237   accepted=20   step halvings=0   predicted gain below 3e-17
+  Phase gain=+3.444e-06   J=0.166937611687205   sites=84
+--------------------------------------------------------------------------------------
+Step 0238   SPLIT      add 21 sites by local subdivision
+  Sites 126   stored 63/96   groups 12   outer |S| 40.08006
+  J=0.166931103206030   gain=+6.508e-06   movement=0.1348494513   estimation=0.0320816519
+Step 0245   MOVE       joint site and cut update 230
+  Sites 126   stored 63/96   groups 12   outer |S| 40.07986
+  J=0.166929843371529   gain=+7.796e-13   movement=0.1348467709   estimation=0.0320830725
+Step 0255   MOVE       joint site and cut update 240
+  Sites 126   stored 63/96   groups 12   outer |S| 40.08347
+  J=0.166929843370683   gain=+3.331e-15   movement=0.1348468845   estimation=0.0320829588
+  MOVE phase ended at step 0257   accepted=19   step halvings=0   predicted gain below 3e-17
+  Phase gain=+1.260e-06   J=0.166929843370682   sites=126
+--------------------------------------------------------------------------------------
+Step 0258   SPLIT      add 31 sites by local subdivision
+  Sites 188   stored 94/96   groups 12   outer |S| 40.08281
+  J=0.166925792010600   gain=+4.051e-06   movement=0.1348389274   estimation=0.0320868646
+Step 0266   MOVE       joint site and cut update 250
+  Sites 188   stored 94/96   groups 12   outer |S| 40.10570
+  J=0.166925674219886   gain=+9.088e-13   movement=0.1348395661   estimation=0.0320861082
+Step 0276   MOVE       joint site and cut update 260
+  Sites 188   stored 94/96   groups 12   outer |S| 40.09325
+  J=0.166925674217556   gain=+4.996e-16   movement=0.1348397553   estimation=0.0320859189
+  MOVE phase ended at step 0280   accepted=22   step halvings=24   predicted gain below 3e-17
+  Phase gain=+1.178e-07   J=0.166925674217555   sites=188
+--------------------------------------------------------------------------------------
+Step 0281   SPLIT      add 2 sites by local subdivision
+  Sites 192   stored 96/96   groups 12   outer |S| 40.10179
+  J=0.166925599197955   gain=+7.502e-08   movement=0.1348396106   estimation=0.0320859886
+Step 0287   MOVE       joint site and cut update 270
+  Sites 192   stored 96/96   groups 12   outer |S| 40.09969
+  J=0.166925532987788   gain=+5.386e-13   movement=0.1348394841   estimation=0.0320860489
+Step 0297   MOVE       joint site and cut update 280
+  Sites 192   stored 96/96   groups 12   outer |S| 40.10021
+  J=0.166925532987188   gain=+1.166e-15   movement=0.1348393904   estimation=0.0320861426
+Step 0307   MOVE       joint site and cut update 290
+  Sites 192   stored 96/96   groups 12   outer |S| 40.09994
+  J=0.166925532987187   gain=+5.551e-17   movement=0.1348393877   estimation=0.0320861452
+  MOVE phase ended at step 0311   accepted=30   step halvings=314   line search exhausted
+  Phase gain=+6.621e-08   J=0.166925532987187   sites=192
+--------------------------------------------------------------------------------------
+Step 0312   REBALANCE  redistribute the fixed budget across separated groups
+  Sites 192   stored 96/96   groups 12   outer |S| 40.09989
+  J=0.166925436899766   gain=+9.609e-08   movement=0.1348391898   estimation=0.0320862471
+Step 0318   MOVE       joint site and cut update 300
+  Sites 192   stored 96/96   groups 12   outer |S| 40.09521
+  J=0.166925436805335   gain=+4.091e-14   movement=0.1348392100   estimation=0.0320862268
+  MOVE phase ended at step 0327   accepted=15   step halvings=0   predicted gain below 3e-17
+  Phase gain=+9.456e-11   J=0.166925436805206   sites=192
+  REBALANCE rejected   proposed J=0.166925436856832   insufficient decrease
+--------------------------------------------------------------------------------------
+END SEARCH   merge=5   move=309   tail=4   split=8   rebalance=1
+  budget reached   192 sites   J=0.968366679855 -> 0.166925436805206   total gain=+8.014412e-01
+
+======================================================================================
+1D EXPORT   k=0.2   selected central site   sites=191   atomic J=0.166924971574903
+======================================================================================
+  COMPRESS   96 -> 32 stored sites   adjacent joins=64   affine=True
+  REFINE cuts   pass 1/6   left to right   moved=3
+  REFINE cuts   pass 2/6   right to left   moved=1
+  REFINE cuts   pass 3/6   left to right   moved=0
+  RESCORE atomic      J=0.166924971574904   motion=0.1348404845   estimation=0.0320844870
+    grid difference=4.241e-12   sender RMS distance from linear=1.84508
+  RESCORE tangent     J=0.166922310199577   motion=0.1348352548   estimation=0.0320870554
+    grid difference=4.241e-12   sender RMS distance from linear=1.84505
+  RESCORE compressed  J=0.166922310202362   motion=0.1348352548   estimation=0.0320870554
+    grid difference=4.241e-12   sender RMS distance from linear=1.84505
+  SELECT tangent   best numerical J=0.166922310199577   allowance=4.241e-12   linear J=0.960000000000000
+
+======================================================================================
+CLASSICAL COSTS   scalar candidates
+======================================================================================
+Linear reference   0.960000000
+1D atomic       0.166924972    Gaussian quadrature
+1D tangent      0.166922310    Gaussian quadrature
+1D compressed   0.166922310    Gaussian quadrature
+
+======================================================================================
+2D SEARCH   k=0.2   sigma=5   lattice=A2   seed=1010200
+======================================================================================
+  TRAIN   4,096 source and noise pairs   seven spacings followed by two local rounds
+  Trial 01   SPACING    spacing=5.56000   gain=0.996000   slope=0.033846   train J=0.2404713289   new best
+  Trial 02   SPACING    spacing=6.25500   gain=0.996000   slope=0.033846   train J=0.1704586750   new best
+  Trial 03   SPACING    spacing=6.67200   gain=0.996000   slope=0.033846   train J=0.1547289171   new best
+  Trial 04   SPACING    spacing=6.95000   gain=0.996000   slope=0.033846   train J=0.1520606691   new best
+  Trial 05   SPACING    spacing=7.22800   gain=0.996000   slope=0.033846   train J=0.1535817446   retain incumbent
+  Trial 06   SPACING    spacing=7.64500   gain=0.996000   slope=0.033846   train J=0.1622156867   retain incumbent
+  Trial 07   SPACING    spacing=8.34000   gain=0.996000   slope=0.033846   train J=0.1858441437   retain incumbent
+  Trial 08   TUNE 0.04  spacing=6.95000   gain=1.008000   slope=0.033846   train J=0.1523524112   retain incumbent
+  Trial 09   TUNE 0.04  spacing=6.95000   gain=0.984000   slope=0.033846   train J=0.1524470900   retain incumbent
+  Trial 10   TUNE 0.04  spacing=6.95000   gain=0.996000   slope=0.073846   train J=0.1567481297   retain incumbent
+  Trial 11   TUNE 0.04  spacing=6.95000   gain=0.996000   slope=0.000000   train J=0.1564872043   retain incumbent
+  Trial 12   TUNE 0.012 spacing=6.95000   gain=0.999600   slope=0.033846   train J=0.1520778792   retain incumbent
+  Trial 13   TUNE 0.012 spacing=6.95000   gain=0.992400   slope=0.033846   train J=0.1521045368   retain incumbent
+  Trial 14   TUNE 0.012 spacing=6.95000   gain=0.996000   slope=0.045846   train J=0.1523536279   retain incumbent
+  Trial 15   TUNE 0.012 spacing=6.95000   gain=0.996000   slope=0.021846   train J=0.1527397473   retain incumbent
+  REFIT Bob   8,192 fresh pairs   original decoder weight=1.00007954   observation weight=-0.00006049
+  VALIDATE   four fresh scrambles of 4,096 pairs per decoder
+    raw    J=0.1514242396   SE=2.810e-04
+    refit  J=0.1514243000   SE=2.810e-04
+  SELECT raw   best mean + 2 SE=0.1519862633   linear J=0.9600000000
+  TEST   d=2   blocks=1   selected=raw   eight independent scrambles
+    Scramble 1/8   n=8,192   raw J=0.153006266   refit J=0.153006325
+    Scramble 2/8   n=8,192   raw J=0.152428528   refit J=0.152428615
+    Scramble 3/8   n=8,192   raw J=0.151939370   refit J=0.151939337
+    Scramble 4/8   n=8,192   raw J=0.151440914   refit J=0.151440906
+    Scramble 5/8   n=8,192   raw J=0.151184427   refit J=0.151184281
+    Scramble 6/8   n=8,192   raw J=0.152137897   refit J=0.152137930
+    Scramble 7/8   n=8,192   raw J=0.151019716   refit J=0.151019824
+    Scramble 8/8   n=8,192   raw J=0.152137294   refit J=0.152137335
+  RESULT   raw   J=0.1519118016   integration SE=2.358e-04   paired refit gain=-1.739e-08
+
+======================================================================================
+3D SEARCH   k=0.2   sigma=5   lattice=D   seed=1010300
+======================================================================================
+  TRAIN   4,096 source and noise pairs   seven spacings followed by two local rounds
+  Trial 01   SPACING    spacing=5.76000   gain=0.996000   slope=0.033846   train J=0.2228348258   new best
+  Trial 02   SPACING    spacing=6.48000   gain=0.996000   slope=0.033846   train J=0.1594522886   new best
+  Trial 03   SPACING    spacing=6.91200   gain=0.996000   slope=0.033846   train J=0.1466174440   new best
+  Trial 04   SPACING    spacing=7.20000   gain=0.996000   slope=0.033846   train J=0.1450481176   new best
+  Trial 05   SPACING    spacing=7.48800   gain=0.996000   slope=0.033846   train J=0.1468880009   retain incumbent
+  Trial 06   SPACING    spacing=7.92000   gain=0.996000   slope=0.033846   train J=0.1555496321   retain incumbent
+  Trial 07   SPACING    spacing=8.64000   gain=0.996000   slope=0.033846   train J=0.1795960126   retain incumbent
+  Trial 08   TUNE 0.04  spacing=7.20000   gain=1.008000   slope=0.033846   train J=0.1454221011   retain incumbent
+  Trial 09   TUNE 0.04  spacing=7.20000   gain=0.984000   slope=0.033846   train J=0.1453084077   retain incumbent
+  Trial 10   TUNE 0.04  spacing=7.20000   gain=0.996000   slope=0.073846   train J=0.1498756734   retain incumbent
+  Trial 11   TUNE 0.04  spacing=7.20000   gain=0.996000   slope=0.000000   train J=0.1490227137   retain incumbent
+  Trial 12   TUNE 0.012 spacing=7.20000   gain=0.999600   slope=0.033846   train J=0.1450949940   retain incumbent
+  Trial 13   TUNE 0.012 spacing=7.20000   gain=0.992400   slope=0.033846   train J=0.1450583517   retain incumbent
+  Trial 14   TUNE 0.012 spacing=7.20000   gain=0.996000   slope=0.045846   train J=0.1454313370   retain incumbent
+  Trial 15   TUNE 0.012 spacing=7.20000   gain=0.996000   slope=0.021846   train J=0.1455992380   retain incumbent
+  REFIT Bob   8,192 fresh pairs   original decoder weight=1.00006380   observation weight=-0.00011378
+  VALIDATE   four fresh scrambles of 4,096 pairs per decoder
+    raw    J=0.1448552006   SE=3.188e-04
+    refit  J=0.1448552088   SE=3.188e-04
+  SELECT raw   best mean + 2 SE=0.1454928164   linear J=0.9600000000
+  TEST   d=3   blocks=1   selected=raw   eight independent scrambles
+    Scramble 1/8   n=8,192   raw J=0.144022461   refit J=0.144022290
+    Scramble 2/8   n=8,192   raw J=0.144532706   refit J=0.144532971
+    Scramble 3/8   n=8,192   raw J=0.144141454   refit J=0.144141794
+    Scramble 4/8   n=8,192   raw J=0.145352958   refit J=0.145353433
+    Scramble 5/8   n=8,192   raw J=0.144941018   refit J=0.144941075
+    Scramble 6/8   n=8,192   raw J=0.145341937   refit J=0.145341897
+    Scramble 7/8   n=8,192   raw J=0.143879463   refit J=0.143879282
+    Scramble 8/8   n=8,192   raw J=0.142630906   refit J=0.142630783
+  RESULT   raw   J=0.1443553630   integration SE=3.190e-04   paired refit gain=-7.755e-08
+
+======================================================================================
+DEMO RESULTS   cost per coordinate
+======================================================================================
+Linear reference   0.960000000
+1D tangent      0.166922310    Gaussian quadrature
+2D triangular   0.151911802    integration SE 0.000236
+3D checkerboard 0.144355363    integration SE 0.000319
+
+======================================================================================
+COMPLETE   demo
+======================================================================================

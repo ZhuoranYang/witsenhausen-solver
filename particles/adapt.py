@@ -86,6 +86,7 @@ def solve(
     tail_budget=None,
     rebalance=True,
     adaptive=True,
+    progress=None,
 ):
     if half < 1:
         raise ValueError("At least one site on the nonnegative half required")
@@ -95,7 +96,12 @@ def solve(
     e = evaluate(model, state)
     history = []
 
+    if progress:
+        progress.start(model, half, center)
+
     def record(state, e, op="move", **params):
+        if progress:
+            progress.state(state, e, op, params)
         if trace:
             history.append(
                 dict(
@@ -112,21 +118,28 @@ def solve(
     record(state, e, "start")
 
     def moves(state, n):
-        return relax(model, state, n, record if trace else None)
+        return relax(
+            model, state, n, record if trace or progress else None, progress=progress
+        )
 
-    def best(candidates):
+    def best(candidates, action):
+        tested = 0
         answer = None
         bestcost = e.cost
         for trial, details in candidates:
+            tested += 1
             result = evaluate(model, trial)
             if result.cost < bestcost - 5e-16:
                 answer = trial, result, details
                 bestcost = result.cost
+        if progress:
+            status = "accept best" if answer else "no improving proposal"
+            progress.line(f"  {action} scan   candidates={tested}   {status}")
         return answer
 
     if merge:
         while True:
-            found = best(merges(state, e))
+            found = best(merges(state, e), "MERGE")
             if not found:
                 break
             state, e, params = found
@@ -135,7 +148,7 @@ def solve(
     births = 0
     while len(state.s) < half:
         if merge:
-            found = best(merges(state, e))
+            found = best(merges(state, e), "MERGE")
             if found:
                 state, e, params = found
                 record(state, e, "merge", **params)
@@ -143,7 +156,7 @@ def solve(
                 continue
         if not grow_tail or (tail_budget is not None and births >= tail_budget):
             break
-        found = best(tails(model, state))
+        found = best(tails(model, state), "TAIL")
         if not found:
             break
         state, e, params = found
@@ -158,6 +171,8 @@ def solve(
                 new = evaluate(model, trial)
                 if new.cost < e.cost:
                     break
+            if progress:
+                progress.line(f"  SPLIT rejected   batch={batch}   next={batch // 2}")
             batch //= 2
         if not batch:
             break
@@ -171,10 +186,16 @@ def solve(
                 break
             new = evaluate(model, trial)
             if new.cost >= e.cost - 1e-16:
+                if progress:
+                    progress.line(
+                        f"  REBALANCE rejected   proposed J={new.cost:.15f}   insufficient decrease"
+                    )
                 break
             state, e = trial, new
             record(state, e, "rebalance")
             state, e = moves(state, 30)
+    if progress:
+        progress.finish(state, e)
     return state, e, history
 
 

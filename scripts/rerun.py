@@ -24,6 +24,9 @@ def main():
     from particles.controls import run as controls
 
     from particles.quadrature import evaluate
+    from particles.progress import Progress
+
+    progress = Progress()
 
     report = dict(
         python=sys.version.split()[0],
@@ -45,7 +48,7 @@ def main():
         ]:
             k = j / 10
             for limit in sorted({360, 2048, dense}):
-                run(Model(k), limit, trace=limit == 360)
+                run(Model(k), limit, trace=limit == 360, progress=progress)
             for limit in sorted({2048, dense}):
                 for n in sorted(
                     ({360, budget} if limit == dense else {360})
