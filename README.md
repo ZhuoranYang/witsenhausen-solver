@@ -9,6 +9,7 @@ Scalar experiments, 26 December 2026. [Illustrated report](output/pdf/particle-s
 3. [Inspect the ablation](docs/ablation.md) for matched starts, eight support controls, flat and affine exports, and failures.
 4. [Explore the vector pilot](docs/vector.md) for 2D and 3D policies, held-out estimates and a dimension-dependent alphabet bound.
 5. [Compare lattice and particle controllers](docs/lattices.md) from 1D to 5D, with 8D, 16D and 32D extensions. Includes matched 9-site and 25-site controls, local table compression and an independent evaluation.
+6. [Learn the signal law and Bob’s decoder](docs/learning.md) with paired polynomial tests and a data-driven 16D codebook.
 
 ## Scalar solver
 
