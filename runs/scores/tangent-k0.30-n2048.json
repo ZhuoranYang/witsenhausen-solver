@@ -1,0 +1,27 @@
+{
+  "file": "k0.30-n2048.json",
+  "mode": "tangent",
+  "sha256": "0f83fc9ba2898d02398f1e2c75b870b345f4314cde8dccba0445966b6b4a4ed6",
+  "generated": "2026-12-18T15:16:22Z",
+  "reference": 0.31484532669099385,
+  "excess": 3.2085445411667024e-14,
+  "margin": 2.0161357117063473e-13,
+  "rank": 1,
+  "tied": true,
+  "record": "kaiqing-zhang-optimal",
+  "result": {
+    "k": 0.3,
+    "sigma": 5.0,
+    "cost": 0.31484532669102594,
+    "stage1": 0.23701630727542863,
+    "power": 2.6335145252825405,
+    "mmse": 0.07782901941559733,
+    "second_moment": 27.432685952007287,
+    "mean_x1": -4.440892098500626e-16,
+    "error_estimate": 7.160655545477328e-14,
+    "quadrature_error": 2.7755575615628914e-17,
+    "n_pieces": 4095,
+    "n_nodes": 26912,
+    "evaluator_version": "1.1.0"
+  }
+}

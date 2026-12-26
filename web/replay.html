@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How signal clusters form · Witsenhausen</title>
+<style>
+:root{--ink:#304943;--muted:#657570;--bg:#f5f3ed;--card:#fffef9;--sage:#638c80;--clay:#b3694a;--line:#d9ddd3}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:30px 26px}header,section,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+h1,h2,p{margin:0}h1{font:40px/1.25 Georgia,serif;letter-spacing:-1px}h2{font:24px/1.4 Georgia,serif}
+p{color:var(--muted);font-size:14px}small{font-weight:650;text-transform:uppercase;letter-spacing:1.6px;font-size:11px;color:var(--muted)}
+button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid #c8cfc3;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover{background:#ebede5}button:disabled{opacity:.45}#play{color:white;background:var(--ink);width:82px}
+section{margin:20px 0 16px;padding:13px 0;border-block:1px solid var(--line)}strong{display:block;font:26px/1.4 Georgia,serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{border:1px solid var(--line);padding:15px 19px;background:var(--card);border-radius:14px}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible;fill:var(--muted)}.timeline{margin-top:14px}#cost{cursor:pointer}
+input{min-width:110px;flex:1;accent-color:var(--sage);cursor:pointer}#readout{margin:12px 0 6px;color:var(--ink);min-height:24px}
+footer{margin-top:12px;color:var(--muted);font-size:13px}#action{color:var(--clay)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:18px 12px}article{padding:12px}h1{font-size:32px}strong{font-size:20px}#bar{flex-basis:100%}#cost{height:88px}}
+</style>
+<main>
+<header><div><small>Witsenhausen &nbsp; / &nbsp; Scalar particle experiment</small><h1>How signal clusters form</h1></div>
+<label>Movement price &nbsp; <select id="k"></select></label></header>
+<section>
+<div><small>Last operation</small><strong id="action"></strong></div>
+<div><small>Particles</small><strong id="count"></strong></div>
+<div><small>Clusters</small><strong id="groups"></strong></div>
+<div><small>Atomic cost</small><strong id="loss"></strong></div>
+</section>
+<div class="grid">
+<article><h2>From source to signal</h2>
+<p>Each vertical strip of inputs sends one value.</p>
+<svg id="map" viewBox="0 0 460 291" aria-label="Source to signal staircase"></svg>
+<p>Teal shows Alice’s map. The diagonal shows zero movement. Both axes show the central region.</p></article>
+<article><div class="row"><h2>Signal law Q</h2><select id="view"><option value="all">Central region</option><option value="zoom">First cluster</option></select></div>
+<p>Height gives the probability of each signal.</p><svg id="law" viewBox="0 0 460 291" aria-label="Atomic law with stem height proportional to probability"></svg>
+<p>The vertical scale adjusts to each frame. Zoom in to see the individual particles inside a cluster.</p></article>
+</div>
+<article class="timeline">
+<div class="row"><h2>Optimization path</h2><small id="index"></small></div>
+<p id="readout"></p>
+<svg id="cost" viewBox="0 0 940 82" preserveAspectRatio="none" aria-label="Log cost difference from the final atomic cost"></svg>
+<div class="row"><button id="play">Play</button><button id="prev">Back</button><input aria-label="Keyframe" id="bar" type="range" min="0"><button id="next">Next</button><button id="end">Final</button></div>
+</article>
+<footer>Selected accepted steps · σ = 5 · unit noise · cost gap to last frame on a log scale, floored at 10⁻¹². Each group of signals separated from the next by more than one noise standard deviation counts as a cluster. No slope reconstruction is shown.</footer>
+</main>
+<script type="application/json" id="trace">__TRACE__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('trace').textContent),sage='#4f8175',ink='#324d47',clay='#b56748',grid='#e4e7df';
+let h,i,timer;
+const line=(a,b,c,d,color=grid,w=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'"/>';
+const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,r,c,t='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"><title>'+t+'</title></circle>';
+const desc={start:'Initialize',merge:'Merge clusters',move:'Gradient step',tail:'Split tail',split:'Split cells',rebalance:'Rebalance'};
+function render(n){
+ i=Number(n);$('bar').value=i;
+ let a=h[i],s=a.sites,b=a.cuts,w=a.weights,N=s.length,pos=s[0]===0?1:0,g=s.findIndex((v,j)=>j>0&&v-s[j-1]>1);
+ let sites=s.slice(pos).reverse().map(v=>-v).concat(s),weight=w.slice(pos).reverse().concat(w);
+ if(pos)weight[N-1]*=2;
+ let edges=b.slice().reverse().map(v=>-v).concat(pos?[]:[0],b);
+ let clusters=1+sites.filter((v,j)=>j&&v-sites[j-1]>1).length;
+ $('action').textContent=desc[a.operation];$('groups').textContent=clusters;$('loss').textContent=a.cost.toFixed(11);$('count').textContent=a.count;
+ $('index').textContent='Frame '+(i+1)+' of '+h.length+' · accepted step '+a.step;
+ const status={start:'Start with many nearby pairs of particles. The same input distribution is used throughout.',
+ merge:'Pool two neighboring groups and their reflections. Their source intervals combine and their probability is preserved.',
+ tail:'Divide the outer cell. A new particle takes the distant inputs if that lowers total cost.',
+ move:'Move signal positions and input boundaries downhill, then recompute Bob’s posterior.',
+ split:'Subdivide the cells with the largest estimated local benefit. Added '+(a.added||0)+' pairs.',
+ rebalance:'Reallocate a fixed number of particles across groups using the local curvature.'};
+ $('readout').textContent=status[a.operation];
+ let X=v=>47+(v+16)*12.5,Y=v=>248-(v+16)*7;
+ let m='',q='';
+ for(let v=-16;v<=16;v+=8)m+=line(X(v),Y(-16),X(v),Y(16))+line(X(-16),Y(v),X(16),Y(v))+text(X(v),267,v)+text(37,Y(v)+4,v,'end');
+ m+=line(X(-16),Y(-16),X(16),Y(16),'#b9bbb3',1.6)+text(247,289,'Source position x')+text(47,14,'Signal s','start');
+ sites.forEach((v,j)=>{
+ let l=Math.max(-16,edges[j-1]??-16),r=Math.min(16,edges[j]??16);
+ if(l>=r||Math.abs(v)>16)return;
+ m+=line(X(l),Y(v),X(r),Y(v),sage,3);
+ if(j&&l>-16)m+=line(X(l),Y(Math.max(-16,sites[j-1])),X(l),Y(v),sage,1);
+ });$('map').innerHTML=m;
+ let lo=-16,hi=16;
+ if($('view').value==='zoom'){
+ let right=s[(g<0?s.length:g)-1],pad=Math.max(.003,.08*(right-s[0]));
+ lo=s[0]-pad;hi=right+pad;
+ }
+ const shown=sites.map((v,j)=>j).filter(j=>sites[j]>=lo&&sites[j]<=hi),top=Math.max(...shown.map(j=>weight[j]))*1.08;
+ const U=v=>55+390*(v-lo)/(hi-lo),V=p=>248-224*p/top;
+ for(let t=0;t<5;t++){
+ let v=lo+(hi-lo)*t/4,p=top*t/4;
+ q+=line(55,V(p),445,V(p))+text(U(v),267,+v.toFixed(hi-lo<.1?4:2))+text(47,V(p)+4,(p*100).toFixed(top<.1?2:1)+'%','end');
+ }
+ shown.forEach(j=>{let v=sites[j],p=weight[j];q+=line(U(v),248,U(v),V(p),clay,1.6)+dot(U(v),V(p),shown.length>80?1.9:3.8,clay,'Signal '+v.toFixed(6)+' · mass '+p.toPrecision(4))});
+ $('law').innerHTML=q+text(250,289,'Signal position s')+text(55,14,'Mass','start');
+ const gap=h.map(r=>Math.log10(Math.max(1e-12,r.cost-h[h.length-1].cost)));
+ const x=j=>8+924*j/(h.length-1),y=j=>8+64*(gap[0]-gap[j])/(gap[0]+12);
+ let path='';
+ h.forEach((r,j)=>{if(j)path+=line(x(j-1),y(j-1),x(j),y(j),j<=i?sage:'#c1c8c4',2);
+ if(r.operation!=='move')path+=dot(x(j),y(j),3,r.operation==='merge'?clay:ink,desc[r.operation])});
+ $('cost').innerHTML=path+line(x(i),3,x(i),79,clay,1.6)+dot(x(i),y(i),5.5,clay);
+ $('prev').disabled=i===0;$('next').disabled=i===h.length-1;
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function go(n){stop();render(Math.max(0,Math.min(n,h.length-1)))}
+function choose(){h=data[$('k').value];$('bar').max=h.length-1;go(0)}
+for(let k of Object.keys(data))$('k').add(new Option('k = '+k,k));
+$('k').value='0.2';$('k').onchange=choose;$('view').onchange=()=>render(i);$('bar').oninput=e=>go(+e.target.value);
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('end').onclick=()=>go(h.length-1);
+$('play').onclick=()=>{if(timer)return stop();if(i===h.length-1)render(0);$('play').textContent='Pause';timer=setInterval(()=>{render(i+1);if(i===h.length-1)stop()},480)};
+$('cost').onclick=e=>go(Math.round((h.length-1)*(e.clientX-e.currentTarget.getBoundingClientRect().left)/e.currentTarget.getBoundingClientRect().width));
+choose();
+</script></html>
