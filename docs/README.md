@@ -37,6 +37,14 @@ The two inputs lie on the floor of each plot. The height shows one output. Read 
 
 [Download the interactive mesh](mesh.html) and open it locally. Drag any surface to rotate all four, or select **From above** to inspect the cells. The plot clips Alice’s exact affine patches at the edges of the viewing window. Bob’s surface uses an 81 × 81 grid of model estimates.
 
+## How should Alice spend a particle budget?
+
+Give Alice 14 signals at the classical parameters. The original adaptive search costs 0.168596. Reallocating signals against Bob's response and refitting lowers the cost to **0.167410**. The new step uses additional computation. Each location can move freely, and the cap counts both signs.
+
+![Signal reallocation, savings across particle caps and costs on unseen Gaussian inputs](../runs/free/objective.png)
+
+Run `python -m particles --budget 14` after installation. [Follow a round](free.md) · [Check the guarantees](free-bounds.md) · [See all 52 fits](../runs/free/README.md)
+
 ## Search longer, add signals or collect data?
 
 [Work through a small example](menu.md) where we can compute the best cost on two different signal menus. Both optimal controllers use three signals. Adding two allowed positions changes which three Alice chooses, lowering the best cost from **0.193040 to 0.168335**. The source and sensor in this experiment are discrete.

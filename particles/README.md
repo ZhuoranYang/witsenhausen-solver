@@ -4,6 +4,7 @@
 
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
+| Fit and compress free particles | [Two-stage fit](scalar/free.py) and [response](scalar/response.py) | [Cells](scalar/transport.py), [guarantees](scalar/bounds.py) and [runs](../runs/free/README.md) |
 | Separate search, representation and learning | [Ordered search](scalar/menu.py) and [switch rule](scalar/menu_bounds.py) | [Runnable example](../docs/menu.md) and [experiment](experiments/menu.py) |
 | Verify the 28 tail improvements | [Search and interval bound](vector/tails.py) | [Experiment](../scripts/tails.py) and [derivation](../docs/tails.md) |
 | Learn without a linear benchmark | [`experiments/blind.py`](experiments/blind.py) | [Independent local fits](scalar/polish.py) and [shared merge](merge.py) |

@@ -75,6 +75,20 @@ def split(model, state, e, number, *, adaptive=True):
     return Law(sites, cuts, state.center)
 
 
+def starts(model, *, half=None, budget=None, **options):
+    """Original adaptive search with both central topologies.
+
+    'half' preserves the precision export convention. 'budget' caps the
+    total number of sites, including both signs and counting zero once.
+    """
+    if (half is None) == (budget is None):
+        raise ValueError("Specify either a half-budget or a total budget")
+    for center in (True, False):
+        count = half if budget is None else (budget + int(center)) // 2
+        if count:
+            yield solve(model, count, center, **options)
+
+
 def solve(
     model,
     half=360,
