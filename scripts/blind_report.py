@@ -5,12 +5,11 @@ import json
 from collections import Counter
 
 import numpy as np
-from matplotlib.colors import ListedColormap
 from matplotlib.figure import Figure
 
 from particles.experiments.blind import OUT, settings
 from particles.records.charts import plot, read
-from particles.records.palette import BLUE, ORANGE, INK, PAPER
+from particles.records.palette import BLUE, ORANGE, INK, PAPER, GREEN, MUTED
 from matplotlib.patches import Rectangle
 from particles.regimes import regime
 from particles.scalar.quadrature import ScalarPair
@@ -105,118 +104,130 @@ def compare(i, k, sigma, charts):
         yield row
 
 
+# The same numerical tie has different implications across the two regimes.
+OUTCOMES = {
+    "optimal": (BLUE, "white", "✓", "Matched optimum"),
+    "lower": (GREEN, "white", "↓", "Beat linear"),
+    "match": ("#f6dfad", "#71440b", "=", "Tied, missed target"),
+    "higher": (ORANGE, "white", "↑", "Higher cost"),
+}
+
+
+def outcome(linear_optimal, comparison):
+    if linear_optimal and comparison == "match":
+        return "optimal"
+    if linear_optimal and comparison == "lower":
+        raise ValueError("Review estimate below the known optimum before plotting")
+    return comparison
+
+
 def overview(rows):
-    fig = Figure(figsize=(11, 9.7), facecolor=PAPER)
-    fig.text(
-        0.045,
-        0.946,
-        "How does the fit compare with linear control?",
-        color=INK,
-        size=20,
-        weight="bold",
-    )
-    key_items = [
-        (BLUE, "white", "↓", "Lower cost"),
-        ("#e3e8ed", "#526479", "=", "Match within 10⁻¹²"),
-        (ORANGE, "white", "↑", "Higher cost"),
-    ]
-    for x, (color, fg, symbol, label) in zip((0.045, 0.32, 0.67), key_items):
-        fig.add_artist(
-            Rectangle(
-                (x, 0.884), 0.038, 0.031, transform=fig.transFigure, facecolor=color
-            )
-        )
-        fig.text(
-            x + 0.019,
-            0.9,
-            symbol,
-            size=14,
-            ha="center",
-            va="center",
-            weight="bold",
-            color=fg,
-        )
-        fig.text(x + 0.049, 0.9, label, size=12, va="center", color=INK)
     lookup = {(r["index"], r["d"]): r for r in rows}
-    order = sorted(
-        range(len(settings())),
-        key=lambda i: (
-            not lookup[i, 1]["linear_optimal"],
-            lookup[i, 1]["sigma"],
-            lookup[i, 1]["k"],
-        ),
+    panels = [
+        (0.205, "comparison", "Direct fit"),
+        (0.608, "block_comparison", "With block selection"),
+    ]
+    fig = Figure(figsize=(12, 11.6), facecolor=PAPER)
+    cell_w, cell_h = 0.0405, 0.0237
+
+    def box(x, y, w, h, color):
+        fig.add_artist(
+            Rectangle((x, y - h / 2), w, h, transform=fig.transFigure, facecolor=color)
+        )
+
+    def label(x, y, text, size=11, color=INK, align="left", weight="normal"):
+        fig.text(
+            x, y, text, size=size, color=color, ha=align, va="center", weight=weight
+        )
+
+    label(
+        0.03, 0.962, "When do the fits match or beat linear control?", 22, weight="bold"
     )
-    labels = [f"{lookup[i, 1]['k']:.6g}   /   {lookup[i, 1]['sigma']:g}" for i in order]
-    for left, key, title in [
-        (0.22, "comparison", "Direct fit"),
-        (0.62, "block_comparison", "With block selection"),
+    label(
+        0.03,
+        0.922,
+        "Blind fits across 23 settings and nine dimensions. The theory sets a different target for each group.",
+        12,
+        MUTED,
+    )
+    for x, (color, fg, symbol, title) in zip(
+        (0.03, 0.29, 0.50, 0.79), OUTCOMES.values()
+    ):
+        box(x, 0.879, 0.032, 0.026, color)
+        label(x + 0.016, 0.879, symbol, 13, fg, "center", "bold")
+        label(x + 0.041, 0.879, title, 11.5)
+
+    y = 0.821
+    for optimal, tint, accent, title, success in [
+        (True, "#e0edf7", BLUE, "Linear is optimal", "optimal"),
+        (False, "#dcefe8", GREEN, "Linear is suboptimal", "lower"),
     ]:
-        ax = fig.add_axes([left, 0.09, 0.35, 0.725])
-        m = np.array(
-            [
-                [{"lower": 0, "match": 1, "higher": 2}[lookup[i, d][key]] for d in DIMS]
-                for i in order
+        indices = sorted(
+            (
+                i
+                for i in range(len(settings()))
+                if lookup[i, 1]["linear_optimal"] == optimal
+            ),
+            key=lambda i: (lookup[i, 1]["sigma"], lookup[i, 1]["k"]),
+        )
+        box(0.03, y, 0.942, 0.052, tint)
+        label(0.041, y + 0.009, title, 11.3, accent, weight="bold")
+        label(0.041, y - 0.010, "Match its cost" if optimal else "Beat its cost", 10.8)
+        label(0.081, y - 0.044, "k", 11, align="center", weight="bold")
+        label(0.154, y - 0.044, "σ", 11, align="center", weight="bold")
+        for left, key, name in panels:
+            cells = [
+                [outcome(optimal, lookup[i, d][key]) for d in DIMS] for i in indices
             ]
-        )
-        ax.imshow(
-            m,
-            cmap=ListedColormap([item[0] for item in key_items]),
-            vmin=0,
-            vmax=2,
-            aspect="auto",
-        )
-        for (i, j), v in np.ndenumerate(m):
-            _, fg, symbol, _ = key_items[v]
-            ax.text(
-                j, i, symbol, ha="center", va="center", weight="bold", size=11, color=fg
+            hits = sum(item == success for row in cells for item in row)
+            total = len(indices) * len(DIMS)
+            label(left, y, name, 12, weight="bold")
+            verb = "matched" if optimal else "better"
+            label(
+                left + len(DIMS) * cell_w - 0.007,
+                y,
+                f"{hits} / {total} {verb}",
+                12,
+                accent,
+                "right",
+                "bold",
             )
-        ax.set_xticks(range(len(DIMS)), DIMS)
-        ax.xaxis.tick_top()
-        ax.set_yticks(range(len(order)), labels if left < 0.5 else [])
-        ax.tick_params(labelsize=10, length=0, colors=INK, pad=6)
-        ax.set_title(title + " by dimension", pad=13, color=INK, weight="bold", size=12)
-        boundary = sum(lookup[i, 1]["linear_optimal"] for i in order) - 1
-        for j in range(len(order) - 1):
-            ax.axhline(
-                j + 0.5,
-                lw=3 if j == boundary else 0.8,
-                color=INK if j == boundary else PAPER,
+            for j, d in enumerate(DIMS):
+                x = left + (j + 0.5) * cell_w
+                label(x, y - 0.044, f"{d}D", 10, align="center", weight="bold")
+                for n, row in enumerate(cells):
+                    mid = y - 0.068 - n * cell_h
+                    color, fg, symbol, _ = OUTCOMES[row[j]]
+                    box(x - cell_w / 2, mid, cell_w - 0.0013, cell_h - 0.0013, color)
+                    label(x, mid, symbol, 11.5, fg, "center", "bold")
+        for n, i in enumerate(indices):
+            mid = y - 0.068 - n * cell_h
+            record = lookup[i, 1]
+            box(0.03, mid, 0.16, cell_h - 0.0013, tint)
+            k = (
+                f"{record['k']:.5f}*"
+                if record["k"] == record["critical"]
+                else f"{record['k']:g}"
             )
-        for j in range(len(DIMS) - 1):
-            ax.axvline(j + 0.5, lw=0.8, color=PAPER)
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-    fig.text(0.164, 0.842, "k  /  σ", ha="right", size=11, weight="bold", color=INK)
-    fig.text(
-        0.038,
-        0.652,
-        "Linear optimal",
-        rotation=90,
-        ha="center",
-        va="center",
-        color=INK,
-        weight="bold",
-        size=12,
+            label(0.081, mid, k, 10.5, align="center")
+            label(0.154, mid, f"{record['sigma']:g}", 10.5, align="center")
+        y -= 0.068 + cell_h * len(indices) + 0.041
+
+    label(
+        0.03,
+        0.047,
+        "A match means per-coordinate costs agree within 10⁻¹².  * marks a threshold price, shown rounded.",
+        11,
+        MUTED,
     )
-    fig.text(
-        0.038,
-        0.296,
-        "Nonlinear improvement known",
-        rotation=90,
-        ha="center",
-        va="center",
-        color=INK,
-        weight="bold",
-        size=12,
+    label(
+        0.03,
+        0.024,
+        "Cells show point estimates. See the tables for integration uncertainty. Direct 32D and 64D fits repeat 16D blocks.",
+        10.5,
+        MUTED,
     )
-    fig.text(
-        0.045,
-        0.032,
-        "Costs per coordinate. The tables give integration uncertainty. Direct fits in 32D and 64D reuse 16D blocks.",
-        size=10,
-        color=INK,
-    )
-    fig.savefig(OUT / "comparison.png", dpi=135)
+    fig.savefig(OUT / "comparison.png", dpi=150)
 
 
 def report(charts=True):
@@ -239,7 +250,7 @@ def report(charts=True):
         "",
         " · ".join(f"[{d}D](#{d}d)" for d in DIMS),
         "",
-        "![Cost comparisons for every setting](comparison.png)",
+        "![Both fits match linear in 90 of 90 linear-optimal cases. Where linear is suboptimal, direct fits beat it in 78 of 117 cases and block selection in 89 of 117.](comparison.png)",
         "",
         "The direct columns use the indicated dimension, with repeated 16D controllers at 32D and 64D. The block column permits smaller fitted policies. SE describes integration uncertainty for the direct estimate. A dash denotes quadrature or an analytic evaluation. The CSV adds block widths and SE, scalar grid checks, the pre-merge cost and local-fit errors. Displayed digits identify the numerical output. Differences below the integration uncertainty are unresolved.",
         "",

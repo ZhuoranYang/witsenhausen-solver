@@ -95,7 +95,7 @@ The full algorithm also tries a learned one-cell merge. It matched the linear co
 
 A [separate tail experiment](tails.md) gives an explicit nonlinear policy beating the best linear cost in **all 28 remaining matches**. It uses the exact linear gains and changes the rule on a rare event. The guaranteed savings are too small to resolve in the table. [Policies and verification](../runs/tails/README.md)
 
-![Linear and particle cost comparisons for 23 settings in nine dimensions](../runs/blind/comparison.png)
+![Both fits match linear in 90 of 90 linear-optimal cases. Where linear is suboptimal, direct fits beat it in 78 of 117 cases and block selection in 89 of 117.](../runs/blind/comparison.png)
 
 [All 207 comparisons with theorem labels](../runs/blind/README.md) · [What the algorithm learned and where it failed](blind.md) · [Full precision CSV](../runs/blind/results.csv)
 
@@ -122,7 +122,7 @@ The demo fits the small scalar search and both classical lattice policies from s
 | Can I reproduce the large scalar runs at all five prices? | `python scripts/experiments.py precision` |
 | Do the mathematical and numerical checks pass? | `python -m pytest -q` |
 
-The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/precision/reproduction.json). The figures can be rebuilt without rerunning the searches. For the run plots and the comparison with linear control, use `python -m scripts.archive`. Redraw the tail search with `python -m scripts.tails --plot`. The shared [palette](../particles/records/palette.py) pairs colors with symbols or direct labels. In the comparison grid, ↓ means lower cost, = means agreement within 10⁻¹² and ↑ means higher cost.
+The full runs refresh their corresponding local artifacts. The precision check compares exact file hashes and is sensitive to the [numerical environment](../runs/precision/reproduction.json). The figures can be rebuilt without rerunning the searches. For the run plots and the comparison with linear control, use `python -m scripts.archive`. Redraw the tail search with `python -m scripts.tails --plot`. The shared [palette](../particles/records/palette.py) pairs colors with symbols or direct labels. In the comparison grid, ✓ marks a match to the known optimum and ↓ marks a lower cost than linear. An = marks a tie where a better policy exists. An ↑ marks higher cost. The tolerance for a match is 10⁻¹² per coordinate.
 
 ### Follow a run
 

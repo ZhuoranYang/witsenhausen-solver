@@ -129,3 +129,22 @@ def test_refine_classical_branches():
     assert json.loads(log.rows[-1]["details"])["residual"] < 1e-9
     with pytest.raises(ValueError):
         export(curves, 2)
+
+
+def test_chart_targets_depend_on_optimality():
+    pytest.importorskip("matplotlib")
+    from collections import Counter
+    from scripts.blind_report import outcome
+
+    with (blind.OUT / "results.csv").open() as file:
+        rows = list(csv.DictReader(file))
+    for key, expected in [
+        ("comparison", dict(optimal=90, lower=78, match=36, higher=3)),
+        ("block_comparison", dict(optimal=90, lower=89, match=28)),
+    ]:
+        assert (
+            Counter(outcome(r["linear_optimal"] == "True", r[key]) for r in rows)
+            == expected
+        )
+    with pytest.raises(ValueError, match="known optimum"):
+        outcome(True, "lower")
