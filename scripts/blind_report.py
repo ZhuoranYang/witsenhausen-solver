@@ -9,7 +9,9 @@ from matplotlib.colors import ListedColormap
 from matplotlib.figure import Figure
 
 from particles.experiments.blind import OUT, settings
-from particles.records.charts import CLAY, INK, PAPER, SAGE, plot, read
+from particles.records.charts import plot, read
+from particles.records.palette import BLUE, ORANGE, INK, PAPER
+from matplotlib.patches import Rectangle
 from particles.regimes import regime
 from particles.scalar.quadrature import ScalarPair
 from particles.vector.compose import partition
@@ -108,18 +110,33 @@ def overview(rows):
     fig.text(
         0.045,
         0.946,
-        "Can the fit recover the linear policy?",
+        "How does the fit compare with linear control?",
         color=INK,
         size=20,
         weight="bold",
     )
-    fig.text(
-        0.045,
-        0.906,
-        "Teal  ·  lower cost       Stone  ·  agrees within 10⁻¹²       Clay  ·  higher cost",
-        size=12,
-        color=INK,
-    )
+    key_items = [
+        (BLUE, "white", "↓", "Lower cost"),
+        ("#e3e8ed", "#526479", "=", "Match within 10⁻¹²"),
+        (ORANGE, "white", "↑", "Higher cost"),
+    ]
+    for x, (color, fg, symbol, label) in zip((0.045, 0.32, 0.67), key_items):
+        fig.add_artist(
+            Rectangle(
+                (x, 0.884), 0.038, 0.031, transform=fig.transFigure, facecolor=color
+            )
+        )
+        fig.text(
+            x + 0.019,
+            0.9,
+            symbol,
+            size=14,
+            ha="center",
+            va="center",
+            weight="bold",
+            color=fg,
+        )
+        fig.text(x + 0.049, 0.9, label, size=12, va="center", color=INK)
     lookup = {(r["index"], r["d"]): r for r in rows}
     order = sorted(
         range(len(settings())),
@@ -143,18 +160,28 @@ def overview(rows):
         )
         ax.imshow(
             m,
-            cmap=ListedColormap([SAGE, "#dcd7cb", CLAY]),
+            cmap=ListedColormap([item[0] for item in key_items]),
             vmin=0,
             vmax=2,
             aspect="auto",
         )
+        for (i, j), v in np.ndenumerate(m):
+            _, fg, symbol, _ = key_items[v]
+            ax.text(
+                j, i, symbol, ha="center", va="center", weight="bold", size=11, color=fg
+            )
         ax.set_xticks(range(len(DIMS)), DIMS)
         ax.xaxis.tick_top()
         ax.set_yticks(range(len(order)), labels if left < 0.5 else [])
         ax.tick_params(labelsize=10, length=0, colors=INK, pad=6)
         ax.set_title(title + " by dimension", pad=13, color=INK, weight="bold", size=12)
+        boundary = sum(lookup[i, 1]["linear_optimal"] for i in order) - 1
         for j in range(len(order) - 1):
-            ax.axhline(j + 0.5, lw=3 if j == 9 else 0.8, color=INK if j == 9 else PAPER)
+            ax.axhline(
+                j + 0.5,
+                lw=3 if j == boundary else 0.8,
+                color=INK if j == boundary else PAPER,
+            )
         for j in range(len(DIMS) - 1):
             ax.axvline(j + 0.5, lw=0.8, color=PAPER)
         for spine in ax.spines.values():
@@ -185,7 +212,7 @@ def overview(rows):
     fig.text(
         0.045,
         0.032,
-        "Point estimates per coordinate. See the tables for integration SE. The direct 32D and 64D tests reuse 16D blocks.",
+        "Costs per coordinate. The tables give integration uncertainty. Direct fits in 32D and 64D reuse 16D blocks.",
         size=10,
         color=INK,
     )

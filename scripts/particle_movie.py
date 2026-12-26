@@ -6,6 +6,7 @@ Use --latex to typeset the equation panels with TeX Live and dvipng.
 import argparse
 import json
 from pathlib import Path
+from particles.records.palette import PAPER, INK, MUTED, BLUE as PRIMARY, ORANGE, PURPLE
 
 import matplotlib
 
@@ -18,14 +19,6 @@ from PIL import Image
 from particles.scalar.model import posterior
 
 OUT = Path("docs/figures")
-PAPER, INK, MUTED, GREEN, CLAY, BLUE = (
-    "#faf8f2",
-    "#233c40",
-    "#516967",
-    "#347769",
-    "#a65336",
-    "#617b94",
-)
 STEPS = [
     (
         [0],
@@ -108,8 +101,8 @@ def diagram(ax, kind, history):
             )
         )
     for xx, ys, values, col, anchor in [
-        (0.28, a, left, BLUE, "right"),
-        (0.72, b, right, CLAY, "left"),
+        (0.28, a, left, PURPLE, "right"),
+        (0.72, b, right, ORANGE, "left"),
     ]:
         for yy, value in zip(ys, values):
             ax.plot(xx, yy, "o", ms=12, color=col)
@@ -122,8 +115,8 @@ def diagram(ax, kind, history):
                 fontsize=12,
                 color=INK,
             )
-    ax.text(0.28, 0.98, "BEFORE", size=10, weight="bold", ha="center", color=BLUE)
-    ax.text(0.72, 0.98, "AFTER", size=10, weight="bold", ha="center", color=CLAY)
+    ax.text(0.28, 0.98, "BEFORE", size=10, weight="bold", ha="center", color=PURPLE)
+    ax.text(0.72, 0.98, "AFTER", size=10, weight="bold", ha="center", color=ORANGE)
 
 
 def cartoons(history):
@@ -166,7 +159,7 @@ def frame(history, index, stage, latex):
         0.93,
         f"CLASSICAL  1D     /     {stage + 1}  OF  6",
         weight="bold",
-        color=GREEN,
+        color=PRIMARY,
         size=11,
     )
     fig.text(0.042, 0.847, title, color=INK, weight="bold", size=23)
@@ -183,7 +176,7 @@ def frame(history, index, stage, latex):
         0.957,
         0.813,
         f"J = {r['cost']:.9f}",
-        color=CLAY,
+        color=ORANGE,
         size=21,
         ha="right",
         weight="bold",
@@ -200,13 +193,13 @@ def frame(history, index, stage, latex):
         yticks=[-12, -6, 0, 6, 12],
     )
     a.set_xlabel("Input x or observation y", color=MUTED, size=11)
-    a.plot([-15, 15], [-15, 15], ls="--", lw=1, color="#a9b7ac")
+    a.plot([-15, 15], [-15, 15], ls="--", lw=1, color="#8593a2")
     y = np.linspace(-15, 15, 600)
-    a.plot(y, posterior(y, s, mass), lw=2.5, color=CLAY)
+    a.plot(y, posterior(y, s, mass), lw=2.5, color=ORANGE)
     edges = np.clip(np.r_[-16.0, -c[::-1], c, 16.0], -15, 15)
-    a.hlines(np.r_[-s[:0:-1], s], edges[:-1], edges[1:], color=GREEN, lw=3.2)
-    fig.text(0.068, 0.711, "Alice sends S", color=GREEN, weight="bold", size=12)
-    fig.text(0.268, 0.711, "Bob estimates S", color=CLAY, weight="bold", size=12)
+    a.hlines(np.r_[-s[:0:-1], s], edges[:-1], edges[1:], color=PRIMARY, lw=3.2)
+    fig.text(0.068, 0.711, "━  Alice sends S", color=PRIMARY, weight="bold", size=12)
+    fig.text(0.273, 0.711, "━  Bob estimates S", color=ORANGE, weight="bold", size=12)
     if stage in (1, 2, 3, 4):
         diagram(
             fig.add_axes([0.558, 0.32, 0.41, 0.315]),
@@ -235,24 +228,29 @@ def frame(history, index, stage, latex):
         b.plot(
             range(index + 1),
             [v["cost"] for v in history[: index + 1]],
-            color=GREEN,
+            color=PRIMARY,
             lw=2,
         )
-        b.scatter(index, r["cost"], s=55, color=CLAY, clip_on=False, zorder=5)
+        b.scatter(index, r["cost"], s=55, color=ORANGE, clip_on=False, zorder=5)
         fig.text(
             0.62, 0.678, "Cost by accepted step", size=13, weight="bold", color=INK
         )
     fig.text(0.766, 0.193, formula, usetex=latex, ha="center", color=INK, size=19)
     for j, name in enumerate(["Start", "Merge", "Move", "Tails", "Split", "Refine"]):
         x = 0.043 + j * 0.156
-        color = GREEN if stage == j else "#c9d4cb"
+        color = PRIMARY if stage == j else "#d4dce5"
         fig.add_artist(
             plt.Line2D(
                 [x, x + 0.143], [0.08, 0.08], lw=5, solid_capstyle="round", color=color
             )
         )
         fig.text(
-            x, 0.026, name, weight="bold", color=GREEN if j == stage else MUTED, size=11
+            x,
+            0.026,
+            name,
+            weight="bold",
+            color=PRIMARY if j == stage else MUTED,
+            size=11,
         )
     fig.canvas.draw()
     img = Image.fromarray(

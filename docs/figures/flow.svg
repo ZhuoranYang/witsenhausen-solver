@@ -2,18 +2,18 @@
 <title id="title">How the two controllers learn a signal</title>
 <desc id="description">Alice maps a Gaussian input to a signal. Bob observes the signal plus noise and estimates it. Score the pair by movement and estimation error. Use this cost to refine particles in one dimension, tune a lattice or move sites in small dimensions, or compare blocks in large dimensions.</desc>
 <defs>
- <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#526c69"/></marker>
+ <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#455c77"/></marker>
  <style>
- text{font-family:Arial,Helvetica,sans-serif;fill:#283f40}
- .label{font-size:15px;letter-spacing:1.8px;font-weight:700;fill:#53706a}
+ text{font-family:Arial,Helvetica,sans-serif;fill:#1e3348}
+ .label{font-size:15px;letter-spacing:1.8px;font-weight:700;fill:#46617b}
  .title{font-size:21px;font-weight:600}
  .body{font-size:18px}
- .guide{fill:none;stroke:#94a39d;stroke-width:1.4}
- .wire{stroke:#526c69;stroke-width:2;fill:none;marker-end:url(#tip)}
- .ink{fill:none;stroke:#38776d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .guide{fill:none;stroke:#778ca1;stroke-width:1.4}
+ .wire{stroke:#455c77;stroke-width:2;fill:none;marker-end:url(#tip)}
+ .ink{fill:none;stroke:#27618c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
  </style>
 </defs>
-<rect width="1080" height="402" fill="#faf9f4" rx="15"/>
+<rect width="1080" height="402" fill="#f9f9f6" rx="15"/>
 <text x="32" y="33" class="label">ONE TRIAL</text>
 <g text-anchor="middle">
  <g transform="translate(108 0)">
@@ -30,7 +30,7 @@
  </g>
  <g transform="translate(529 0)">
   <path class="guide" d="M-64 86H64"/>
-  <path class="ink" style="stroke:#b57559" d="M-62 86l9-9 9 22 9-33 8 26 9-12 9 35 9-59 9 39 9-15 9 24 9-36 9 14 9-4 9 10"/>
+  <path class="ink" style="stroke:#ae4623" d="M-62 86l9-9 9 22 9-33 8 26 9-12 9 35 9-59 9 39 9-15 9 24 9-36 9 14 9-4 9 10"/>
   <text y="152" class="title">Noise enters</text>
   <text y="179" class="body">Y = S + Z</text>
  </g>
@@ -41,30 +41,30 @@
   <text y="179" class="body">Use the noisy Y</text>
  </g>
  <g transform="translate(961 0)">
-  <rect x="-61" y="75" width="91" height="24" rx="3" fill="#558478"/>
-  <rect x="33" y="75" width="28" height="24" rx="3" fill="#bb8064"/>
+  <rect x="-61" y="75" width="91" height="24" rx="3" fill="#27618c"/>
+  <rect x="33" y="75" width="28" height="24" rx="3" fill="#ae4623"/>
   <text y="152" class="title">Score the pair</text>
   <text y="179" class="body">Movement + error</text>
  </g>
 </g>
 <path class="wire" d="M183 86H231"/><path class="wire" d="M393 86H444"/><path class="wire" d="M608 86H654"/><path class="wire" d="M814 86H878"/>
 <path class="wire" d="M961 195V218H315V197"/>
-<rect x="477" y="203" width="331" height="30" fill="#faf9f4"/>
+<rect x="477" y="203" width="331" height="30" fill="#f9f9f6"/>
 <text x="642" y="223" text-anchor="middle" class="label">REFINE USING THE MEASURED COST</text>
 <g transform="translate(24 254)">
- <rect width="332" height="126" rx="12" fill="#e0ece5"/>
+ <rect width="332" height="126" rx="12" fill="#dcebf5"/>
  <text x="21" y="32" class="title">1D · Ordered particles</text>
  <text x="21" y="65" class="body">Move sites and cuts. Merge</text>
  <text x="21" y="89" class="body">groups, split cells and fit slopes.</text>
 </g>
 <g transform="translate(374 254)">
- <rect width="332" height="126" rx="12" fill="#e3e9ed"/>
+ <rect width="332" height="126" rx="12" fill="#e9e4f4"/>
  <text x="21" y="32" class="title">2D–3D · Cell geometry</text>
  <text x="21" y="65" class="body">Move individual sites or tune</text>
  <text x="21" y="89" class="body">a shared lattice and decoder.</text>
 </g>
 <g transform="translate(724 254)">
- <rect width="332" height="126" rx="12" fill="#f0e4d9"/>
+ <rect width="332" height="126" rx="12" fill="#f9e4d1"/>
  <text x="21" y="32" class="title">Larger vectors · Blocks</text>
  <text x="21" y="65" class="body">Fit several block sizes. Select</text>
  <text x="21" y="89" class="body">a partition on validation data.</text>

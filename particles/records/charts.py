@@ -9,9 +9,7 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 
-PAPER, INK = "#fcfaf6", "#2f4148"
-SAGE, CLAY, SLATE = "#357067", "#b36145", "#637895"
-COLORS = [SAGE, CLAY, SLATE, "#917090", "#977a35", "#457f9b", "#776861", "#87974e"]
+from .palette import INK, PAPER, BLUE, ORANGE, PURPLE, SERIES, GRID, MUTED
 
 
 def read(folder):
@@ -27,9 +25,9 @@ def values(rows):
 
 
 def panel(ax, title, xlabel):
-    ax.set_title(title, loc="left", size=11, weight="bold", pad=10)
-    ax.set_xlabel(xlabel, size=9)
-    ax.grid(axis="y", color="#deded8", lw=0.6)
+    ax.set_title(title, loc="left", size=12, weight="bold", pad=10)
+    ax.set_xlabel(xlabel, size=10)
+    ax.grid(axis="y", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     ax.xaxis.set_major_locator(MaxNLocator(6, integer=True))
     ax.yaxis.set_major_locator(MaxNLocator(5))
@@ -44,14 +42,15 @@ def lines(ax, groups, keys, *, cumulative=False, markers=True):
             y = np.cumsum(y) / np.arange(1, len(y) + 1)
         ax.plot(
             y,
-            marker="o" if markers and len(y) < 45 else None,
-            ms=3,
-            lw=1.6,
-            color=COLORS[i % len(COLORS)],
+            marker="os^DvPX*"[i % 8] if markers and len(y) < 45 else None,
+            ls=["-", "--", "-.", ":"][i % 4],
+            ms=4,
+            lw=1.85,
+            color=SERIES[i % len(SERIES)],
             label=name.removeprefix("test/"),
         )
     ax.legend(
-        fontsize=8, ncol=2 if len(keys) > 3 else 1, framealpha=0.94, edgecolor="none"
+        fontsize=9, ncol=2 if len(keys) > 3 else 1, framealpha=0.94, edgecolor="none"
     )
 
 
@@ -66,22 +65,26 @@ def descent(left, right, groups):
     for i, rows in enumerate(groups.values()):
         y = values(rows)
         gap = np.maximum(y - y.min(), 1e-15)
-        right.semilogy(gap, color=COLORS[i], lw=1.45)
+        right.semilogy(gap, color=SERIES[i], ls="--" if i else "-", lw=1.6)
         for action, marker in [("merge", "s"), ("split", "^"), ("tail", "o")]:
             at = [j for j, r in enumerate(rows) if r["action"] == action]
+            if not at:
+                continue
             right.scatter(
                 at,
                 gap[at],
                 marker=marker,
                 s=20,
-                color=COLORS[i],
+                color=SERIES[i],
                 edgecolors=PAPER,
                 linewidths=0.4,
                 zorder=3,
-                label=action if not i else None,
+                label=action
+                if action not in right.get_legend_handles_labels()[1]
+                else None,
             )
-    if any(r["action"] == "split" for rows in groups.values() for r in rows):
-        right.legend(fontsize=8, loc="upper right", ncol=3, edgecolor="none")
+    if right.get_legend_handles_labels()[1]:
+        right.legend(fontsize=9, loc="upper right", ncol=3, edgecolor="none")
 
 
 def comparison(left, right, groups):
@@ -90,11 +93,12 @@ def comparison(left, right, groups):
         residual = [
             json.loads(row["details"])["residual"] for row in groups["branches"]
         ]
-        left.semilogy(residual, color=SAGE, lw=1.6)
+        left.semilogy(residual, color=BLUE, lw=1.6)
         panel(right, "Estimated cost above best export", "Solver evaluation")
         best = min(values(groups["export"]))
-        right.plot(values(groups["branches"]) - best, color=CLAY)
-        right.axhline(0, color=INK, lw=0.7)
+        right.plot(values(groups["branches"]) - best, color=ORANGE, label="branch fit")
+        right.axhline(0, color=INK, lw=1, ls="--", label="best export")
+        right.legend(edgecolor="none")
         return
     if "center" in groups:
         panel(left, "Atomic objective", "Accepted update")
@@ -102,10 +106,15 @@ def comparison(left, right, groups):
     elif "search" in groups:
         panel(left, "Lattice training objective", "Trial index")
         costs = values(groups["search"])
-        left.scatter(range(len(costs)), costs, s=18, color=SAGE)
+        left.scatter(range(len(costs)), costs, s=22, color=BLUE, label="trial")
         left.step(
-            range(len(costs)), np.minimum.accumulate(costs), where="post", color=CLAY
+            range(len(costs)),
+            np.minimum.accumulate(costs),
+            where="post",
+            color=ORANGE,
+            label="best so far",
         )
+        left.legend(edgecolor="none")
     else:
         panel(left, "Initial policy on repeated blocks", "Test batch index")
         lines(left, groups, ["test/seed"])
@@ -115,19 +124,34 @@ def comparison(left, right, groups):
         y = values(rows)
         right.plot(y, lw=0.7, color="#c2b7aa")
         for key, color, marker in [
-            ("start", SLATE, "s"),
-            ("half", CLAY, "^"),
-            ("full", SAGE, "o"),
+            ("start", PURPLE, "s"),
+            ("half", ORANGE, "^"),
+            ("full", BLUE, "o"),
             ("finish", INK, "D"),
         ]:
             at = [j for j, row in enumerate(rows) if row["action"] == key]
-            right.scatter(at, y[at], label=key, c=color, marker=marker, s=32, zorder=3)
-        right.legend(ncol=2, fontsize=8, edgecolor="none")
+            if not at:
+                continue
+            right.scatter(
+                at,
+                y[at],
+                label={
+                    "half": "partial",
+                    "full": "full",
+                    "start": "start",
+                    "finish": "selected",
+                }[key],
+                c=color,
+                marker=marker,
+                s=32,
+                zorder=3,
+            )
+        right.legend(ncol=2, fontsize=9, edgecolor="none")
     else:
         panel(right, "Final policy on repeated blocks", "Test batch index")
         if len(groups["test/final"]) == 1:
             right.axhline(
-                values(groups["test/final"])[0], label="population cost", color=SAGE
+                values(groups["test/final"])[0], label="population cost", color=BLUE
             )
             right.legend(edgecolor="none")
         else:
@@ -161,8 +185,8 @@ def plot(
     ):
         fig = Figure(figsize=(10.4, 4.15), facecolor=PAPER)
         fig.subplots_adjust(left=0.10, right=0.974, bottom=0.19, top=0.72, wspace=0.36)
-        fig.text(0.038, 0.897, title, fontsize=15, weight="bold")
-        fig.text(0.038, 0.82, caption, fontsize=10, color="#54676a")
+        fig.text(0.038, 0.897, title, fontsize=16, weight="bold")
+        fig.text(0.038, 0.82, caption, fontsize=10, color=MUTED)
         left, right = fig.subplots(1, 2)
         if kind == "blind":
             comparison(left, right, groups)
@@ -174,7 +198,7 @@ def plot(
                 (right, "Reduction from adding the atomic option", ["reduction"]),
             ]:
                 panel(ax, heading, "Dimension")
-                for name, color in zip(names, [SAGE, CLAY]):
+                for name, color in zip(names, [BLUE, ORANGE]):
                     y = values(groups[name])
                     ax.plot(
                         np.arange(2, len(y) + 2), y, label=name, color=color, lw=1.5
@@ -198,15 +222,15 @@ def plot(
                         np.arange(len(costs)),
                         np.minimum.accumulate(costs),
                         where="post",
-                        color=CLAY,
-                        lw=1.6,
+                        color=ORANGE,
+                        lw=1.85,
                         label="best so far",
                     )
                     left.scatter(
                         np.arange(len(costs)),
                         costs,
                         s=22,
-                        color=SAGE,
+                        color=BLUE,
                         zorder=3,
                         label="trial",
                     )
@@ -216,7 +240,7 @@ def plot(
             panel(right, "Running mean on held-out data", "Independent batch index")
             if reference is not None:
                 right.axhline(
-                    reference, color=SLATE, ls="--", lw=1.4, label="linear choice"
+                    reference, color=PURPLE, ls="--", lw=1.4, label="linear choice"
                 )
             lines(right, groups, held, cumulative=True)
-        fig.savefig(folder / "objective.png", dpi=115)
+        fig.savefig(folder / "objective.png", dpi=128)

@@ -6,7 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from particles.records.history import History
-from particles.vector.tails import Shell, search, verify
+from particles.records.palette import INK, MUTED, BLUE, ORANGE, PAPER
 
 OUT = Path("runs/tails")
 
@@ -21,6 +21,8 @@ def cases():
 
 
 def run():
+    from particles.vector.tails import search, verify
+
     history = History()
     results = []
     for k, d in cases():
@@ -42,6 +44,8 @@ def run():
 
 
 def check(bits=384):
+    from particles.vector.tails import Shell, verify
+
     with (OUT / "results.csv").open() as f:
         rows = list(csv.DictReader(f))
     if [(r["k"], int(r["d"])) for r in rows] != list(cases()) or not rows:
@@ -60,7 +64,7 @@ def plot(rows):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MaxNLocator
 
-    fig, axes = plt.subplots(7, 4, figsize=(12, 12))
+    fig, axes = plt.subplots(7, 4, figsize=(12, 12), facecolor=PAPER)
     groups = {}
     for row in rows:
         groups.setdefault(row["series"], []).append(row)
@@ -68,42 +72,47 @@ def plot(rows):
         probes = {}
         for row in series:
             t = json.loads(row["details"])["T"]
-            probes[t] = max(probes.get(t, float("-inf")), row["objective"])
+            probes[t] = max(probes.get(t, float("-inf")), float(row["objective"]))
         winner = min(t for t, g in probes.items() if g > 0)
         items = list(probes.items())
         for i, (t, g) in enumerate(items):
-            color = "#53877e" if g > 0 else "#b27864"
-            ax.scatter(i, g, s=19, color=color)
+            color = BLUE if g > 0 else ORANGE
+            ax.scatter(i, g, s=23, marker="o" if g > 0 else "x", color=color)
         ax.set_yscale("symlog", linthresh=0.01)
         ax.axhline(0, color="#899291", linewidth=0.8)
         ax.spines[:].set_visible(False)
         ax.xaxis.set_major_locator(MaxNLocator(4, integer=True))
-        ax.set_yticks([])
+        ax.set_yticks([0])
         ax.tick_params(colors="#647572", length=0, labelsize=8)
         k, d = label[1:].split("/d")
-        ax.set_title(
-            f"k = {k}    d = {d}     T⁺ = {winner:,}", fontsize=10, color="#354844"
-        )
+        ax.set_title(f"k = {k}    d = {d}     T⁺ = {winner:,}", fontsize=10, color=INK)
     fig.suptitle(
-        "A radial switch in each of the 28 unresolved fits",
-        color="#354844",
+        "Testing radial switches in the 28 matched cases",
+        color=INK,
         fontsize=19,
         y=0.984,
     )
-    fig.text(
-        0.5,
-        0.946,
-        "Best margin at each radius in search order    •    Green proves improvement    •    Brown is inconclusive",
-        ha="center",
-        color="#526866",
+    from matplotlib.lines import Line2D
+
+    fig.legend(
+        handles=[
+            Line2D(
+                [], [], ls="", marker="o", color=BLUE, label="Strict improvement proved"
+            ),
+            Line2D([], [], ls="", marker="x", color=ORANGE, label="Inconclusive"),
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.954),
+        frameon=False,
+        ncol=2,
         fontsize=11,
     )
     fig.text(
         0.5,
         0.012,
-        "T⁺ is the smallest successful radius tried. Each panel has its own symmetric log scale.",
+        "Best margin by search step, on separate symmetric log scales. T⁺ is the smallest successful radius tried.",
         ha="center",
-        color="#526866",
+        color=MUTED,
         fontsize=10,
     )
     fig.tight_layout(rect=(0.015, 0.03, 0.985, 0.936))
@@ -113,11 +122,22 @@ def plot(rows):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--plot",
+        action="store_true",
+        help="draw saved probes without running the search",
+    )
+    modes.add_argument(
         "--check",
         action="store_true",
         help="verify saved thresholds without any search or plotting",
     )
-    if not parser.parse_args().check:
-        run()
-    check()
+    args = parser.parse_args()
+    if args.plot:
+        with (OUT / "steps.csv").open() as f:
+            plot(list(csv.DictReader(f)))
+    else:
+        if not args.check:
+            run()
+        check()
