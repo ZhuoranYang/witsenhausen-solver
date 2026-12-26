@@ -5,11 +5,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from particles.model import Law, Model, initial
-from particles.adapt import solve, merges, split
-from particles.energy import check, dense, evaluate, fast
-from particles.move import metric, direction
-from particles.report import tangent
+from particles.scalar.model import Law, Model, initial
+from particles.scalar.adapt import solve, merges, split
+from particles.scalar.energy import check, dense, evaluate, fast
+from particles.scalar.move import metric, direction
+from particles.scalar.export import tangent
 
 
 @pytest.mark.parametrize("center", [True, False])
@@ -88,19 +88,19 @@ def test_small_budget(center):
 
 
 def test_saved_scores():
-    files = list(Path("runs/scores").glob("*.json"))
+    files = list(Path("runs/precision/scores").glob("*.json"))
     assert files
     for path in files:
         d = json.loads(path.read_text())
-        table = Path("runs", d["mode"], d["file"])
+        table = Path("runs/precision", Path(d["file"]).stem, d["mode"] + ".json")
         assert hashlib.sha256(table.read_bytes()).hexdigest() == d["sha256"]
         if d["mode"] == "atomic":
-            direct = json.loads(Path("runs/summary", d["file"]).read_text())["cost"]
+            direct = json.loads((table.parent / "summary.json").read_text())["cost"]
             assert abs(direct - d["result"]["cost"]) < 1e-12
 
 
 def test_saved_traces():
-    for file in Path("runs/trace").glob("*.json"):
+    for file in Path("runs/precision").glob("k*/trace.json"):
         data = json.loads(file.read_text())
         hist = data["history"]
         assert max(np.diff([r["cost"] for r in hist])) <= 0.0
@@ -113,7 +113,7 @@ def test_saved_traces():
 
 @pytest.mark.parametrize("center", [True, False])
 def test_compression(center):
-    from particles.compress import agglomerate, refine
+    from particles.scalar.compress import agglomerate, refine
 
     model = Model()
     st, e, _ = solve(model, 64, center)
@@ -133,7 +133,9 @@ def test_compression(center):
 
 
 def test_classical_budget():
-    row = json.loads(Path("runs/compression/k0.20-from35999-n360.json").read_text())
+    row = json.loads(
+        Path("runs/precision/k0.20-from35999-n360/compression.json").read_text()
+    )
     assert row["count"] == 719
     assert any(r["operation"] == "merge and resplit" for r in row["history"])
     assert max(np.diff([r["cost"] for r in row["history"]])) < 0

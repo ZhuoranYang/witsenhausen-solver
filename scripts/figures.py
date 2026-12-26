@@ -14,7 +14,7 @@ from matplotlib.ticker import PercentFormatter
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-from particles.model import Model  # noqa: E402
+from particles.scalar.model import Model  # noqa: E402
 
 dest = root / "docs/figures"
 dest.mkdir(parents=True, exist_ok=True)
@@ -60,7 +60,9 @@ def save(fig, name):
 
 
 def load(j):
-    return json.loads((root / f"runs/trace/k0.{j}0-n360.json").read_text())["history"]
+    return json.loads((root / f"runs/precision/k0.{j}0-n360/trace.json").read_text())[
+        "history"
+    ]
 
 
 def full(r):
@@ -258,7 +260,7 @@ def trajectories(series):
 def comparison():
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.25))
     fig.subplots_adjust(left=0.08, right=0.985, bottom=0.225, top=0.84, wspace=0.29)
-    s = json.loads((root / "runs/scale.json").read_text())
+    s = json.loads((root / "runs/precision/scale.json").read_text())
     n = np.array([r["count"] for r in s])
     g = np.array([r["cost"] - 0.16692231009554065 for r in s])
     ax[0].loglog(n, g, "o", ms=7, color=sage, label="Computed")
@@ -273,7 +275,9 @@ def comparison():
 
         def row(n):
             return json.loads(
-                (root / f"runs/compression/k0.20-from35999-n{n}.json").read_text()
+                (
+                    root / f"runs/precision/k0.20-from35999-n{n}/compression.json"
+                ).read_text()
             )
 
         ns = [72, 80, 128, 360]
@@ -282,7 +286,9 @@ def comparison():
         else:
             gaps = [
                 json.loads(
-                    (root / f"runs/scores/{mode}-k0.20-from35999-n{n}.json").read_text()
+                    (
+                        root / f"runs/precision/scores/{mode}-k0.20-from35999-n{n}.json"
+                    ).read_text()
                 )["result"]["cost"]
                 - 0.16692231009554065
                 for n in ns
@@ -306,7 +312,7 @@ def comparison():
 
 if __name__ == "__main__":
     series = [metrics(j, load(j)) for j in range(1, 6)]
-    with (root / "runs/trajectory.csv").open("w", newline="") as f:
+    with (root / "runs/precision/trajectory.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(series[0][0]))
         writer.writeheader()
         for rows in series:

@@ -136,6 +136,7 @@ STAGE 1/1   scripts.controller_paths
   free      sites=79   motion=0.133180787   estimation=0.018118872   J=0.151299660   SE=1.986e-04
   split     sites=80   motion=0.132914738   estimation=0.018272715   J=0.151187453   SE=1.985e-04
   MATCH   16 states including seed   all recorded training costs and five held-out policies checked
+runs/vector 12
 
 ======================================================================================
 COMPLETE   paths

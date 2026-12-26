@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-from particles.benchmark import make_policy
+from particles.vector.benchmark import make_policy
 
 
 def clip(poly, axis, sign, bound):
@@ -40,7 +40,7 @@ def patches(policy, bound=10):
 
 
 def main():
-    record = json.loads(Path("runs/regimes/d2/01.json").read_text())
+    record = json.loads(Path("runs/regimes/d2/01/result.json").read_text())
     policy = make_policy(record["policy"])
     if policy.family != "A2" or record["choice"] != "raw":
         raise ValueError("This figure describes the triangular raw-decoder fit")

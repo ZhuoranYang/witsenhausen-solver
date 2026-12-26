@@ -1,19 +1,25 @@
 """Rebuild the five selected dense laws and check the actual affine exports locally."""
 
-from pathlib import Path
 import json
-from particles.adapt import solve
-from particles.compress import agglomerate
-from particles.model import Model
-from particles.energy import check
-from particles.progress import Progress
-from particles.quadrature import evaluate
+import sys
+from pathlib import Path
+
+from particles.records.history import History
+from particles.records.progress import Progress
+from particles.records.storage import save
+from particles.scalar.adapt import solve
+from particles.scalar.compress import agglomerate
+from particles.scalar.energy import check
+from particles.scalar.model import Model
+from particles.scalar.quadrature import evaluate
 
 
-def main():
+def main(folder=None):
     log = Progress()
-    selected = json.loads(Path("runs/reproduction.json").read_text())["scores"]
-    selected = [v for v in selected if Path(v["file"]).parent.name == "refined-affine"]
+    selected = json.loads(Path("runs/precision/reproduction.json").read_text())[
+        "scores"
+    ]
+    selected = [v for v in selected if Path(v["file"]).stem == "refined-affine"]
     cases = [
         (0.1, 2048, 80),
         (0.2, 18000, 72),
@@ -27,8 +33,11 @@ def main():
             f"CASE {n}/{len(cases)}   k={k:g}   sigma=5   fit two odd starts, compress and verify"
         )
         model = Model(k)
+        history = History()
         options = [
-            solve(model, half, center, trace=False, progress=log)
+            solve(
+                model, half, center, trace=False, progress=log, observe=history.scalar
+            )
             for center in (True, False)
         ]
         state, energy, _ = min(options, key=lambda item: item[1].cost)
@@ -49,7 +58,9 @@ def main():
             f"  Atomic J={direct['cost']:.15f}   movement={direct['movement']:.12f}   estimation={direct['mse']:.12f}"
         )
         spec = agglomerate(model, state, budget, True, sweeps=6, progress=log)
-        path = Path(f"runs/refined-affine/k{k:.2f}-from{state.count}-n{budget}.json")
+        path = Path(
+            f"runs/precision/k{k:.2f}-from{state.count}-n{budget}/refined-affine.json"
+        )
         if spec != json.loads(path.read_text())["controller"]:
             raise ValueError(f"Export changed at {path}")
         log.line(f"  MATCH   all breakpoints, slopes and intercepts agree with {path}")
@@ -65,6 +76,21 @@ def main():
         log.line(
             f"  Gain over atomic={direct['cost'] - score['cost']:+.3e}   grid difference={score['mesh_difference']:.3e}"
         )
+        if folder:
+            from scripts.archive.catalog import scalar_chart
+
+            case = folder / f"k{k:.2f}-n{half}"
+            history.write(case)
+            save(
+                case / "result.json",
+                dict(k=k, half=half, budget=budget, score=score, controller=spec),
+            )
+            scalar_chart(
+                case,
+                f"Scalar search   /   k = {k:g}",
+                "Atomic paths    ·    final affine export J = "
+                + format(score["cost"], ".15f"),
+            )
         results.append((k, state.count, pieces, score["cost"]))
     log.section(
         "VERIFIED   all five saved affine controllers reproduced   local Gaussian quadrature"
@@ -76,4 +102,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else None)

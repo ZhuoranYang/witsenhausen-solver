@@ -1,6 +1,6 @@
 # Scalar ablations
 
-[Home](README.md) · [Algorithm](scalar.md) · [Vector controls](vector.md) · [Raw traces](../runs/trace)
+[Home](README.md) · [Algorithm](scalar.md) · [Vector controls](vector.md) · [Raw traces](../runs/precision)
 
 Which operations actually account for the performance? The largest observed effect in the difficult initialization comes from removing groups. Once the solver finds separated groups, fitting local slopes matters more than the precise rule used to prioritize local splits.
 
@@ -18,7 +18,7 @@ Fix the centered configuration, 360 stored sites and 719 final letters. The deli
 
 Without removal, the crowded start stays close to the source and Bob incurs almost all the cost. The single-letter run reaches the same quality without a single accepted merge. This is evidence for a recovery mechanism under crowding. It does not show that merging is necessary.
 
-[Run script](../particles/ablation.py) · [Full numbers and operation counts](../runs/ablation.json) · [Selected trajectory](../runs/trace/k0.20-n360.json)
+[Run script](../particles/experiments/ablation.py) · [Full numbers and operation counts](../runs/precision/ablation.json) · [Selected trajectory](../runs/precision/k0.20-n360/trace.json)
 
 ## 2. Which support changes matter?
 
@@ -35,11 +35,11 @@ Source-only priority drops $`\alpha_i^{1/3}`$ from the ranking of local split ca
 
 Distant births reduce cost by about $`4.75\times10^{-4}`$ under all four settings. With births enabled, final redistribution saves about $`0.9`$ to $`1.5\times10^{-8}`$. Curvature ranking alone is slightly worse here before redistribution, and effectively tied afterward. There is no evidence in this test for keeping it on performance grounds alone.
 
-[Factorial run script](../particles/controls.py) · [All eight results](../runs/controls.json)
+[Factorial run script](../particles/experiments/controls.py) · [All eight results](../runs/precision/controls.json)
 
 ## 3. Can we recycle slots at capacity?
 
-Start with 35,999 letters, compress to 719 flat letters, and keep the output count fixed. The [accepted operation log](../runs/compression/k0.20-from35999-n360.json) records the following sequential changes.
+Start with 35,999 letters, compress to 719 flat letters, and keep the output count fixed. The [accepted operation log](../runs/precision/k0.20-from35999-n360/compression.json) records the following sequential changes.
 
 | Last operation | Cost |
 |---|---:|
@@ -57,13 +57,13 @@ Keep the dense training law fixed and vary the exported representation. With onl
 
 | Training sites | Export | Pieces | Cost |
 |---:|---|---:|---:|
-| 719 | [Flat](../runs/atomic/k0.20-n360.json) | 719 | 0.166922493908 |
-| 719 | [Local slopes on the same intervals](../runs/tangent/k0.20-n360.json) | 719 | 0.166922310097 |
-| 4,095 | [Flat](../runs/atomic/k0.20-n2048.json) | 4,095 | 0.166922315744 |
-| 35,999 | [Flat](../runs/atomic/k0.20-n18000.json) | 35,999 | 0.166922310169 |
-| 35,999 | [Compressed flat](../runs/compact-flat/k0.20-from35999-n72.json) | 143 | 0.166927114226 |
-| 35,999 | [Compressed affine](../runs/compact-affine/k0.20-from35999-n72.json) | 143 | 0.166922310096 |
-| 35,999 | [Affine with cut refinement](../runs/refined-affine/k0.20-from35999-n72.json) | 143 | 0.166922310096 |
+| 719 | [Flat](../runs/precision/k0.20-n360/atomic.json) | 719 | 0.166922493908 |
+| 719 | [Local slopes on the same intervals](../runs/precision/k0.20-n360/tangent.json) | 719 | 0.166922310097 |
+| 4,095 | [Flat](../runs/precision/k0.20-n2048/atomic.json) | 4,095 | 0.166922315744 |
+| 35,999 | [Flat](../runs/precision/k0.20-n18000/atomic.json) | 35,999 | 0.166922310169 |
+| 35,999 | [Compressed flat](../runs/precision/k0.20-from35999-n72/compact-flat.json) | 143 | 0.166927114226 |
+| 35,999 | [Compressed affine](../runs/precision/k0.20-from35999-n72/compact-affine.json) | 143 | 0.166922310096 |
+| 35,999 | [Affine with cut refinement](../runs/precision/k0.20-from35999-n72/refined-affine.json) | 143 | 0.166922310096 |
 
 Local slopes explain most of the improvement at this resolution. Moving the final cuts changes the reported cost by less than the difference between integration grids. The experiments do not reliably resolve that last change. See [scalar precision](results.md#scalar-precision).
 
@@ -71,4 +71,4 @@ Local slopes explain most of the improvement at this resolution. Moving the fina
 
 ## Reproduction
 
-After [setup](README.md#reproduce), run `python scripts/experiments.py precision`. It reoptimizes the five scalar settings, checks the saved artifacts and evaluates eight selected exports. The [manifest](../runs/reproduction.json) lists the files and measured values.
+After [setup](README.md#reproduce), run `python scripts/experiments.py precision`. It reoptimizes the five scalar settings, checks the saved artifacts and evaluates eight selected exports. The [manifest](../runs/precision/reproduction.json) lists the files and measured values.

@@ -7,10 +7,10 @@ import json
 import numpy as np
 import pytest
 
-from particles.adapt import solve
-from particles.benchmark import evaluate, fit_vector, make_policy
-from particles.model import Model
-from particles.progress import Progress
+from particles.scalar.adapt import solve
+from particles.vector.benchmark import evaluate, fit_vector, make_policy
+from particles.scalar.model import Model
+from particles.records.progress import Progress
 from scripts.mesh import patches
 
 
@@ -55,7 +55,7 @@ def test_vector_trial_and_heldout_logs():
 
 
 def test_hexagon_mesh_matches_sender_and_covers_window():
-    fit = json.loads(Path("runs/regimes/d2/01.json").read_text())
+    fit = json.loads(Path("runs/regimes/d2/01/result.json").read_text())
     policy = make_policy(fit["policy"])
     area = 0.0
     for patch in patches(policy):
@@ -84,7 +84,7 @@ def test_checked_in_logs_are_complete():
         assert "Traceback" not in text
     assert text.count("MATCH   all breakpoints") == 5
     assert text.count("END SEARCH") == 10
-    rows = json.loads(Path("runs/reproduction.json").read_text())["scores"][:5]
+    rows = json.loads(Path("runs/precision/reproduction.json").read_text())["scores"][:5]
     for row in rows:
         assert row["file"] in text
         assert f"J={row['cost']:.15f}" in text

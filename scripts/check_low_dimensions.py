@@ -4,9 +4,9 @@ from pathlib import Path
 import json
 import numpy as np
 
-from particles.benchmark import make_policy
-from particles.report import save
-from particles.vector import normal
+from particles.vector.benchmark import make_policy
+from particles.records.storage import save
+from particles.vector.free import normal
 
 
 def simulate(fit, seed, batches=128, size=32768):
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     results = []
     for d in (2, 3):
         for i in range(5):
-            record = json.loads(Path(f"runs/regimes/d{d}/{i:02d}.json").read_text())
+            record = json.loads(Path(f"runs/regimes/d{d}/{i:02d}/result.json").read_text())
             row = simulate(record, 473162 + 100 * d + i)
             results.append(row)
             print(d, row["k"], row["mean"], row["difference_in_combined_se"])

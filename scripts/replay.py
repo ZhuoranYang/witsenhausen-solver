@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 data = {}
-for path in sorted((ROOT / "runs/trace").glob("*-n360.json")):
+for path in sorted((ROOT / "runs/precision").glob("*-n360/trace.json")):
     d = json.loads(path.read_text())
     h = d["history"]
     keep = {0, len(h) - 1}

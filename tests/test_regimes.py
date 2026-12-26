@@ -5,9 +5,9 @@ from collections import Counter
 import numpy as np
 import pytest
 
-from particles.benchmark import OUT, evaluate, fit_vector
-from particles.compose import Team, archived, partition, scalar_record
-from particles.model import Model, posterior
+from particles.vector.benchmark import OUT, evaluate, fit_vector
+from particles.vector.compose import Team, archived, partition, scalar_record
+from particles.scalar.model import Model, posterior
 from particles.regimes import best_linear, cases, linear_pair, threshold
 
 
@@ -63,7 +63,7 @@ def test_refit_replay_and_repeated_blocks():
     assert fitted["choice"] == old["choice"]
     actual = evaluate(fitted, 2)
     assert actual["cost"] == pytest.approx(old["test"]["cost"], abs=1e-10)
-    repeated = json.loads((OUT / "d32/01.json").read_text())
+    repeated = json.loads((OUT / "d32/01/result.json").read_text())
     assert repeated["policy"] == archived(1)[16]["policy"]
     assert repeated["test"]["blocks"] == 2
     assert (

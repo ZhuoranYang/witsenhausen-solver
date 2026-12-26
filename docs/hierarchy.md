@@ -1,6 +1,6 @@
 # Two smaller searches for one 16D decision
 
-[Learning experiments](learning.md) · [Code](../particles/hierarchy.py) · [Raw timing and cost records](../runs/law/hierarchy.json) · [Tests](../tests/test_hierarchy.py)
+[Learning experiments](learning.md) · [Code](../particles/vector/hierarchy.py) · [Raw timing and cost records](../runs/law/hierarchy.json) · [Tests](../tests/test_hierarchy.py)
 
 **Round 3.** The 16D codebook has enough structure to split both the nearest-point search and the conditional-mean calculation in half. A small shared index keeps the two halves coupled. The exact implementation gives the same decision costs as the full calculation up to numerical precision. Pruning that index too early can be expensive.
 
@@ -81,8 +81,8 @@ Each row uses the same 12 held-out scrambles of $`2^{13}`$ source-noise samples.
 ## Run the accelerated policy
 
 ```python
-from particles.hierarchy import HierarchicalPolicy
-from particles.law import baseline
+from particles.vector.hierarchy import HierarchicalPolicy
+from particles.vector.law import baseline
 
 policy = HierarchicalPolicy(**baseline(16).spec())
 # x and z are arrays with 16 columns
@@ -90,4 +90,4 @@ signal = policy.send(x)
 estimate = policy.decode(signal + z)
 ```
 
-The original serialized policy is sufficient. No retraining is needed. Run `python -m particles.hierarchy` for the timing and pruning experiments and `python -m pytest -q` for the full suite.
+The original serialized policy is sufficient. No retraining is needed. Run `python -m particles.vector.hierarchy` for the timing and pruning experiments and `python -m pytest -q` for the full suite.

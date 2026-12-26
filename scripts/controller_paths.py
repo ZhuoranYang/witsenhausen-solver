@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import numpy as np
 
-from particles.vector import pilot
-from particles.progress import Progress
-from particles.report import save
+from particles.vector.free import pilot
+from particles.records.progress import Progress
+from particles.records.storage import save
 
 
 def capture(d):

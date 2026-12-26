@@ -21,7 +21,7 @@ Zhu explicitly discusses the possibility of improving a product grid with a [hex
 
 ## 2. A fair nine-site comparison
 
-[Source](../particles/planar.py) · [Results](../runs/structured/planar.json)
+[Source](../particles/experiments/planar.py) · [Results](../runs/structured/planar.json)
 
 Zhu's Fig. 19 reports roughly $`0.42`$ for the **sum** over two coordinates. The [published rounded levels](https://arxiv.org/src/2609.18992v2/anc/vector_solution.json) form $`\{-7.059,0,7.059\}^2`$. A nearest-site encoder on this product factors into two scalar encoders. For one axis the two tail masses are $`\Phi(-7.059/10)`$. Integrate the movement analytically and the conditional-mean estimation risk by one-dimensional quadrature. This yields **0.21243325 per coordinate** under the continuous source and a refitted posterior. The published mesh and this reconstructed policy need not give identical answers.
 
@@ -42,7 +42,7 @@ The staggered run lowers cost by about **4.58%** relative to the reconstructed n
 
 ## 3. Larger alphabets without a list of all sites
 
-[Policy implementation](../particles/structured.py) · [Training and evaluation](../particles/sweep.py)
+[Policy implementation](../particles/vector/structured.py) · [Training and evaluation](../particles/vector/sweep.py)
 
 Write $`\Lambda`$ for a lattice with minimum distance $`a`$. Let $`q`$ be its nearest point to $`x`$ and $`u=x-q`$. Our shared controller is
 
@@ -125,7 +125,7 @@ Each policy uses $`2^{16}`$ training points in the joint source-noise space. To 
 
 ## 5. A 16D construction and a 32D check
 
-[Full checkerboard and block trials](../particles/blocks.py) · [16D policy](../particles/cosets.py) · [Scores](../runs/structured/cosets.json)
+[Full checkerboard and block trials](../particles/vector/blocks.py) · [16D policy](../particles/vector/cosets.py) · [Scores](../runs/structured/cosets.json)
 
 Repeating a good 2D policy is cheap. Its expected cost per coordinate stays fixed, because both movement and estimation are additive over independent blocks. This also gives a baseline for measuring the benefit of coupling more coordinates.
 
@@ -171,10 +171,10 @@ The [learning experiments](learning.md) test shared higher-degree maps and codeb
 Use the [repository setup](README.md#reproduce), then run from the root. The block audit depends on saved outputs from the sweep. All scripts write local files.
 
 ```sh
-python -m particles.planar
-python -m particles.sweep
-python -m particles.blocks
-python -m particles.cosets
+python -m particles.experiments.planar
+python -m particles.vector.sweep
+python -m particles.vector.blocks
+python -m particles.vector.cosets
 python scripts/lattices.py
 python -m pytest -q
 ```
@@ -185,7 +185,7 @@ To load a frozen 5D sender and decoder, use the following snippet. Arrays have o
 import json
 from pathlib import Path
 import numpy as np
-from particles.structured import Policy
+from particles.vector.structured import Policy
 
 data = json.loads(Path("runs/structured/d5.json").read_text())
 p = Policy(**data["stages"]["affine"]["policy"])

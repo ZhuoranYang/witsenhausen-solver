@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import pytest
 
-from particles.quadrature import ScalarPair, evaluate
+from particles.scalar.quadrature import ScalarPair, evaluate
 from particles.regimes import linear_pair
 
 
@@ -37,7 +37,7 @@ def test_two_point_posterior():
 
 
 def test_stored_scalar_precision():
-    report = json.loads(Path("runs/reproduction.json").read_text())
+    report = json.loads(Path("runs/precision/reproduction.json").read_text())
     assert len(report["scores"]) == 8
     for r in report["scores"]:
         source = json.loads(Path(r["file"]).read_text())
@@ -72,7 +72,7 @@ def test_fresh_gaussian_checks():
     for r in rows:
         fit = json.loads(
             Path(
-                f"runs/regimes/d{r['d']}/{round(10 * r['k']) - 1:02d}.json"
+                f"runs/regimes/d{r['d']}/{round(10 * r['k']) - 1:02d}/result.json"
             ).read_text()
         )
         assert fit["test"]["cost"] == r["original"]
