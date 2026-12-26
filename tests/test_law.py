@@ -99,3 +99,18 @@ def test_codebook_exports():
         p = Book(**row["policy"])
         assert len(p.shifts) == (64 if name == "double" else 32)
         np.testing.assert_allclose(row["heldout"][0], score(p, tilted(12, 44000)))
+
+
+def test_binary_expansion_and_merge():
+    from particles.orbits import expand, merge
+
+    shifts, gaps = expand(16, 64)
+    assert gaps[1] == 16 and min(gaps[2:32]) == 8 and max(gaps[32:]) == 6
+    kept, groups = merge(shifts, 8)
+    np.testing.assert_array_equal(kept, shifts[:32])
+    assert set(map(tuple, kept)) == set(map(tuple, baseline(16).geometry[1]))
+    assert np.all(np.count_nonzero(kept[groups] != shifts, axis=1) < 8)
+    log = json.loads((ROOT / "runs/law/orbits.json").read_text())
+    assert log["selected"] == min(log["validation"], key=log["validation"].get)
+    for stage in log["stages"].values():
+        np.testing.assert_allclose(np.mean(stage["heldout"], 0), stage["mean"])

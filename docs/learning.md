@@ -124,3 +124,30 @@ python -m particles.refit
 python -m particles.codebooks
 python -m pytest -q
 ```
+
+## Round 2 · Expand, merge and move whole families of sites
+
+[Algorithm](../particles/orbits.py) · [Results and search trace](../runs/law/orbits.json)
+
+![Training, binary shifts and the effect of expanding the alphabet](figures/learning.png)
+
+One representative stands for a whole translated checkerboard. Restrict its shift to a binary mask divided by two, in integer grid units. Begin with zero. Repeatedly add the mask whose minimum Hamming distance to the existing masks is largest. Break ties by the smallest integer mask. This scans $2^{16}$ masks, so we use it within a small block.
+
+**Why stop at 32?** Two different masks differing in $h$ places give minimum squared distance $h/4$ in grid units. Each differing coordinate contributes at least $1/4$, and choosing the zero checkerboard point attains that distance. The checkerboard itself has minimum squared distance 2. Preserving that separation requires $h\ge8$.
+
+At most 32 such masks coexist in 16 dimensions. Map bits to signs, normalize each row to a unit vector and let $G$ be their Gram matrix. Off-diagonal dot products are in $[-1,0]$, so $G_{ij}^2\le-G_{ij}$ for $i\ne j$. For $M$ masks, $\sum_{ij}G_{ij}\ge0$ gives $\operatorname{tr}(G^2)\le2M$. Cauchy–Schwarz on the eigenvalues now yields $M^2\le16\operatorname{tr}(G^2)\le32M$. The greedy run attains 32 and exactly recovers the [reference shift set](lattices.md). This proves a cardinality bound for this binary separation criterion only.
+
+After expanding to 64, assign each shift closer than eight bits to an earlier retained representative and reassign the source by nearest-site lookup. This merge retains an existing representative. It returns exactly the 32-shift codebook. We also try moving all 512 entries with the previous overlap surrogate or fitting one shared spacing on a local grid.
+
+| Choice | Movement | Estimation | Cost ± SE |
+|---|---:|---:|---:|
+| 8 shifts | .101825 | .006377 | .108201 ± .000078 |
+| 16 shifts | .091678 | .008119 | .099796 ± .000099 |
+| 32 shifts, also after merging | .082176 | .011145 | .093320 ± .000160 |
+| 64 shifts, same spacing | .076817 | .029388 | .106205 ± .000260 |
+| 32 shifts, free movement | .082283 | .011510 | .093794 ± .000154 |
+| 32 shifts, fit spacing alone | .082605 | .010714 | .093319 ± .000147 |
+
+The 64-shift row keeps $a=9.6$ and doubles the point density, unlike the matched-density trial in Round 1B. The added shifts all enter at Hamming distance six. They save movement but raise estimation loss sharply. Moving all entries from the separated start raises paired cost by $0.000473\pm0.000077$. The training objective is only a proxy for the control loss.
+
+The spacing search tests 17 values from 9.40 to 9.80 on one tilted sample of size $2^{14}$. A separate sample of the same size selects the model among the six rows. The winner uses 9.625. On 12 held-out tilted scrambles with $2^{13}$ points each, its paired reduction relative to 9.6 is only $0.0000011\pm0.0000219$. There is no resolved advantage. The two panels of cost results in the plot use their own paired samples. Rerun with `python -m particles.orbits` and `python scripts/learning.py`.
