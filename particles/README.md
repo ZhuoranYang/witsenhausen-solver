@@ -4,6 +4,7 @@
 
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
+| Separate search, representation and learning | [Ordered search](scalar/menu.py) and [switch rule](scalar/menu_bounds.py) | [Runnable example](../docs/menu.md) and [experiment](experiments/menu.py) |
 | Verify the 28 tail improvements | [Search and interval bound](vector/tails.py) | [Experiment](../scripts/tails.py) and [derivation](../docs/tails.md) |
 | Learn without a linear benchmark | [`experiments/blind.py`](experiments/blind.py) | [Independent local fits](scalar/polish.py) and [shared merge](merge.py) |
 | Refine the five scalar fits | [`experiments/precision.py`](experiments/precision.py) | [Branch and switch updates](scalar/branches.py) |

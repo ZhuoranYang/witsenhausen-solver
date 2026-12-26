@@ -6,6 +6,7 @@ Start with the [classical scalar run](precision/k0.20-n360), the [free 2D partic
 
 | Experiment | Records | What changed? |
 |---|---:|---|
+| [Seven or nine signals](menu/README.md) | 192 | Paired fits, full search paths and deployment checks on a finite scalar problem |
 | [Radial tail switches](tails/README.md) | 28 | Interval checks of explicit nonlinear policies for all remaining matches |
 | [Without the linear solution](blind/README.md) | 207 | Direct and composed costs, compared with linear after training |
 | [Refined scalar controllers](refined/README.md) | 5 | Continuous branch refinement, local affine export and score checks |

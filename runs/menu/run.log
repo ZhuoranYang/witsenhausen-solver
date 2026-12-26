@@ -1,0 +1,51 @@
+======== 7 sites | enumeration 0.193040122462
+w=0   [0.077155555556, 0.554981748318]   Alice [-6. -6. -2.  0.  0.  4.  6.  6.  6.]
+w=1   [0.084266666667, 0.481796466229]   Alice [-6. -6. -2. -2.  2.  2.  6.  6.  6.]
+w=2   [0.148266666667, 0.193040122462]   Alice [-6. -6. -6.  0.  0.  6.  6.  6.  6.]
+w=3   [0.193040122462, 0.193040122462]   Alice [-6. -6. -6.  0.  0.  6.  6.  6.  6.]
+======== 9 sites | enumeration 0.168335316360
+w=0   [0.023822222222, 0.696363618060]   Alice [-8. -6. -2.  0.  0.  4.  6.  6.  8.]
+w=1   [0.059377777778, 0.516087182430]   Alice [-8. -4. -4.  0.  0.  4.  4.  8.  8.]
+w=2   [0.148266666667, 0.193040122462]   Alice [-6. -6. -6.  0.  0.  6.  6.  6.  6.]
+w=3   [0.166044444444, 0.168335316360]   Alice [-8. -8.  0.  0.  0.  0.  8.  8.  8.]
+w=4   [0.168335316360, 0.168335316360]   Alice [-8. -8.  0.  0.  0.  0.  8.  8.  8.]
+======== 16 training draws | 32 independent fits
+expanded 0 / 32
+mean original             0.2200091370
+mean expanded             0.1942529209
+mean selected             0.2200091370
+mean selected_bound       0.3877780979
+======== 64 training draws | 32 independent fits
+expanded 0 / 32
+mean original             0.1941560875
+mean expanded             0.1772363169
+mean selected             0.1941560875
+mean selected_bound       0.2517444108
+======== 256 training draws | 32 independent fits
+seed 7 | w=0  train 0.679058959  deployed 0.682995634  R 0.024704806  O 0.472813076  L +0.017142435
+seed 7 | w=1  train 0.486467932  deployed 0.482715792  R 0.024704806  O 0.280222049  L +0.009453621
+seed 7 | w=2  train 0.213825851  deployed 0.198696950  R 0.024704806  O 0.007579968  L -0.001923141
+seed 7 | w=3  train 0.206245883  deployed 0.193352321  R 0.024704806  O 0.000000000  L +0.000312198
+expanded 0 / 32
+mean original             0.1932645718
+mean expanded             0.1716827292
+mean selected             0.1932645718
+mean selected_bound       0.1501667013
+======== 1024 training draws | 32 independent fits
+expanded 1 / 32
+mean original             0.1930830714
+mean expanded             0.1697630379
+mean selected             0.1925952233
+mean selected_bound       0.0878279762
+======== 4096 training draws | 32 independent fits
+expanded 29 / 32
+mean original             0.1930506625
+mean expanded             0.1689061272
+mean selected             0.1712230802
+mean selected_bound       0.0339832423
+======== 16384 training draws | 32 independent fits
+expanded 32 / 32
+mean original             0.1930433326
+mean expanded             0.1683354292
+mean selected             0.1683354292
+mean selected_bound       0.0163627027
