@@ -118,7 +118,7 @@ class Policy:
             u = nodes[np.searchsorted((nodes[:-1] + nodes[1:]) / 2, u)]
         return self.gain * q + self.slope * u
 
-    def decode(self, y, radius=3):
+    def decoder_parameters(self, y):
         # Moment-matched Gaussian approximation inside each cell.
         v = self.variance
         prior = self.sigma**2 + v
@@ -126,6 +126,10 @@ class Policy:
         residual = self.slope**2 * v * self.sigma**2 / prior
         precision = 1 / prior + gain**2 / (1 + residual)
         target = gain * y / ((1 + residual) * precision)
+        return target, precision, gain, residual
+
+    def decode(self, y, radius=3):
+        target, precision, gain, residual = self.decoder_parameters(y)
         mean = posterior(target, precision, *self.geometry, radius=radius)
         return (gain * mean + residual * y) / (1 + residual)
 
