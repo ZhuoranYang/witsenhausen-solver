@@ -76,15 +76,16 @@ def scatter(s, rate):
     return j[:, None] + nodes, coeff
 
 
-def fast(s, w, rate=16):
+def fast(s, w, rate=16, *, reflect=True):
     """Gaussian sums on a uniform auxiliary grid, using real-space convolutions."""
     inds, basis = scatter(s, rate)
-    width = inds.max() + 14 * rate + 1
+    width = np.abs(inds).max() + 14 * rate + 1
     inds += width
     cloud = np.bincount(
         inds.ravel(), weights=(basis * w[:, None]).ravel(), minlength=2 * width + 1
     )
-    cloud += cloud[::-1].copy()
+    if reflect:  # Symmetric callers supply only the nonnegative half.
+        cloud += cloud[::-1].copy()
     g, g1, g2, g3 = kernels(rate)
 
     def conv(a, b):

@@ -6,7 +6,7 @@ import numpy as np
 
 from particles.records.history import History
 from particles.records.storage import save
-from particles.scalar.adapt import solve
+from particles.scalar.adapt import starts
 from particles.scalar.energy import check
 
 
@@ -46,12 +46,9 @@ def run_key(k, half):
 
 def run(model, half, trace=False, folder=Path("runs/precision"), *, progress=None):
     path = History()
-    candidates = []
-    for center in [True, False]:
-        s, e, h = solve(
-            model, half, center, trace=trace, progress=progress, observe=path.scalar
-        )
-        candidates.append((s, e, h))
+    candidates = list(
+        starts(model, half=half, trace=trace, progress=progress, observe=path.scalar)
+    )
     st, en, hist = min(candidates, key=lambda row: row[1].cost)
     key = run_key(model.k, half)
     direct = check(model, st)
@@ -87,3 +84,64 @@ def run(model, half, trace=False, folder=Path("runs/precision"), *, progress=Non
     else:
         print(key, st.count, st.center, direct["cost"], flush=True)
     return result
+
+
+def free_record(result, alice):
+    """Keep Bob's actual prior since the final assignment can change masses."""
+    from dataclasses import asdict
+
+    return dict(
+        initial=asdict(result.initial),
+        rounds=[asdict(r) for r in result.rounds],
+        alice=dict(sites=alice.sites, cuts=alice.cuts),
+        bob=dict(sites=result.bob.s, mass=np.exp(result.bob.logp)),
+    )
+
+
+def round_log(r):
+    """Use the same proposal transcript for the CLI and the experiment archive."""
+    yield (
+        f"COMPRESS  {r.fine_groups} occupied mesh cells | {r.merges} merges | "
+        f"raw J={r.raw_cost:.12f} | polished J={r.polished_cost:.12f} (Bob frozen)"
+    )
+    for p in r.proposals:
+        result = (
+            "guard rejected" if p.refitted is None else f"refit J={p.refitted:.12f}"
+        )
+        flag = " <- selected" if p.name == r.action else ""
+        yield (
+            f"COMPETE   {p.name:<9} {p.sites:3} sites | frozen J={p.frozen:.12f} | "
+            f"{result}{flag}"
+        )
+
+
+def run_free(folder, k, budget, source):
+    """Command-line run with separate deployment rules for Alice and Bob."""
+    import json
+    from .free import fit
+
+    folder.mkdir(exist_ok=True, parents=True)
+    fit_result = fit(source, k, budget)
+    alice, cost = fit_result.deploy(source)
+    with (folder / "run.log").open("w") as log:
+
+        def report(text):
+            print(text)
+            print(text, file=log)
+
+        report(f"======== two adaptive starts | k={k:g} | total budget={budget}")
+        for i, r in enumerate(fit_result.rounds, 1):
+            report(f"======== round {i} | {r.action} | {len(r.cells.sites)} sites")
+            for line in round_log(r):
+                report(line)
+            report(
+                f"J {r.before:.12f} -> {r.after:.12f} | Alice gain {r.frozen_gain:+.6g} | Bob gain {r.refit_gain:+.6g}"
+            )
+            report(
+                f"Frozen response [{r.response_lower:.12f}, {r.response_upper:.12f}] | compression excess <= {r.compression_excess:.6g} (numerical)"
+            )
+        report(f"======== deployment | J={cost:.12f} on training law")
+    data = dict(k=k, budget=budget, training=cost, **free_record(fit_result, alice))
+    (folder / "fit.json").write_text(
+        json.dumps(data, default=lambda x: x.tolist(), allow_nan=False) + "\n"
+    )

@@ -8,6 +8,10 @@ Suppose Alice rounds nearby values to the same number. Bob can usually tell whic
 
 ![One trial from input through Alice, the noisy channel and Bob, followed by a cost-driven update for each dimension](figures/flow.svg)
 
+[When is scalar dynamic programming worth running?](segmentation.md) · [Timings and verified costs](../runs/segmentation/README.md)
+
+[From 110 signals to high-precision controllers](../runs/lift/README.md) · [Why Bob must change too](lift.md)
+
 ## What did we find?
 
 In the classical problem the input has standard deviation 5, the noise has standard deviation 1 and the movement price is k = 0.2. We report **cost per coordinate**. Lower is better. Moving from one to two dimensions lets Alice and Bob coordinate pairs of values.
@@ -36,6 +40,22 @@ Applying the scalar controller twice would still cost 0.166922 per coordinate. T
 The two inputs lie on the floor of each plot. The height shows one output. Read the two rows at the same point to recover the full vector. On the left, each hexagonal patch is one of Alice’s cells. Moving one unit inside a cell moves her signal by about 0.034 units. Crossing a wall can change the signal abruptly. On the right, Bob has to average competing explanations of a noisy observation. His surface bends smoothly near those walls.
 
 [Download the interactive mesh](mesh.html) and open it locally. Drag any surface to rotate all four, or select **From above** to inspect the cells. The plot clips Alice’s exact affine patches at the edges of the viewing window. Bob’s surface uses an 81 × 81 grid of model estimates.
+
+## How should Alice spend a particle budget?
+
+Give Alice 14 signals at the classical parameters. The original adaptive search costs 0.168596. Reallocating signals against Bob's response and refitting lowers the cost to **0.167410**. The new step uses additional computation. Each location can move freely, and the cap counts both signs.
+
+![Signal reallocation and savings across particle caps with the known prior](../runs/free/objective.png)
+
+Run `python -m particles --budget 14` after installation. [Follow a round](free.md) · [Check the guarantees](free-bounds.md) · [See all 52 fits](../runs/free/README.md)
+
+### Watch the particle budget grow
+
+Alice and Bob know the Gaussian prior in advance. With `python -m particles --budget 896 --response-tol 1e-5` the solver doubles the cap until the estimated improvement available to Alice alone falls below the requested tolerance or the limit is reached. The classical run stopped at **112 signals**. The total gap compared with the external optimum is a separate calculation.
+
+![How the unilateral improvement falls as the cap grows, and the classical total gap](../runs/growth/progress.png)
+
+[What Alice knows, one round and the cost bounds](growth.md) · [Results for all five prices](../runs/growth/README.md)
 
 ## Search longer, add signals or collect data?
 

@@ -49,7 +49,22 @@ class Branches:
         prob = phi(z)
         pos = w.ravel() @ prob
         moment = (w.ravel() * s) @ prob
-        h = (moment - moment[::-1]) / (pos + pos[::-1])
+        density = pos + pos[::-1]
+        good = density > 1e-280
+        h = np.empty_like(density)
+        np.divide(moment - moment[::-1], density, out=h, where=good)
+        if not good.all():
+            # Short codebooks can put the ends of the observation grid more
+            # than 40 noise scales from every signal. Normalize in log space.
+            weights = w.ravel()
+            live = weights > 0
+            support = np.r_[s[live], -s[live]]
+            logits = (
+                np.log(np.tile(weights[live], 2))
+                - 0.5 * (self.y[~good, None] - support) ** 2
+            )
+            probs = np.exp(logits - logits.max(axis=1, keepdims=True))
+            h[~good] = (probs @ support) / probs.sum(axis=1)
         # Differentiate the Gaussian density with Bob fixed.
         e = s[:, None] - h
         p = prob * self.dy
