@@ -44,17 +44,21 @@ class Bob:
 
 
 @dataclass(frozen=True)
-class Response:
+class Mesh:
     cells: Cells
     prices: np.ndarray
     spline: CubicSpline
-    lower: float
-    upper: float
 
     def site(self, means):
         """Look up the best mesh action at each input mean."""
         ids = np.searchsorted(self.cells.cuts, means)
         return self.cells.sites[ids]
+
+
+@dataclass(frozen=True)
+class Response(Mesh):
+    lower: float
+    upper: float
 
 
 def response(source, K, bob, step):
@@ -104,11 +108,12 @@ def polish(x, start, spline, K):
     return s
 
 
-def compress(frozen, K, budget):
+def compress(frozen, K, budget, *, moments=None):
     """Greedily join neighboring groups by their actual mesh response loss."""
     cells = frozen.cells
-    active = cells.mass > 0
-    p, m = cells.mass[active], cells.moment[active]
+    p, m = (cells.mass, cells.moment) if moments is None else moments
+    active = p > 0
+    p, m = p[active], m[active]
     n = len(p)
 
     # Omit the common input second moment from every group price.

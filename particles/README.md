@@ -2,6 +2,8 @@
 
 [Derivation and executable examples](../docs/algorithm.md) · [Run an experiment](../docs/README.md#reproduce) · [Browse paths and costs](../runs/README.md)
 
+[Exact scalar allocation and greedy approximations](../docs/segmentation.md) · [Implementation](scalar/segmentation.py) · [Joint polish](scalar/joint.py)
+
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
 | Grow the particle cap | [Automatic stopping](scalar/growth.py) and [stage logs](experiments/growth.py) | [Independent cost checker](scalar/verify.py) and [results](../runs/growth/README.md) |

@@ -1,7 +1,7 @@
 """Independent interval evaluation of a saved continuous scalar policy.
 
 Optional dependency python-flint. The sender and receiver are distinct:
-the saved decoder prior never gets replaced by the final cell probabilities.
+gaussian_cost keeps the archived prior. gaussian_refitted_cost rebuilds it.
 See docs/growth.md for the strip and tail estimates.
 """
 
@@ -20,19 +20,35 @@ def exact(number):
 
 def gaussian_cost(pair, k, sigma=5, *, bits=160):
     """Enclose the population cost. Interpret k and sigma as decimal inputs."""
+    if pair["bob"] is None:
+        raise ValueError(
+            "A saved receiver is required. Use gaussian_refitted_cost to refit."
+        )
     with ctx.workprec(bits):
         return _integrate(pair, exact(str(k)), exact(str(sigma)))
+
+
+def gaussian_refitted_cost(alice, k, sigma=5, *, bits=160):
+    """Enclose the cost with a fresh Bayes receiver using Gaussian cell masses."""
+    with ctx.workprec(bits):
+        return _integrate(
+            {"alice": alice, "bob": None}, exact(str(k)), exact(str(sigma))
+        )
 
 
 def _integrate(pair, k, sigma):
     alice, bob = pair["alice"], pair["bob"]
     s, c = alice["sites"], alice["cuts"]
     if (
-        s != bob["sites"]
+        not s
         or len(s) != len(c) + 1
-        or len(s) != len(bob["mass"])
         or not all(a < b for a, b in zip(c, c[1:]))
-        or min(bob["mass"]) <= 0
+        or (
+            bob is not None
+            and (
+                s != bob["sites"] or len(s) != len(bob["mass"]) or min(bob["mass"]) <= 0
+            )
+        )
         or not sigma > 0
         or not k > 0
     ):
@@ -41,7 +57,6 @@ def _integrate(pair, k, sigma):
         )
     radius = max(1, ceil(max(map(abs, s))))
     sites = list(map(exact, s))
-    prior = list(map(exact, bob["mass"]))
     normalizer = 1 / (2 * arb.pi()).sqrt()
 
     def density(z):
@@ -52,6 +67,9 @@ def _integrate(pair, k, sigma):
     cdf = [arb(0), *[(v / arb(2).sqrt()).erfc() / (-2) + 1 for v in z], arb(1)]
     pdf = [arb(0), *map(density, z), arb(0)]
     masses = [b - a for a, b in zip(cdf, cdf[1:])]
+    prior = masses if bob is None else list(map(exact, bob["mass"]))
+    if not all(p > 0 for p in prior):
+        raise ArithmeticError("Could not resolve cell masses. Increase precision.")
     movement = sigma**2
     for i, x in enumerate(sites):
         movement += x * x * masses[i] - 2 * x * sigma * (pdf[i] - pdf[i + 1])

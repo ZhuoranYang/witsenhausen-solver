@@ -8,6 +8,8 @@ Suppose Alice rounds nearby values to the same number. Bob can usually tell whic
 
 ![One trial from input through Alice, the noisy channel and Bob, followed by a cost-driven update for each dimension](figures/flow.svg)
 
+[When is scalar dynamic programming worth running?](segmentation.md) · [Timings and verified costs](../runs/segmentation/README.md)
+
 ## What did we find?
 
 In the classical problem the input has standard deviation 5, the noise has standard deviation 1 and the movement price is k = 0.2. We report **cost per coordinate**. Lower is better. Moving from one to two dimensions lets Alice and Bob coordinate pairs of values.

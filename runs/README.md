@@ -6,6 +6,7 @@ Start with the [classical scalar run](precision/k0.20-n360), the [free 2D partic
 
 | Experiment | Records | What changed? |
 |---|---:|---|
+| [Greedy and dynamic programming](segmentation/README.md) | 28 starts | Matched allocation, refitting, wall time and occasional exact mesh checks |
 | [Automatic budget growth](growth/README.md) | 29 stages | Five known-source settings with separate tests for Alice’s response and total cost |
 | [Free scalar particles](free/README.md) | 52 | Five prices, five budgets, three mesh checks and 24 empirical fits |
 | [Seven or nine signals](menu/README.md) | 192 | Paired fits, full search paths and deployment checks on a finite scalar problem |
