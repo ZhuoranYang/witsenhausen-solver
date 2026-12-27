@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evaluator", type=Path)
     parser.add_argument("feed", type=Path)
+    parser.add_argument("--folder", type=Path, default=Path("runs/refined"))
     args = parser.parse_args()
     sys.path.insert(0, str(args.evaluator.resolve()))
     from scripts.score_all import assign_records, ranked, score_file
@@ -22,7 +23,7 @@ def main():
     tolerance = feed["record_rule"]["tolerance"]
     items = []
     for s in sorted(feed["settings"], key=lambda s: s["k"]):
-        path = Path("runs/refined") / s["id"] / "zhuoran-yang-transport-particles.json"
+        path = args.folder / s["id"] / "zhuoran-yang-transport-particles.json"
         _, entry, errors = score_file(path.resolve(), s)
         if errors:
             raise ValueError(errors)
@@ -55,9 +56,7 @@ def main():
         tolerance=tolerance,
         items=items,
     )
-    Path("runs/refined/verification.json").write_text(
-        json.dumps(report, indent=2) + "\n"
-    )
+    (args.folder / "verification.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

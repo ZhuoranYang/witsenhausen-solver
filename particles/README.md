@@ -4,6 +4,8 @@
 
 [Exact scalar allocation and greedy approximations](../docs/segmentation.md) · [Implementation](scalar/segmentation.py) · [Joint polish](scalar/joint.py)
 
+[Branch discovery](scalar/lift.py) · [Adaptive receiver bounds](scalar/receiver_bounds.py) · [Why refitting matters](../docs/lift.md)
+
 | If you want to… | Start with | Follow the computation |
 |---|---|---|
 | Grow the particle cap | [Automatic stopping](scalar/growth.py) and [stage logs](experiments/growth.py) | [Independent cost checker](scalar/verify.py) and [results](../runs/growth/README.md) |

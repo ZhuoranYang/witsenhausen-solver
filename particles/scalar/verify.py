@@ -36,7 +36,23 @@ def gaussian_refitted_cost(alice, k, sigma=5, *, bits=160):
         )
 
 
-def _integrate(pair, k, sigma):
+def gaussian_cross_cost(alice, receiver_source, k, sigma=5, *, bits=160):
+    """Use Alice's new partition but keep the posterior for a different partition."""
+    with ctx.workprec(bits):
+        return _integrate(
+            {"alice": alice, "bob": None},
+            exact(str(k)),
+            exact(str(sigma)),
+            receiver_source=receiver_source,
+        )
+
+
+def _masses(z):
+    cdf = [arb(0), *[(v / arb(2).sqrt()).erfc() / (-2) + 1 for v in z], arb(1)]
+    return [b - a for a, b in zip(cdf, cdf[1:])]
+
+
+def _integrate(pair, k, sigma, *, receiver_source=None):
     alice, bob = pair["alice"], pair["bob"]
     s, c = alice["sites"], alice["cuts"]
     if (
@@ -64,10 +80,19 @@ def _integrate(pair, k, sigma):
 
     # Exact Gaussian cell integrals for Alice's movement and signal masses.
     z = [exact(x) / sigma for x in c]
-    cdf = [arb(0), *[(v / arb(2).sqrt()).erfc() / (-2) + 1 for v in z], arb(1)]
     pdf = [arb(0), *map(density, z), arb(0)]
-    masses = [b - a for a, b in zip(cdf, cdf[1:])]
+    masses = _masses(z)
     prior = masses if bob is None else list(map(exact, bob["mass"]))
+    receiver_sites = sites
+    if receiver_source is not None:
+        other, cuts = receiver_source["sites"], receiver_source["cuts"]
+        if len(other) != len(cuts) + 1 or not all(
+            a < b for a, b in zip(cuts, cuts[1:])
+        ):
+            raise ValueError("Expected an ordered receiver source partition")
+        prior = _masses([exact(x) / sigma for x in cuts])
+        radius = max(radius, ceil(max(map(abs, other))))
+        receiver_sites = list(map(exact, other))
     if not all(p > 0 for p in prior):
         raise ArithmeticError("Could not resolve cell masses. Increase precision.")
     movement = sigma**2
@@ -79,13 +104,14 @@ def _integrate(pair, k, sigma):
     rate = 9 * radius
     h = arb(1) / rate
     extent = radius + 11
-    weights = [density(-extent - x) for x in sites]
-    ratios = [((x + extent) * h - h * h / 2).exp() for x in sites]
+    support = sites if receiver_source is None else sites + receiver_sites
+    weights = [density(-extent - x) for x in support]
+    ratios = [((x + extent) * h - h * h / 2).exp() for x in support]
     factor = (-h * h).exp()
     total = arb(0)
     for _ in range(2 * extent * rate + 1):
         den = num = arb(0)
-        for a, x, w in zip(prior, sites, weights):
+        for a, x, w in zip(prior, receiver_sites, weights[-len(receiver_sites) :]):
             p = a * w
             den += p
             num += p * x
@@ -93,6 +119,7 @@ def _integrate(pair, k, sigma):
         for i, x in enumerate(sites):
             error = x - estimate
             total += masses[i] * weights[i] * error * error
+        for i in range(len(support)):
             weights[i] *= ratios[i]
             ratios[i] *= factor
 

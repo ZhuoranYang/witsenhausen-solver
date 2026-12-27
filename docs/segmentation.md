@@ -18,6 +18,8 @@ for method, cells in audited(source, k, budget, start, greedy_steps=2):
 
 Set `greedy_steps=0` for an immediate DP. With two greedy calls the final DP can inspect a different receiver. In a nonconvex problem the order can matter.
 
+[From finite decisions to continuous controllers](lift.md) · [Precision and ablations](../runs/lift/README.md)
+
 ## What the dynamic program solves
 
 Write $`K=k^2`$. For fixed Bob $`g`$, let $`R_g(v)=\mathbb E[(v-g(v+Z))^2]`$ and $`C_g(x,v)=K(x-v)^2+R_g(v)`$. For any two signals the difference between their costs is affine in $`x`$. The larger signal becomes more attractive as $`x`$ increases. Thus we may assign ordered source intervals to ordered signals.
